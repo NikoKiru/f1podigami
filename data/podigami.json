@@ -1295,7 +1295,7 @@
           "Oscar Piastri",
           "George Russell"
         ],
-        "prob": 6.488,
+        "prob": 6.486,
         "perDriver": [
           {
             "driverId": "antonelli",
@@ -1349,7 +1349,7 @@
           "Isack Hadjar",
           "George Russell"
         ],
-        "prob": 5.629,
+        "prob": 5.628,
         "perDriver": [
           {
             "driverId": "antonelli",
@@ -1457,7 +1457,7 @@
           "Oscar Piastri",
           "George Russell"
         ],
-        "prob": 2.231,
+        "prob": 2.23,
         "perDriver": [
           {
             "driverId": "max_verstappen",
@@ -1940,7 +1940,7 @@
           "norris",
           "russell"
         ],
-        "prob": 16.139,
+        "prob": 16.135,
         "happened": true
       },
       {
@@ -1949,7 +1949,7 @@
           "max_verstappen",
           "russell"
         ],
-        "prob": 15.118,
+        "prob": 15.114,
         "happened": true
       },
       {
@@ -1958,7 +1958,7 @@
           "piastri",
           "russell"
         ],
-        "prob": 6.488,
+        "prob": 6.486,
         "happened": false
       },
       {
@@ -1967,7 +1967,7 @@
           "norris",
           "russell"
         ],
-        "prob": 5.856,
+        "prob": 5.854,
         "happened": true
       },
       {
@@ -1976,7 +1976,7 @@
           "hadjar",
           "russell"
         ],
-        "prob": 5.629,
+        "prob": 5.628,
         "happened": false
       },
       {
@@ -1985,7 +1985,7 @@
           "leclerc",
           "russell"
         ],
-        "prob": 5.571,
+        "prob": 5.569,
         "happened": true
       },
       {
@@ -1994,7 +1994,7 @@
           "max_verstappen",
           "norris"
         ],
-        "prob": 3.925,
+        "prob": 3.924,
         "happened": true
       },
       {
@@ -2003,7 +2003,7 @@
           "hamilton",
           "russell"
         ],
-        "prob": 3.147,
+        "prob": 3.146,
         "happened": true
       },
       {
@@ -2012,7 +2012,7 @@
           "piastri",
           "russell"
         ],
-        "prob": 2.679,
+        "prob": 2.678,
         "happened": true
       },
       {
@@ -2030,7 +2030,7 @@
           "piastri",
           "russell"
         ],
-        "prob": 2.231,
+        "prob": 2.23,
         "happened": false
       },
       {
@@ -2057,7 +2057,7 @@
           "max_verstappen",
           "russell"
         ],
-        "prob": 1.885,
+        "prob": 1.884,
         "happened": true
       },
       {
@@ -2066,7 +2066,7 @@
           "norris",
           "piastri"
         ],
-        "prob": 1.694,
+        "prob": 1.693,
         "happened": true
       },
       {
@@ -2280,7 +2280,7 @@
       {
         "driverId": "sainz",
         "name": "Carlos Sainz",
-        "weight": 0.845,
+        "weight": 0.898,
         "seasonPodiums": 0,
         "recentPodiums": 0,
         "constructorId": "williams",
@@ -2288,7 +2288,7 @@
         "constructorStrength": 0.024,
         "finishProb": 0.86,
         "uncertainty": 0.759,
-        "gridPosition": 17
+        "gridPosition": 16
       },
       {
         "driverId": "alonso",
@@ -2306,7 +2306,7 @@
       {
         "driverId": "hulkenberg",
         "name": "Nico Hülkenberg",
-        "weight": 0.449,
+        "weight": 0.479,
         "seasonPodiums": 0,
         "recentPodiums": 0,
         "constructorId": "audi",
@@ -2314,12 +2314,12 @@
         "constructorStrength": 0.042,
         "finishProb": 0.911,
         "uncertainty": 1.199,
-        "gridPosition": 16
+        "gridPosition": 15
       },
       {
         "driverId": "albon",
         "name": "Alexander Albon",
-        "weight": 0.328,
+        "weight": 0.347,
         "seasonPodiums": 0,
         "recentPodiums": 0,
         "constructorId": "williams",
@@ -2327,7 +2327,7 @@
         "constructorStrength": 0.024,
         "finishProb": 0.864,
         "uncertainty": 0.835,
-        "gridPosition": 18
+        "gridPosition": 17
       },
       {
         "driverId": "colapinto",
@@ -2369,19 +2369,6 @@
         "gridPosition": 20
       },
       {
-        "driverId": "rafael_camara",
-        "name": "Rafael Camara",
-        "weight": 0.134,
-        "seasonPodiums": 0,
-        "recentPodiums": 0,
-        "constructorId": "haas",
-        "constructor": "Haas F1 Team",
-        "constructorStrength": 0.047,
-        "finishProb": 0.904,
-        "uncertainty": 1.384,
-        "gridPosition": 15
-      },
-      {
         "driverId": "bearman",
         "name": "Oliver Bearman",
         "weight": 0.113,
@@ -2393,6 +2380,19 @@
         "finishProb": 0.909,
         "uncertainty": 1.269,
         "gridPosition": 11
+      },
+      {
+        "driverId": "rafael_camara",
+        "name": "Rafael Camara",
+        "weight": 0.112,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "haas",
+        "constructor": "Haas F1 Team",
+        "constructorStrength": 0.047,
+        "finishProb": 0.904,
+        "uncertainty": 1.384,
+        "gridPosition": 18
       },
       {
         "driverId": "bottas",
