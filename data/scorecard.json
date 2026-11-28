@@ -383,13 +383,13 @@
     "season": "2026",
     "round": "22",
     "raceName": "Qatar Grand Prix",
-    "stage": "pre-quali",
-    "chanceNew": 38.6,
+    "stage": "post-quali",
+    "chanceNew": 33.3,
     "topPick": [
       "Andrea Kimi Antonelli",
-      "Isack Hadjar",
-      "Max Verstappen"
+      "Oscar Piastri",
+      "George Russell"
     ],
-    "topPickProb": 3.068
+    "topPickProb": 6.488
   }
 }
