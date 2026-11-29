@@ -8825,6 +8825,37 @@
   },
   {
     "drivers": [
+      "Andrea Kimi Antonelli",
+      "Oscar Piastri",
+      "George Russell"
+    ],
+    "driverIds": [
+      "antonelli",
+      "piastri",
+      "russell"
+    ],
+    "count": 1,
+    "lastRace": {
+      "season": "2026",
+      "round": "22",
+      "raceName": "Qatar Grand Prix"
+    },
+    "firstRace": {
+      "season": "2026",
+      "round": "22",
+      "raceName": "Qatar Grand Prix"
+    },
+    "lastRaceKey": 2026022,
+    "races": [
+      {
+        "season": "2026",
+        "round": "22",
+        "raceName": "Qatar Grand Prix"
+      }
+    ]
+  },
+  {
+    "drivers": [
       "Art Cross",
       "Duane Carter",
       "Bill Vukovich"

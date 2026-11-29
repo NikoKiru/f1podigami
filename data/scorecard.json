@@ -1,19 +1,45 @@
 {
   "totals": {
-    "races": 14,
-    "newTrios": 5,
-    "meanChanceNew": 38.9,
-    "brierNew": 0.2036,
-    "baselineBrierNew": 0.2318,
-    "baseRateNew": 40.5,
-    "topPickHits": 2,
-    "topPickExpected": 0.81,
-    "meanDriversRight": 1.71,
-    "boardRaces": 8,
-    "onBoard": 6,
-    "boardTopThree": 4
+    "races": 15,
+    "newTrios": 6,
+    "meanChanceNew": 38.6,
+    "brierNew": 0.2197,
+    "baselineBrierNew": 0.2401,
+    "baseRateNew": 40.8,
+    "topPickHits": 3,
+    "topPickExpected": 0.88,
+    "meanDriversRight": 1.8,
+    "boardRaces": 9,
+    "onBoard": 7,
+    "boardTopThree": 5
   },
   "races": [
+    {
+      "season": "2026",
+      "round": "22",
+      "raceName": "Qatar Grand Prix",
+      "stage": "post-quali",
+      "model": "dbpl-v2",
+      "podium": [
+        "Andrea Kimi Antonelli",
+        "George Russell",
+        "Oscar Piastri"
+      ],
+      "isNew": true,
+      "chanceNew": 33.3,
+      "topPick": [
+        "Andrea Kimi Antonelli",
+        "Oscar Piastri",
+        "George Russell"
+      ],
+      "topPickProb": 6.486,
+      "topPickHit": true,
+      "driversRight": 3,
+      "podiumProb": 6.486,
+      "boardSize": 22,
+      "boardRank": 3,
+      "boardFloor": 1.113
+    },
     {
       "season": "2026",
       "round": "21",
@@ -381,15 +407,15 @@
   ],
   "next": {
     "season": "2026",
-    "round": "22",
-    "raceName": "Qatar Grand Prix",
-    "stage": "post-quali",
-    "chanceNew": 33.3,
+    "round": "23",
+    "raceName": "Abu Dhabi Grand Prix",
+    "stage": "pre-quali",
+    "chanceNew": 32.2,
     "topPick": [
       "Andrea Kimi Antonelli",
-      "Oscar Piastri",
-      "George Russell"
+      "Max Verstappen",
+      "Oscar Piastri"
     ],
-    "topPickProb": 6.486
+    "topPickProb": 3.052
   }
 }

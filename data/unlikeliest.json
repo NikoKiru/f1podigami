@@ -4,8 +4,8 @@
   },
   "asOf": {
     "season": "2026",
-    "round": "21",
-    "raceName": "Las Vegas Grand Prix"
+    "round": "22",
+    "raceName": "Qatar Grand Prix"
   },
   "trios": [
     {
@@ -271,8 +271,8 @@
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 449,
-          "rate": 0.2361
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Michael Schumacher",
@@ -317,14 +317,14 @@
         {
           "name": "Sergio Pérez",
           "podiums": 39,
-          "starts": 304,
-          "rate": 0.1283
+          "starts": 305,
+          "rate": 0.1279
         },
         {
           "name": "Lance Stroll",
           "podiums": 3,
-          "starts": 212,
-          "rate": 0.0142
+          "starts": 213,
+          "rate": 0.0141
         }
       ]
     },
@@ -579,8 +579,8 @@
         "Carlos Sainz",
         "Lance Stroll"
       ],
-      "racesTogether": 196,
-      "score": 0.008,
+      "racesTogether": 197,
+      "score": 0.0079,
       "count": 1,
       "happened": {
         "season": "2020",
@@ -591,20 +591,20 @@
         {
           "name": "Pierre Gasly",
           "podiums": 5,
-          "starts": 199,
-          "rate": 0.0251
+          "starts": 200,
+          "rate": 0.025
         },
         {
           "name": "Carlos Sainz",
           "podiums": 29,
-          "starts": 253,
-          "rate": 0.1146
+          "starts": 254,
+          "rate": 0.1142
         },
         {
           "name": "Lance Stroll",
           "podiums": 3,
-          "starts": 212,
-          "rate": 0.0142
+          "starts": 213,
+          "rate": 0.0141
         }
       ]
     },
