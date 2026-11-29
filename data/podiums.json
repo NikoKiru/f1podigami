@@ -20052,5 +20052,22 @@
       "driverId": "piastri",
       "name": "Oscar Piastri"
     }
+  },
+  {
+    "season": "2026",
+    "round": "22",
+    "raceName": "Qatar Grand Prix",
+    "p1": {
+      "driverId": "antonelli",
+      "name": "Andrea Kimi Antonelli"
+    },
+    "p2": {
+      "driverId": "russell",
+      "name": "George Russell"
+    },
+    "p3": {
+      "driverId": "piastri",
+      "name": "Oscar Piastri"
+    }
   }
 ]
