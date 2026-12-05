@@ -409,13 +409,13 @@
     "season": "2026",
     "round": "23",
     "raceName": "Abu Dhabi Grand Prix",
-    "stage": "pre-quali",
-    "chanceNew": 32.2,
+    "stage": "post-quali",
+    "chanceNew": 58.3,
     "topPick": [
       "Andrea Kimi Antonelli",
-      "Max Verstappen",
-      "Oscar Piastri"
+      "Isack Hadjar",
+      "Max Verstappen"
     ],
-    "topPickProb": 3.052
+    "topPickProb": 18.439
   }
 }
