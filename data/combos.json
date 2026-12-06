@@ -8826,6 +8826,37 @@
   {
     "drivers": [
       "Andrea Kimi Antonelli",
+      "Max Verstappen",
+      "Oscar Piastri"
+    ],
+    "driverIds": [
+      "antonelli",
+      "max_verstappen",
+      "piastri"
+    ],
+    "count": 1,
+    "lastRace": {
+      "season": "2026",
+      "round": "23",
+      "raceName": "Abu Dhabi Grand Prix"
+    },
+    "firstRace": {
+      "season": "2026",
+      "round": "23",
+      "raceName": "Abu Dhabi Grand Prix"
+    },
+    "lastRaceKey": 2026023,
+    "races": [
+      {
+        "season": "2026",
+        "round": "23",
+        "raceName": "Abu Dhabi Grand Prix"
+      }
+    ]
+  },
+  {
+    "drivers": [
+      "Andrea Kimi Antonelli",
       "Oscar Piastri",
       "George Russell"
     ],
