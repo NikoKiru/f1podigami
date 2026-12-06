@@ -24,6 +24,7 @@ from datalib import (
     Schedule,
     Soulmates,
     load_combos,
+    load_constructor_names,
     load_constructor_standings,
     load_current_drivers,
     load_driver_races,
@@ -183,6 +184,7 @@ def test_loaders_return_typed_objects():
     load_driver_races()
     load_overdue()
     load_constructor_standings()
+    load_constructor_names()
 
 
 def test_registry_covers_every_committed_dataset():

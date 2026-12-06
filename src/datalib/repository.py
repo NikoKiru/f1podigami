@@ -21,6 +21,7 @@ from pydantic import TypeAdapter
 
 from .schemas import (
     Combo,
+    ConstructorNames,
     ConstructorStandings,
     CurrentDrivers,
     DriverRaces,
@@ -57,6 +58,7 @@ REGISTRY: dict[str, TypeAdapter] = {
     "podigami.json": TypeAdapter(Podigami),
     "model_eval.json": TypeAdapter(ModelEval),
     "constructor_standings.json": TypeAdapter(ConstructorStandings),
+    "constructor_names.json": TypeAdapter(ConstructorNames),
     "f1_race_links.json": TypeAdapter(dict[str, dict[str, RaceLink]]),
     "race_results.json": TypeAdapter(list[RaceResult]),
     "qualifying.json": TypeAdapter(list[QualifyingEntry]),
@@ -183,6 +185,14 @@ def load_constructor_standings() -> ConstructorStandings:
 
 def save_constructor_standings(data: Any) -> None:
     _save("constructor_standings.json", data)
+
+
+def load_constructor_names() -> ConstructorNames:
+    return _load("constructor_names.json")
+
+
+def save_constructor_names(data: Any) -> None:
+    _save("constructor_names.json", data)
 
 
 def load_race_links() -> dict[str, dict[str, RaceLink]]:

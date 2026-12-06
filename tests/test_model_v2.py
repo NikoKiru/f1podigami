@@ -5,6 +5,8 @@ Plackett-Luce gradient/Hessian with equal priors (worths all 1), where
 prefix sums reduce to simple fractions — see inline comments.
 """
 
+import math
+
 import pytest
 
 from compute import model_v2
@@ -984,3 +986,132 @@ def test_locked_priors_carry_their_derivation():
     # DEFAULT_PARAMS_V2 comments for the evidence behind each.
     assert DEFAULT_PARAMS_V2["sigma0_drv"] == 1.0
     assert DEFAULT_PARAMS_V2["newteam_mu"] == -2.0
+
+
+# --- lights-out ratings (grid term folded into the means) ---------------------
+
+
+def _row(did, grid, pos, status="Finished"):
+    return {
+        "driverId": did,
+        "constructorId": "x",
+        "grid": grid,
+        "position": pos,
+        "laps": 10,
+        "status": status,
+    }
+
+
+def test_lights_out_means_adds_grid_offsets_from_the_classification():
+    race = {"results": [_row("a", 2, 1), _row("b", 1, 2)]}
+    mu = {"a": (0.0, 0.5), "b": (0.0, 0.5)}
+    params = dict(DEFAULT_PARAMS_V2)
+    out = model_v2.lights_out_means(mu, race, None, 1.0, params)
+    offs = model_v2.grid_offsets({"b": 1, "a": 2}, 1.0, params)
+    assert out == {"a": (offs["a"], 0.5), "b": (offs["b"], 0.5)}
+    assert out["b"][0] > out["a"][0]  # pole beats P2
+
+
+def test_lights_out_means_ignores_drivers_outside_mu_var():
+    # "z" started from pole but has no rating: it must not push "a" and "b"
+    # down a slot, so the result equals the two-car race above.
+    race = {"results": [_row("z", 1, 3), _row("a", 3, 1), _row("b", 2, 2)]}
+    mu = {"a": (0.0, 0.5), "b": (0.0, 0.5)}
+    params = dict(DEFAULT_PARAMS_V2)
+    out = model_v2.lights_out_means(mu, race, None, 1.0, params)
+    offs = model_v2.grid_offsets({"b": 1, "a": 2}, 1.0, params)
+    assert set(out) == set(mu)
+    assert out == {"a": (offs["a"], 0.5), "b": (offs["b"], 0.5)}
+
+
+def test_lights_out_means_falls_back_to_qualifying_without_a_grid():
+    race = {"results": [_row("a", 0, 1), _row("b", 0, 2)]}
+    quali = {"results": [{"driverId": "a", "position": 2}, {"driverId": "b", "position": 1}]}
+    mu = {"a": (0.0, 0.5), "b": (0.0, 0.5)}
+    params = dict(DEFAULT_PARAMS_V2)
+    out = model_v2.lights_out_means(mu, race, quali, 1.0, params)
+    offs = model_v2.grid_offsets({"b": 1, "a": 2}, 1.0, params)
+    assert out == {"a": (offs["a"], 0.5), "b": (offs["b"], 0.5)}
+
+
+# --- trio_probability: the low-noise estimator for one exact trio ------------
+
+_TRIO = ("a", "b", "c")
+
+
+def _field(n_rivals, var=0.0):
+    """A trio of mid-field drivers among rivals that are mostly quicker."""
+    mu = {"a": -0.2, "b": -0.4, "c": -0.6}
+    for i in range(n_rivals):
+        mu[f"r{i}"] = 0.5 - 0.15 * i
+    return {d: (m, var) for d, m in mu.items()}
+
+
+def _brute_force(mu_var, p_fin, temp):
+    """Exact P(trio is the top-3 set) with no skill noise: every rival
+    finish/retire combination, enumerated."""
+    from itertools import product
+
+    from compute import model
+
+    lam = {d: math.exp(mu_var[d][0] / temp) for d in mu_var}
+    rivals = [d for d in sorted(mu_var) if d not in _TRIO]
+    p3 = p_fin["a"] * p_fin["b"] * p_fin["c"]
+    total = 0.0
+    for alive in product((False, True), repeat=len(rivals)):
+        q = 1.0
+        pool = lam["a"] + lam["b"] + lam["c"]
+        for d, up in zip(rivals, alive, strict=True):
+            q *= p_fin[d] if up else 1.0 - p_fin[d]
+            pool += lam[d] if up else 0.0
+        total += q * model.pl_set_prob(_TRIO, lam, pool)
+    return p3 * total
+
+
+def test_trio_probability_is_exact_without_noise_or_retirements():
+    from compute import model
+
+    mu = _field(3)
+    ones = dict.fromkeys(mu, 1.0)
+    lam = {d: math.exp(mu[d][0] / 1.3) for d in mu}
+    want = model.pl_set_prob(_TRIO, lam, sum(lam.values()))
+    got = model_v2.trio_probability(_TRIO, mu, ones, 1.3, DEFAULT_PARAMS_V2, draws=1, seed=1)
+    assert got == pytest.approx(want, rel=1e-12)
+
+
+def test_trio_probability_sums_rival_retirements_exactly():
+    mu = _field(3)
+    p_fin = dict.fromkeys(mu, 0.7)
+    want = _brute_force(mu, p_fin, 1.0)
+    got = model_v2.trio_probability(_TRIO, mu, p_fin, 1.0, DEFAULT_PARAMS_V2, draws=1, seed=1)
+    assert got == pytest.approx(want, rel=1e-12)
+
+
+def test_trio_probability_stays_unbiased_past_the_exact_rivals():
+    mu = _field(9)
+    p_fin = dict.fromkeys(mu, 0.7)
+    want = _brute_force(mu, p_fin, 1.0)
+    got = model_v2.trio_probability(
+        _TRIO, mu, p_fin, 1.0, DEFAULT_PARAMS_V2, draws=4000, seed=5, exact_rivals=2
+    )
+    assert got == pytest.approx(want, rel=0.05)
+
+
+def test_trio_probability_agrees_with_predict_race():
+    mu = _field(3, var=0.3)
+    p_fin = dict.fromkeys(mu, 0.9)
+    pr = model_v2.predict_race(
+        sorted(mu), mu, p_fin, 1.0, DEFAULT_PARAMS_V2, {_TRIO}, n_draws=20000, seed=3, screen=0
+    )
+    got = model_v2.trio_probability(_TRIO, mu, p_fin, 1.0, DEFAULT_PARAMS_V2, draws=4000, seed=4)
+    assert got == pytest.approx(pr["trio_probs"][_TRIO], rel=0.08)
+
+
+def test_trio_probability_is_deterministic_for_a_seed():
+    mu = _field(6, var=0.5)
+    p_fin = dict.fromkeys(mu, 0.8)
+
+    def run():
+        return model_v2.trio_probability(_TRIO, mu, p_fin, 1.0, DEFAULT_PARAMS_V2, draws=50, seed=9)
+
+    assert run() == run()

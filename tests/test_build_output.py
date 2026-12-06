@@ -443,6 +443,8 @@ def test_unlikeliest_has_ranked_table(dist):
     assert "<details open>" not in html  # every row starts closed, #1 included
     assert 'class="rankrow"' in html
     assert 'class="rr-stat rr-stat-race"' in html  # race repeats in the row drawer
+    assert "Model ranking" in html  # each driver's place in the model's lights-out order
+    assert "Indianapolis 500" in html  # the method note says why Indy is left out
 
 
 def test_ranked_pages_share_one_table_component(dist):
