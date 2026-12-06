@@ -76,7 +76,7 @@ Orchestrators:
 | `index.html` | `build/build_podigami_html.py` | Landing page: next race, last race result (with podigami/repeat status + official F1 result link), prediction hero, current form, discovery hook cards, timeline, FAQ |
 | `combos.html` | `build/build_combos_html.py` | Every unique 3-driver podium combination |
 | `overdue.html` | `build/build_overdue_html.py` | Trios "overdue" to appear |
-| `unlikeliest.html` | `build/build_unlikeliest.py` | Trios that happened despite the odds, ranked by improbability |
+| `unlikeliest.html` | `build/build_unlikeliest.py` | Trios that happened despite the odds, ranked by the model's lights-out probability at the race they first happened (car, grid slot, form ranking per driver; Indy 500 left out) |
 | `soulmates.html` | `build/build_soulmates_html.py` | Driver shared-podium relationships |
 | `scorecard.html` | `build/build_scorecard_html.py` | Each race's published prediction against its real podium, with the totals |
 
@@ -84,7 +84,7 @@ Shared build helpers: `build/_layout.py` (page chrome: `head()`, `nav()`, `FOOTE
 
 ### Prediction model
 
-The live predictor is **model v2** (`src/compute/model_v2.py`, params tag `dbpl-v2`): a dynamic Bayesian rating engine — Gaussian driver+constructor log-worth ratings filtered over `data/race_results.json` (full classifications 1950→) and `data/qualifying.json` (1994→) via closed-form truncated Plackett–Luce updates, with decayed DNF hazards (mechanical → car, incident → driver), circuit chaos character, and a deterministic Rao-Blackwellised podium simulation (fixed seed; same inputs → byte-identical JSON). `compute_podigami.py` uses it whenever `race_results.json` exists and falls back to the v1 recency Plackett–Luce model (`src/compute/model.py`) otherwise.
+The live predictor is **model v2** (`src/compute/model_v2.py`, params tag `dbpl-v2`): a dynamic Bayesian rating engine — Gaussian driver+constructor log-worth ratings filtered over `data/race_results.json` (full classifications 1950→) and `data/qualifying.json` (1994→) via closed-form truncated Plackett–Luce updates, with decayed DNF hazards (mechanical → car, incident → driver), circuit chaos character, and a deterministic Rao-Blackwellised podium simulation (fixed seed; same inputs → byte-identical JSON). `compute_podigami.py` uses it whenever `race_results.json` exists and falls back to the v1 recency Plackett–Luce model (`src/compute/model.py`) otherwise. `compute_unlikeliest.py` runs the same model's grid-aware pass and scores each past trio with `model_v2.trio_probability`, not `predict_race`. A long shot's odds come from rare draws, so `predict_race` disagrees with itself by 10 ranks even at 2,048 draws. The estimator tilts the trio's skill draws and sums the 5 swing rivals' retirements exactly, so it settles at 256 draws.
 
 `src/compute/backtest.py` is the integrity core: a walk-forward ladder (v1 rungs + v2 ablation rungs) tuned on 2010–2018 and scored on a frozen 2019+ test window → `data/model_eval.json`, surfaced on the landing page as a badge and in the FAQ. An acceptance gate in `evaluate()` keeps v2 "chosen" only while it beats v1 on test logLoss AND brierNew. Tuning knobs are locked in `model_v2.DEFAULT_PARAMS_V2` (`--tune-v2` re-derives them; notable verdicts: qualifying weight 0.6, attrition channel 0).
 

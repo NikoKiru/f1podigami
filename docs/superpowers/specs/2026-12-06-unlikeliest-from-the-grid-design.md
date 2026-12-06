@@ -64,7 +64,9 @@ A throwaway pass scored every real podium with model v2:
 | Ocon / Pérez / Stroll, Sakhir 2020 | #9 | #7 |
 
 The new top five: Nürburgring 1999, Monza 2020, Zandvoort 1968, Austria 1975,
-Brazil 2019. Race morning (before qualifying) was rejected: it puts Dijon 1979
+Brazil 2019. That spike used the noisy `predict_race` estimate. With the
+shipped estimator (see Decisions) the top five are Brazil 2019, Zandvoort 1968,
+Monza 2020, Sakhir 2020 and São Paulo 2024, and Japan 1990 is #20 (1 in 11,000). Race morning (before qualifying) was rejected: it puts Dijon 1979
 at #1 (1 in 1.7 million) even though the Renaults started 1–2. From the grid it
 drops to #36.
 
