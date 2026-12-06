@@ -1,164 +1,206 @@
-"""Unit tests for the 'unlikeliest podium that happened' model (pure, no IO)."""
+"""Unit tests for the Unlikeliest ranking: each trio's lights-out model probability
+at the race where it first happened (pure, no IO)."""
 
 import pytest
 
 from compute import compute_unlikeliest as cu
 
+TEAMS = {"alf": "fast", "bob": "fast", "cas": "mid", "eve": "mid", "fay": "slow", "dan": "slow"}
+NAMES = {"fast": "Fast Cars", "slow": "Slow Cars"}  # "mid" has no display name
+USUAL = ["alf", "bob", "cas", "eve", "fay", "dan"]  # dan always last
 
-def race(season, rnd, p1, p2, p3):
-    def mk(d):
-        return {"driverId": d, "name": d.title()}
 
+def classification(season, rnd, order, retired=(), race_name="Grand Prix", grid=None):
+    """Finishers in ``order``; ``retired`` drivers started but did not finish.
+    ``grid`` defaults to the usual order (the strong cars at the front)."""
+    grid = grid or USUAL
+    rows = []
+    for i, d in enumerate(order, 1):
+        rows.append(_row(d, grid.index(d) + 1, i, "Finished"))
+    for d in retired:
+        rows.append(_row(d, grid.index(d) + 1, None, "Engine"))
     return {
         "season": str(season),
         "round": str(rnd),
-        "raceName": "GP",
+        "raceName": race_name,
+        "date": f"{season}-01-{rnd:02d}",
+        "circuitId": "track",
+        "results": rows,
+    }
+
+
+def _row(d, grid, pos, status):
+    return {
+        "driverId": d,
+        "constructorId": TEAMS[d],
+        "grid": grid,
+        "position": pos,
+        "laps": 50 if pos else 20,
+        "status": status,
+    }
+
+
+def podium(season, rnd, p1, p2, p3, race_name="Grand Prix", co_p3=None):
+    def mk(d):
+        return {"driverId": d, "name": d.title()}
+
+    rec = {
+        "season": str(season),
+        "round": str(rnd),
+        "raceName": race_name,
         "p1": mk(p1),
         "p2": mk(p2),
         "p3": mk(p3),
     }
+    if co_p3:
+        rec["coDrivers"] = {"p3": [mk(co_p3)]}
+    return rec
 
 
 def combos_from(podiums):
-    """Mimic count_combos: group podiums into unique trios with count + firstRace."""
-    by_key: dict[tuple, dict] = {}
-    for r in podiums:
-        ids = sorted(r[s]["driverId"] for s in ("p1", "p2", "p3"))
-        key = tuple(ids)
-        c = by_key.setdefault(key, {"driverIds": list(ids), "count": 0, "races": []})
-        c["count"] += 1
-        c["races"].append({"season": r["season"], "round": r["round"], "raceName": r["raceName"]})
-    out = []
-    for c in by_key.values():
-        chrono = sorted(c["races"], key=lambda x: (int(x["season"]), int(x["round"])))
-        out.append(
-            {
-                "driverIds": c["driverIds"],
-                "count": c["count"],
-                "firstRace": chrono[0],
-            }
-        )
-    return out
+    """Mimic count_combos over shared-drive-aware trios."""
+    from compute.shared_drives import podium_trios
 
-
-def _races(name, starts, keys):
-    return {"name": name, "starts": starts, "races": list(keys)}
+    out: dict[tuple, dict] = {}
+    for r in sorted(podiums, key=lambda r: (int(r["season"]), int(r["round"]))):
+        for t in podium_trios(r):
+            c = out.setdefault(
+                t,
+                {
+                    "driverIds": list(t),
+                    "count": 0,
+                    "firstRace": {
+                        "season": r["season"],
+                        "round": r["round"],
+                        "raceName": r["raceName"],
+                    },
+                },
+            )
+            c["count"] += 1
+    return list(out.values())
 
 
 @pytest.fixture
-def scenario():
-    # ABC podium twice; ABD once (dan is a rare podium-getter).
-    podiums = [
-        race(2020, 1, "alf", "bob", "cas"),
-        race(2020, 2, "alf", "bob", "cas"),
-        race(2020, 5, "alf", "bob", "dan"),
-    ]
-    keys = [2020000 + i for i in range(1, 7)]  # all six started rounds 1..6
-    driver_races = {
-        "drivers": {
-            "alf": _races("Alf", 6, keys),
-            "bob": _races("Bob", 6, keys),
-            "cas": _races("Cas", 6, keys),
-            "dan": _races("Dan", 12, keys),  # 1 podium / 12 starts -> rate ~0.083
+def history():
+    """Eleven routine races (alf/bob/cas every time), then round 12: cas
+    retires and dan, last in every race so far, finishes third from 6th."""
+    results = [classification(2020, r, USUAL) for r in range(1, 12)]
+    podiums = [podium(2020, r, "alf", "bob", "cas") for r in range(1, 12)]
+    results.append(classification(2020, 12, ["alf", "bob", "dan", "eve", "fay"], retired=["cas"]))
+    podiums.append(podium(2020, 12, "alf", "bob", "dan"))
+    return results, podiums
+
+
+def qualifying_for(results):
+    """Every race qualified in the usual order: the grid-aware pass learns pace
+    from qualifying, since a race only scores its top three."""
+    return [
+        {
+            "season": r["season"],
+            "round": r["round"],
+            "results": [
+                {"driverId": d, "constructorId": TEAMS[d], "position": i}
+                for i, d in enumerate(USUAL, 1)
+            ],
         }
-    }
-    return podiums, combos_from(podiums), driver_races
+        for r in results
+    ]
+
+
+def run(results, podiums, **kw):
+    kw.setdefault("draws", 64)
+    return cu.compute(results, qualifying_for(results), podiums, combos_from(podiums), NAMES, **kw)
 
 
 def ids(entry):
-    return tuple(sorted(entry["driverIds"]))
+    return tuple(entry["driverIds"])
 
 
-def test_most_unlikely_trio_is_first(scenario):
-    podiums, combos, dr = scenario
-    res = cu.compute(podiums, combos, dr)
-    # ABD: 6 * 0.5 * 0.5 * (1/12) = 0.125  <  ABC: 6 * 0.5 * 0.5 * (2/6) = 0.5
-    top = res["trios"][0]
-    assert ids(top) == ("alf", "bob", "dan")
-    assert top["score"] == pytest.approx(0.125)
-    assert top["count"] == 1
-    assert top["racesTogether"] == 6
+def by_ids(res, trio):
+    return next(e for e in res["trios"] if ids(e) == trio)
 
 
-def test_results_ranked_by_score_ascending(scenario):
-    podiums, combos, dr = scenario
-    res = cu.compute(podiums, combos, dr)
-    scores = [e["score"] for e in res["trios"]]
-    assert scores == sorted(scores)
+def test_the_long_shot_trio_ranks_first(history):
+    res = run(*history)
+    assert ids(res["trios"][0]) == ("alf", "bob", "dan")
+    assert ids(res["trios"][1]) == ("alf", "bob", "cas")
 
 
-def test_happened_race_is_first_occurrence(scenario):
-    podiums, combos, dr = scenario
-    res = cu.compute(podiums, combos, dr)
-    abd = next(e for e in res["trios"] if ids(e) == ("alf", "bob", "dan"))
-    assert abd["happened"]["round"] == "5"
-    assert abd["happened"]["season"] == "2020"
-    abc = next(e for e in res["trios"] if ids(e) == ("alf", "bob", "cas"))
-    assert abc["happened"]["round"] == "1"  # earliest of its two races
-    assert abc["count"] == 2
+def test_probability_is_rounded_and_in_range(history):
+    for e in run(*history)["trios"]:
+        assert 0 < e["probability"] < 1
+        assert float(f"{e['probability']:.4g}") == e["probability"]
 
 
-def test_per_driver_stats_present_and_rounded(scenario):
-    podiums, combos, dr = scenario
-    res = cu.compute(podiums, combos, dr)
-    for e in res["trios"]:
-        assert len(e["perDriver"]) == 3
-        for pd in e["perDriver"]:
-            assert {"name", "podiums", "starts", "rate"} <= pd.keys()
-            assert 0 < pd["rate"] <= 1
-            assert round(pd["rate"], 4) == pd["rate"]
-        assert round(e["score"], 4) == e["score"]
+def test_happened_and_count_come_from_the_first_race(history):
+    abc = by_ids(run(*history), ("alf", "bob", "cas"))
+    assert abc["happened"] == {"season": "2020", "round": "1", "raceName": "Grand Prix"}
+    assert abc["count"] == 11
 
 
-def test_trio_with_missing_driver_data_is_skipped():
-    podiums = [
-        race(2020, 1, "alf", "bob", "cas"),
-        race(2020, 2, "alf", "bob", "ghost"),  # ghost absent from driver_races
-    ]
-    keys = [2020001, 2020002]
-    dr = {
-        "drivers": {
-            "alf": _races("Alf", 2, keys),
-            "bob": _races("Bob", 2, keys),
-            "cas": _races("Cas", 2, keys),
-        }
+def test_per_driver_context(history):
+    e = by_ids(run(*history), ("alf", "bob", "dan"))
+    assert e["names"] == ["Alf", "Bob", "Dan"]
+    assert e["starters"] == 6
+    assert e["finishers"] == 5
+    dan = e["perDriver"][2]
+    assert dan == {"name": "Dan", "constructor": "Slow Cars", "grid": 6, "formRank": 6}
+    assert e["perDriver"][0]["grid"] == 1
+    assert e["perDriver"][0]["formRank"] in (1, 2)
+
+
+def test_team_name_falls_back_to_a_title_cased_id():
+    assert cu.team_name("red_bull", {}) == "Red Bull"
+    assert cu.team_name("matra-ford", {}) == "Matra-Ford"
+    assert cu.team_name("fast", NAMES) == "Fast Cars"
+
+
+def test_a_team_without_a_name_gets_the_fallback(history):
+    abc = by_ids(run(*history), ("alf", "bob", "cas"))
+    assert abc["perDriver"][2]["constructor"] == "Mid"
+
+
+def test_indy_500_trios_are_dropped_and_counted(history):
+    results, podiums = history
+    indy = ["eve", "fay", "dan", "alf", "bob", "cas"]
+    results.append(classification(2020, 13, indy, race_name="Indianapolis 500"))
+    podiums.append(podium(2020, 13, "eve", "fay", "dan", race_name="Indianapolis 500"))
+    res = run(results, podiums)
+    assert all(ids(e) != ("dan", "eve", "fay") for e in res["trios"])
+    assert res["params"]["excludedIndy"] == 1
+    assert res["params"]["unscored"] == 0
+
+
+def test_shared_drive_race_scores_every_trio(history):
+    results, podiums = history
+    order = ["alf", "bob", "eve", "fay", "cas", "dan"]
+    results.append(classification(2020, 13, order))
+    podiums.append(podium(2020, 13, "alf", "bob", "eve", co_p3="fay"))
+    res = run(results, podiums)
+    found = {ids(e) for e in res["trios"]}
+    assert {("alf", "bob", "eve"), ("alf", "bob", "fay")} <= found
+
+
+def test_a_podium_ahead_of_race_results_is_unscored(history):
+    results, podiums = history
+    podiums.append(podium(2020, 13, "alf", "cas", "eve"))  # no classification yet
+    res = run(results, podiums)
+    assert res["params"]["unscored"] == 1
+    assert all(ids(e) != ("alf", "cas", "eve") for e in res["trios"])
+    assert res["asOf"]["round"] == "13"
+
+
+def test_compute_is_deterministic(history):
+    assert run(*history) == run(*history)
+
+
+def test_top_n_truncates_and_params_reported(history):
+    res = run(*history, top_n=1)
+    assert len(res["trios"]) == 1
+    assert res["params"] == {
+        "topN": 1,
+        "draws": 64,
+        "exactRivals": 5,
+        "excludedIndy": 0,
+        "unscored": 0,
     }
-    res = cu.compute(podiums, combos_from(podiums), dr)  # must not raise
-    assert all("ghost" not in e["driverIds"] for e in res["trios"])
-    assert len(res["trios"]) == 1  # only ABC survives
-
-
-def test_races_together_floored_to_count():
-    # The two podiumed together once, but driver_races lists no shared start
-    # (a data gap). racesTogether must floor to count, never 0 -> score > 0.
-    podiums = [race(2020, 1, "alf", "bob", "cas")]
-    dr = {
-        "drivers": {
-            "alf": _races("Alf", 5, [2020001]),
-            "bob": _races("Bob", 5, [2020002]),  # disjoint from alf/cas
-            "cas": _races("Cas", 5, [2020003]),
-        }
-    }
-    res = cu.compute(podiums, combos_from(podiums), dr)
-    e = res["trios"][0]
-    assert e["racesTogether"] == 1  # floored to count, not 0
-    assert e["score"] > 0
-
-
-def test_top_n_truncates():
-    drivers = [f"d{i}" for i in range(5)]
-    # five distinct one-off trios sharing two filler drivers
-    podiums = [race(2020, i + 1, d, "yy", "zz") for i, d in enumerate(drivers)]
-    keys = [2020000 + i for i in range(1, 6)]
-    dr = {"drivers": {d: _races(d, 5, keys) for d in drivers + ["yy", "zz"]}}
-    res = cu.compute(podiums, combos_from(podiums), dr, top_n=3)
-    assert len(res["trios"]) == 3
-
-
-def test_asof_and_params_reported(scenario):
-    podiums, combos, dr = scenario
-    res = cu.compute(podiums, combos, dr, top_n=7)
-    assert res["params"] == {"topN": 7}
-    last = max(podiums, key=lambda r: (int(r["season"]), int(r["round"])))
-    assert res["asOf"]["round"] == last["round"]
-    assert res["asOf"]["season"] == last["season"]

@@ -6,9 +6,9 @@ career start count (the denominator for a podium rate).
 
 Driver pool = the top POOL_N drivers by career podium count (for the all-time
 near-misses list) plus the current grid (for the still-possible list) plus
-every driver who appears in any combos.json trio (so "Unlikeliest" — which
-scores trios that *did* happen, not a generated candidate pool — never has
-to silently skip a historical combo for lacking race-history data; see #147).
+every driver who appears in any combos.json trio. That last group was added
+for "Unlikeliest" (#147), which now reads race_results.json instead; it stays
+in the pool so trimming it doesn't rewrite this dataset.
 
 Incremental: a historical driver's race list never changes, so drivers already
 cached and not on the current grid are skipped. Only the current grid (whose

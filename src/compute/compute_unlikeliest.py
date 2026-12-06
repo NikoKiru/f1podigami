@@ -1,22 +1,25 @@
-"""Rank podium trios that *did* happen by how statistically unlikely they were.
+"""Rank podium trios that *did* happen by how unlikely they were on the day.
 
-The mirror of ``compute_overdue.py``. Overdue scores trios that never happened;
-this scores trios that *did*, by the same heuristic, and keeps the lowest:
+Each trio is judged at the race where it first happened, as the site's
+prediction model (v2) saw that race at lights out: every driver's rating and car
+built from the races before it only, plus the grid the race really started from.
+The score is the model's probability that exactly those three filled the podium,
+so a stand-in in a front-running car (Moreno in the 1990 Benetton) is judged by
+that car, not by a career spent mostly in backmarkers.
 
-    score(A,B,C) = races_together * rate_A * rate_B * rate_C
-        races_together = number of races all three started together
-        rate_d         = career podiums / career starts
+    p(A,B,C) = P(the top three are exactly A, B and C | ratings + grid at lights out)
 
-A low score on a trio that nonetheless reached the rostrum together = "this
-podium almost shouldn't have happened". ``score`` reads as an expected co-podium
-count; comparing it to the actual ``count`` ("expected ~0.02, yet it happened")
-is the why-it-was-unlikely framing the page shows.
+``model_v2.trio_probability`` estimates it with low noise in the tail, where
+``predict_race`` would need hundreds of thousands of draws. Seeds follow the
+backtest convention, so the output is a deterministic function of the inputs.
 
-races_together is floored to ``count``: three drivers who shared a podium N times
-necessarily started together at least N times, so the floor corrects any gap in
-driver_races without ever letting a happened trio score 0.
+Trios first produced by an Indianapolis 500 (1950-1960) are left out: their
+drivers rarely raced anywhere else in the championship, so the model has nothing
+to judge them by. A trio whose race has no classification yet (``podiums.json``
+can run ahead of ``race_results.json``) waits for the next update.
 
-Inputs : data/podiums.json, data/combos.json, data/driver_races.json
+Inputs : data/podiums.json, data/combos.json, data/race_results.json,
+         data/qualifying.json, data/constructor_names.json
 Output : data/unlikeliest.json
 """
 
@@ -24,112 +27,166 @@ from __future__ import annotations
 
 import json
 import sys
-from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from compute.shared_drives import podium_drivers  # noqa: E402
-from datalib import save_unlikeliest  # noqa: E402
+import model_v2  # noqa: E402
+
+from compute.shared_drives import podium_drivers, podium_trios  # noqa: E402
+from datalib import load_constructor_names, save_unlikeliest  # noqa: E402
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
-PODIUMS_PATH = DATA_DIR / "podiums.json"
-COMBOS_PATH = DATA_DIR / "combos.json"
-RACES_PATH = DATA_DIR / "driver_races.json"
 OUT_PATH = DATA_DIR / "unlikeliest.json"
 
 TOP_N = 30  # how many of the most unlikely trios to keep
+DRAWS = 256  # estimator draws per race: top-30 ranks settle within ~3 places
+EXACT_RIVALS = 5  # rivals whose finish/retire combinations are summed exactly
+INDY = "Indianapolis 500"
+
+
+def _key(r: dict) -> tuple[int, int]:
+    return int(r["season"]), int(r["round"])
+
+
+def team_name(cid: str, names: dict[str, str]) -> str:
+    """A team's display name, or its ID title-cased when the map lacks it."""
+    return names.get(cid) or cid.replace("_", " ").title()
 
 
 def compute(
+    race_results: list[dict],
+    qualifying: list[dict],
     podiums: list[dict],
     combos: list[dict],
-    driver_races: dict,
+    constructor_names: dict[str, str],
+    *,
     top_n: int = TOP_N,
+    draws: int = DRAWS,
 ) -> dict:
     """Pure core: returns the unlikeliest.json payload. No file IO."""
-    podium_count: Counter[str] = Counter()
+    params = dict(model_v2.DEFAULT_PARAMS_V2)
+    qmap = {(q["season"], q["round"]): q for q in qualifying}
+    combo_by_trio = {tuple(sorted(c["driverIds"])): c for c in combos}
+
+    # The race each trio first happened at, and every podium driver's name.
     name_by_id: dict[str, str] = {}
-    for r in podiums:
+    first_at: dict[tuple[str, str], list[tuple[str, str, str]]] = {}
+    seen: set[tuple[str, str, str]] = set()
+    excluded = 0
+    for r in sorted(podiums, key=_key):
         for d in podium_drivers(r):
-            podium_count[d["driverId"]] += 1
             name_by_id[d["driverId"]] = d["name"]
+        for t in podium_trios(r):
+            if t in seen:
+                continue
+            seen.add(t)
+            if r["raceName"] == INDY:
+                excluded += 1
+            else:
+                first_at.setdefault((r["season"], r["round"]), []).append(t)
 
-    info: dict[str, dict] = {}
-    for did, rec in driver_races["drivers"].items():
-        starts = rec.get("starts", 0)
-        if starts <= 0:
-            continue
-        podiums_n = podium_count.get(did, 0)
-        info[did] = {
-            "name": name_by_id.get(did) or rec.get("name", did),
-            "podiums": podiums_n,
-            "starts": starts,
-            "rate": podiums_n / starts,
-            "set": set(rec.get("races", [])),
-        }
-
+    hf = model_v2.HistoryFilter(params, grid_aware=True)
     trios: list[dict] = []
-    for combo in combos:
-        ids = sorted(combo["driverIds"])
-        if any(d not in info for d in ids):
-            continue  # data gap: a driver with no race history -> skip the trio
-        a, b, c = ids
-        shared = info[a]["set"] & info[b]["set"] & info[c]["set"]
-        count = combo["count"]
-        # they podiumed together `count` times -> started together at least that often
-        races_together = max(len(shared), count)
-        score = races_together * info[a]["rate"] * info[b]["rate"] * info[c]["rate"]
-        first = combo["firstRace"]
-        trios.append(
-            {
-                "driverIds": list(ids),
-                "names": [info[d]["name"] for d in ids],
-                "racesTogether": races_together,
-                "score": round(score, 4),
-                "count": count,
-                "happened": {
-                    "season": first["season"],
-                    "round": first["round"],
-                    "raceName": first["raceName"],
-                },
-                "perDriver": [
-                    {
-                        "name": info[d]["name"],
-                        "podiums": info[d]["podiums"],
-                        "starts": info[d]["starts"],
-                        "rate": round(info[d]["rate"], 4),
-                    }
-                    for d in ids
-                ],
+    for race in sorted(race_results, key=_key):
+        rk = (race["season"], race["round"])
+        snap = hf.step(race, qmap.get(rk), snapshot_after_quali=True)
+        new = first_at.get(rk)
+        if not new:
+            continue
+        mu_var = {d: (v[0], v[1]) for d, v in snap["drivers"].items()}
+        p_fin = {d: v[2] for d, v in snap["drivers"].items()}
+        lights = model_v2.lights_out_means(mu_var, race, qmap.get(rk), snap["disp_ratio"], params)
+        form = {d: i for i, d in enumerate(sorted(lights, key=lambda d: (-lights[d][0], d)), 1)}
+        rows = {row["driverId"]: row for row in model_v2.starters(race["results"])}
+        finishers = sum(1 for row in rows.values() if row["position"] is not None)
+        seed = 20260704 + int(race["season"]) * 100 + int(race["round"])
+        for t in new:
+            if any(d not in mu_var for d in t):
+                continue
+            p = model_v2.trio_probability(
+                t,
+                lights,
+                p_fin,
+                snap["temp"],
+                params,
+                draws=draws,
+                seed=seed,
+                exact_rivals=EXACT_RIVALS,
+            )
+            if p <= 0.0:
+                continue
+            combo = combo_by_trio.get(t) or {
+                "count": 1,
+                "firstRace": {"season": rk[0], "round": rk[1], "raceName": race["raceName"]},
             }
-        )
+            first = combo["firstRace"]
+            trios.append(
+                {
+                    "driverIds": list(t),
+                    "names": [name_by_id[d] for d in t],
+                    "probability": float(f"{p:.4g}"),
+                    "count": combo["count"],
+                    "happened": {
+                        "season": first["season"],
+                        "round": first["round"],
+                        "raceName": first["raceName"],
+                    },
+                    "starters": len(rows),
+                    "finishers": finishers,
+                    "perDriver": [
+                        {
+                            "name": name_by_id[d],
+                            "constructor": team_name(rows[d]["constructorId"], constructor_names),
+                            "grid": rows[d]["grid"],
+                            "formRank": form[d],
+                        }
+                        for d in t
+                    ],
+                }
+            )
 
-    trios.sort(key=lambda e: (e["score"], " | ".join(e["names"]).lower()))
-
-    last = max(podiums, key=lambda r: (int(r["season"]), int(r["round"])))
+    trios.sort(key=lambda e: (e["probability"], " | ".join(e["names"]).lower()))
+    scheduled = sum(len(v) for v in first_at.values())
+    last = max(podiums, key=_key)
     return {
-        "params": {"topN": top_n},
+        "params": {
+            "topN": top_n,
+            "draws": draws,
+            "exactRivals": EXACT_RIVALS,
+            "excludedIndy": excluded,
+            "unscored": scheduled - len(trios),
+        },
         "asOf": {"season": last["season"], "round": last["round"], "raceName": last["raceName"]},
         "trios": trios[:top_n],
     }
 
 
-def main() -> int:
-    podiums = json.loads(PODIUMS_PATH.read_text(encoding="utf-8"))
-    combos = json.loads(COMBOS_PATH.read_text(encoding="utf-8"))
-    driver_races = json.loads(RACES_PATH.read_text(encoding="utf-8"))
+def _read(name: str):
+    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
 
-    payload = compute(podiums, combos, driver_races)
+
+def main() -> int:
+    qualifying = _read("qualifying.json") if (DATA_DIR / "qualifying.json").exists() else []
+    payload = compute(
+        _read("race_results.json"),
+        qualifying,
+        _read("podiums.json"),
+        _read("combos.json"),
+        load_constructor_names().constructors,
+    )
     save_unlikeliest(payload)
 
     print(f"Wrote {OUT_PATH}")
+    p = payload["params"]
+    print(f"  left out: {p['excludedIndy']} Indy 500 trios, {p['unscored']} not scorable yet")
     print("\nTop 10 most unlikely podiums that happened:")
     for e in payload["trios"][:10]:
-        rates = " / ".join(f"{p['rate'] * 100:.0f}%" for p in e["perDriver"])
         h = e["happened"]
+        cars = " / ".join(f"P{d['grid']} {d['constructor']}" for d in e["perDriver"])
         print(
-            f"  score {e['score']:8.4f}  raced {e['racesTogether']:>3}x  count {e['count']}  "
-            f"{' / '.join(e['names'])}  [{rates}]  ({h['season']} {h['raceName']})"
+            f"  1 in {1 / e['probability']:>11,.0f}  {h['season']} {h['raceName']}: "
+            f"{' / '.join(e['names'])}  [{cars}]"
         )
     return 0
 

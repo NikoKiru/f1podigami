@@ -175,23 +175,28 @@ class Overdue(_Base):
 
 class UnlikeliestPerDriver(_Base):
     name: str
-    podiums: int
-    starts: int
-    rate: float
+    constructor: str  # display name of the car this driver started in
+    grid: int  # the classification's grid slot (0 = pit-lane start)
+    formRank: int  # place among the race's starters by pre-race rating
 
 
 class UnlikeliestTrio(_Base):
     driverIds: list[str]
     names: list[str]
-    racesTogether: int
-    score: float
+    probability: float  # model's lights-out P(exactly this trio), 4 sig figs
     count: int
     happened: RaceRef
+    starters: int
+    finishers: int
     perDriver: list[UnlikeliestPerDriver]
 
 
 class UnlikeliestParams(_Base):
     topN: int
+    draws: int
+    exactRivals: int
+    excludedIndy: int
+    unscored: int
 
 
 class Unlikeliest(_Base):
