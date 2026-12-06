@@ -2,8 +2,8 @@
   "currentSeason": "2026",
   "asOf": {
     "season": "2026",
-    "round": "20",
-    "raceName": "Brazilian Grand Prix"
+    "round": "22",
+    "raceName": "Qatar Grand Prix"
   },
   "params": {
     "model": "dbpl-v2",
@@ -31,175 +31,13 @@
     "con_adapt_hl": 1.0,
     "grid_fit": 1.0,
     "usingQualifying": true,
-    "circuitId": "vegas",
+    "circuitId": "yas_marina",
     "nDraws": 512,
     "seed": 20260704
   },
-  "gridSize": 24,
-  "chanceNextRaceNew": 39.6,
+  "gridSize": 22,
+  "chanceNextRaceNew": 32.2,
   "candidates": [
-    {
-      "driverIds": [
-        "antonelli",
-        "hamilton",
-        "leclerc"
-      ],
-      "names": [
-        "Andrea Kimi Antonelli",
-        "Lewis Hamilton",
-        "Charles Leclerc"
-      ],
-      "prob": 2.641,
-      "perDriver": [
-        {
-          "driverId": "antonelli",
-          "name": "Andrea Kimi Antonelli",
-          "weight": 112.134,
-          "seasonPodiums": 16,
-          "recentPodiums": 8,
-          "constructorId": "mercedes",
-          "constructor": "Mercedes",
-          "constructorStrength": 1.0,
-          "finishProb": 0.931,
-          "uncertainty": 0.345,
-          "gridPosition": null
-        },
-        {
-          "driverId": "hamilton",
-          "name": "Lewis Hamilton",
-          "weight": 63.971,
-          "seasonPodiums": 7,
-          "recentPodiums": 2,
-          "constructorId": "ferrari",
-          "constructor": "Ferrari",
-          "constructorStrength": 0.782,
-          "finishProb": 0.924,
-          "uncertainty": 0.355,
-          "gridPosition": null
-        },
-        {
-          "driverId": "leclerc",
-          "name": "Charles Leclerc",
-          "weight": 82.702,
-          "seasonPodiums": 6,
-          "recentPodiums": 2,
-          "constructorId": "ferrari",
-          "constructor": "Ferrari",
-          "constructorStrength": 0.782,
-          "finishProb": 0.92,
-          "uncertainty": 0.347,
-          "gridPosition": null
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "antonelli",
-        "hadjar",
-        "max_verstappen"
-      ],
-      "names": [
-        "Andrea Kimi Antonelli",
-        "Isack Hadjar",
-        "Max Verstappen"
-      ],
-      "prob": 2.323,
-      "perDriver": [
-        {
-          "driverId": "antonelli",
-          "name": "Andrea Kimi Antonelli",
-          "weight": 112.134,
-          "seasonPodiums": 16,
-          "recentPodiums": 8,
-          "constructorId": "mercedes",
-          "constructor": "Mercedes",
-          "constructorStrength": 1.0,
-          "finishProb": 0.931,
-          "uncertainty": 0.345,
-          "gridPosition": null
-        },
-        {
-          "driverId": "hadjar",
-          "name": "Isack Hadjar",
-          "weight": 35.63,
-          "seasonPodiums": 3,
-          "recentPodiums": 2,
-          "constructorId": "red_bull",
-          "constructor": "Red Bull",
-          "constructorStrength": 0.637,
-          "finishProb": 0.921,
-          "uncertainty": 0.477,
-          "gridPosition": null
-        },
-        {
-          "driverId": "max_verstappen",
-          "name": "Max Verstappen",
-          "weight": 132.367,
-          "seasonPodiums": 12,
-          "recentPodiums": 9,
-          "constructorId": "red_bull",
-          "constructor": "Red Bull",
-          "constructorStrength": 0.637,
-          "finishProb": 0.917,
-          "uncertainty": 0.367,
-          "gridPosition": null
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "antonelli",
-        "leclerc",
-        "norris"
-      ],
-      "names": [
-        "Andrea Kimi Antonelli",
-        "Charles Leclerc",
-        "Lando Norris"
-      ],
-      "prob": 2.172,
-      "perDriver": [
-        {
-          "driverId": "antonelli",
-          "name": "Andrea Kimi Antonelli",
-          "weight": 112.134,
-          "seasonPodiums": 16,
-          "recentPodiums": 8,
-          "constructorId": "mercedes",
-          "constructor": "Mercedes",
-          "constructorStrength": 1.0,
-          "finishProb": 0.931,
-          "uncertainty": 0.345,
-          "gridPosition": null
-        },
-        {
-          "driverId": "leclerc",
-          "name": "Charles Leclerc",
-          "weight": 82.702,
-          "seasonPodiums": 6,
-          "recentPodiums": 2,
-          "constructorId": "ferrari",
-          "constructor": "Ferrari",
-          "constructorStrength": 0.782,
-          "finishProb": 0.92,
-          "uncertainty": 0.347,
-          "gridPosition": null
-        },
-        {
-          "driverId": "norris",
-          "name": "Lando Norris",
-          "weight": 49.883,
-          "seasonPodiums": 6,
-          "recentPodiums": 4,
-          "constructorId": "mclaren",
-          "constructor": "McLaren",
-          "constructorStrength": 0.61,
-          "finishProb": 0.932,
-          "uncertainty": 0.361,
-          "gridPosition": null
-        }
-      ]
-    },
     {
       "driverIds": [
         "antonelli",
@@ -211,153 +49,99 @@
         "Max Verstappen",
         "Oscar Piastri"
       ],
-      "prob": 1.711,
+      "prob": 3.052,
       "perDriver": [
         {
           "driverId": "antonelli",
           "name": "Andrea Kimi Antonelli",
-          "weight": 112.134,
-          "seasonPodiums": 16,
-          "recentPodiums": 8,
+          "weight": 138.023,
+          "seasonPodiums": 17,
+          "recentPodiums": 7,
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.931,
-          "uncertainty": 0.345,
+          "finishProb": 0.959,
+          "uncertainty": 0.348,
           "gridPosition": null
         },
         {
           "driverId": "max_verstappen",
           "name": "Max Verstappen",
-          "weight": 132.367,
-          "seasonPodiums": 12,
+          "weight": 130.042,
+          "seasonPodiums": 13,
           "recentPodiums": 9,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.637,
-          "finishProb": 0.917,
-          "uncertainty": 0.367,
+          "constructorStrength": 0.643,
+          "finishProb": 0.95,
+          "uncertainty": 0.352,
           "gridPosition": null
         },
         {
           "driverId": "piastri",
           "name": "Oscar Piastri",
-          "weight": 26.697,
-          "seasonPodiums": 2,
-          "recentPodiums": 0,
+          "weight": 37.837,
+          "seasonPodiums": 4,
+          "recentPodiums": 2,
           "constructorId": "mclaren",
           "constructor": "McLaren",
-          "constructorStrength": 0.61,
-          "finishProb": 0.935,
-          "uncertainty": 0.365,
+          "constructorStrength": 0.643,
+          "finishProb": 0.961,
+          "uncertainty": 0.364,
           "gridPosition": null
         }
       ]
     },
     {
       "driverIds": [
+        "antonelli",
         "hadjar",
-        "leclerc",
         "max_verstappen"
       ],
       "names": [
+        "Andrea Kimi Antonelli",
         "Isack Hadjar",
-        "Charles Leclerc",
         "Max Verstappen"
       ],
-      "prob": 1.628,
+      "prob": 2.835,
       "perDriver": [
+        {
+          "driverId": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "weight": 138.023,
+          "seasonPodiums": 17,
+          "recentPodiums": 7,
+          "constructorId": "mercedes",
+          "constructor": "Mercedes",
+          "constructorStrength": 1.0,
+          "finishProb": 0.959,
+          "uncertainty": 0.348,
+          "gridPosition": null
+        },
         {
           "driverId": "hadjar",
           "name": "Isack Hadjar",
-          "weight": 35.63,
+          "weight": 36.413,
           "seasonPodiums": 3,
           "recentPodiums": 2,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.637,
-          "finishProb": 0.921,
-          "uncertainty": 0.477,
-          "gridPosition": null
-        },
-        {
-          "driverId": "leclerc",
-          "name": "Charles Leclerc",
-          "weight": 82.702,
-          "seasonPodiums": 6,
-          "recentPodiums": 2,
-          "constructorId": "ferrari",
-          "constructor": "Ferrari",
-          "constructorStrength": 0.782,
-          "finishProb": 0.92,
-          "uncertainty": 0.347,
+          "constructorStrength": 0.643,
+          "finishProb": 0.953,
+          "uncertainty": 0.452,
           "gridPosition": null
         },
         {
           "driverId": "max_verstappen",
           "name": "Max Verstappen",
-          "weight": 132.367,
-          "seasonPodiums": 12,
+          "weight": 130.042,
+          "seasonPodiums": 13,
           "recentPodiums": 9,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.637,
-          "finishProb": 0.917,
-          "uncertainty": 0.367,
-          "gridPosition": null
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "leclerc",
-        "norris",
-        "russell"
-      ],
-      "names": [
-        "Charles Leclerc",
-        "Lando Norris",
-        "George Russell"
-      ],
-      "prob": 1.6,
-      "perDriver": [
-        {
-          "driverId": "leclerc",
-          "name": "Charles Leclerc",
-          "weight": 82.702,
-          "seasonPodiums": 6,
-          "recentPodiums": 2,
-          "constructorId": "ferrari",
-          "constructor": "Ferrari",
-          "constructorStrength": 0.782,
-          "finishProb": 0.92,
-          "uncertainty": 0.347,
-          "gridPosition": null
-        },
-        {
-          "driverId": "norris",
-          "name": "Lando Norris",
-          "weight": 49.883,
-          "seasonPodiums": 6,
-          "recentPodiums": 4,
-          "constructorId": "mclaren",
-          "constructor": "McLaren",
-          "constructorStrength": 0.61,
-          "finishProb": 0.932,
-          "uncertainty": 0.361,
-          "gridPosition": null
-        },
-        {
-          "driverId": "russell",
-          "name": "George Russell",
-          "weight": 87.01,
-          "seasonPodiums": 8,
-          "recentPodiums": 3,
-          "constructorId": "mercedes",
-          "constructor": "Mercedes",
-          "constructorStrength": 1.0,
-          "finishProb": 0.927,
-          "uncertainty": 0.321,
+          "constructorStrength": 0.643,
+          "finishProb": 0.95,
+          "uncertainty": 0.352,
           "gridPosition": null
         }
       ]
@@ -365,53 +149,53 @@
     {
       "driverIds": [
         "antonelli",
-        "hamilton",
+        "leclerc",
         "norris"
       ],
       "names": [
         "Andrea Kimi Antonelli",
-        "Lewis Hamilton",
+        "Charles Leclerc",
         "Lando Norris"
       ],
-      "prob": 1.525,
+      "prob": 2.298,
       "perDriver": [
         {
           "driverId": "antonelli",
           "name": "Andrea Kimi Antonelli",
-          "weight": 112.134,
-          "seasonPodiums": 16,
-          "recentPodiums": 8,
+          "weight": 138.023,
+          "seasonPodiums": 17,
+          "recentPodiums": 7,
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.931,
-          "uncertainty": 0.345,
+          "finishProb": 0.959,
+          "uncertainty": 0.348,
           "gridPosition": null
         },
         {
-          "driverId": "hamilton",
-          "name": "Lewis Hamilton",
-          "weight": 63.971,
-          "seasonPodiums": 7,
+          "driverId": "leclerc",
+          "name": "Charles Leclerc",
+          "weight": 57.885,
+          "seasonPodiums": 6,
           "recentPodiums": 2,
           "constructorId": "ferrari",
           "constructor": "Ferrari",
-          "constructorStrength": 0.782,
-          "finishProb": 0.924,
-          "uncertainty": 0.355,
+          "constructorStrength": 0.749,
+          "finishProb": 0.952,
+          "uncertainty": 0.337,
           "gridPosition": null
         },
         {
           "driverId": "norris",
           "name": "Lando Norris",
-          "weight": 49.883,
-          "seasonPodiums": 6,
-          "recentPodiums": 4,
+          "weight": 68.545,
+          "seasonPodiums": 7,
+          "recentPodiums": 3,
           "constructorId": "mclaren",
           "constructor": "McLaren",
-          "constructorStrength": 0.61,
-          "finishProb": 0.932,
-          "uncertainty": 0.361,
+          "constructorStrength": 0.643,
+          "finishProb": 0.959,
+          "uncertainty": 0.36,
           "gridPosition": null
         }
       ]
@@ -427,99 +211,45 @@
         "Isack Hadjar",
         "George Russell"
       ],
-      "prob": 1.514,
+      "prob": 2.214,
       "perDriver": [
         {
           "driverId": "antonelli",
           "name": "Andrea Kimi Antonelli",
-          "weight": 112.134,
-          "seasonPodiums": 16,
-          "recentPodiums": 8,
+          "weight": 138.023,
+          "seasonPodiums": 17,
+          "recentPodiums": 7,
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.931,
-          "uncertainty": 0.345,
+          "finishProb": 0.959,
+          "uncertainty": 0.348,
           "gridPosition": null
         },
         {
           "driverId": "hadjar",
           "name": "Isack Hadjar",
-          "weight": 35.63,
+          "weight": 36.413,
           "seasonPodiums": 3,
           "recentPodiums": 2,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.637,
-          "finishProb": 0.921,
-          "uncertainty": 0.477,
+          "constructorStrength": 0.643,
+          "finishProb": 0.953,
+          "uncertainty": 0.452,
           "gridPosition": null
         },
         {
           "driverId": "russell",
           "name": "George Russell",
-          "weight": 87.01,
-          "seasonPodiums": 8,
+          "weight": 105.482,
+          "seasonPodiums": 9,
           "recentPodiums": 3,
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.927,
-          "uncertainty": 0.321,
-          "gridPosition": null
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "antonelli",
-        "hadjar",
-        "leclerc"
-      ],
-      "names": [
-        "Andrea Kimi Antonelli",
-        "Isack Hadjar",
-        "Charles Leclerc"
-      ],
-      "prob": 1.42,
-      "perDriver": [
-        {
-          "driverId": "antonelli",
-          "name": "Andrea Kimi Antonelli",
-          "weight": 112.134,
-          "seasonPodiums": 16,
-          "recentPodiums": 8,
-          "constructorId": "mercedes",
-          "constructor": "Mercedes",
-          "constructorStrength": 1.0,
-          "finishProb": 0.931,
-          "uncertainty": 0.345,
-          "gridPosition": null
-        },
-        {
-          "driverId": "hadjar",
-          "name": "Isack Hadjar",
-          "weight": 35.63,
-          "seasonPodiums": 3,
-          "recentPodiums": 2,
-          "constructorId": "red_bull",
-          "constructor": "Red Bull",
-          "constructorStrength": 0.637,
-          "finishProb": 0.921,
-          "uncertainty": 0.477,
-          "gridPosition": null
-        },
-        {
-          "driverId": "leclerc",
-          "name": "Charles Leclerc",
-          "weight": 82.702,
-          "seasonPodiums": 6,
-          "recentPodiums": 2,
-          "constructorId": "ferrari",
-          "constructor": "Ferrari",
-          "constructorStrength": 0.782,
-          "finishProb": 0.92,
-          "uncertainty": 0.347,
+          "finishProb": 0.956,
+          "uncertainty": 0.327,
           "gridPosition": null
         }
       ]
@@ -535,99 +265,315 @@
         "Oscar Piastri",
         "George Russell"
       ],
-      "prob": 1.289,
+      "prob": 1.989,
       "perDriver": [
         {
           "driverId": "max_verstappen",
           "name": "Max Verstappen",
-          "weight": 132.367,
-          "seasonPodiums": 12,
+          "weight": 130.042,
+          "seasonPodiums": 13,
           "recentPodiums": 9,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.637,
-          "finishProb": 0.917,
-          "uncertainty": 0.367,
+          "constructorStrength": 0.643,
+          "finishProb": 0.95,
+          "uncertainty": 0.352,
           "gridPosition": null
         },
         {
           "driverId": "piastri",
           "name": "Oscar Piastri",
-          "weight": 26.697,
-          "seasonPodiums": 2,
-          "recentPodiums": 0,
+          "weight": 37.837,
+          "seasonPodiums": 4,
+          "recentPodiums": 2,
           "constructorId": "mclaren",
           "constructor": "McLaren",
-          "constructorStrength": 0.61,
-          "finishProb": 0.935,
-          "uncertainty": 0.365,
+          "constructorStrength": 0.643,
+          "finishProb": 0.961,
+          "uncertainty": 0.364,
           "gridPosition": null
         },
         {
           "driverId": "russell",
           "name": "George Russell",
-          "weight": 87.01,
-          "seasonPodiums": 8,
+          "weight": 105.482,
+          "seasonPodiums": 9,
           "recentPodiums": 3,
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.927,
-          "uncertainty": 0.321,
+          "finishProb": 0.956,
+          "uncertainty": 0.327,
           "gridPosition": null
         }
       ]
     },
     {
       "driverIds": [
-        "hadjar",
+        "antonelli",
         "hamilton",
-        "max_verstappen"
+        "norris"
       ],
       "names": [
-        "Isack Hadjar",
+        "Andrea Kimi Antonelli",
         "Lewis Hamilton",
-        "Max Verstappen"
+        "Lando Norris"
       ],
-      "prob": 1.276,
+      "prob": 1.607,
       "perDriver": [
         {
-          "driverId": "hadjar",
-          "name": "Isack Hadjar",
-          "weight": 35.63,
-          "seasonPodiums": 3,
-          "recentPodiums": 2,
-          "constructorId": "red_bull",
-          "constructor": "Red Bull",
-          "constructorStrength": 0.637,
-          "finishProb": 0.921,
-          "uncertainty": 0.477,
+          "driverId": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "weight": 138.023,
+          "seasonPodiums": 17,
+          "recentPodiums": 7,
+          "constructorId": "mercedes",
+          "constructor": "Mercedes",
+          "constructorStrength": 1.0,
+          "finishProb": 0.959,
+          "uncertainty": 0.348,
           "gridPosition": null
         },
         {
           "driverId": "hamilton",
           "name": "Lewis Hamilton",
-          "weight": 63.971,
+          "weight": 45.316,
           "seasonPodiums": 7,
           "recentPodiums": 2,
           "constructorId": "ferrari",
           "constructor": "Ferrari",
-          "constructorStrength": 0.782,
-          "finishProb": 0.924,
-          "uncertainty": 0.355,
+          "constructorStrength": 0.749,
+          "finishProb": 0.954,
+          "uncertainty": 0.344,
           "gridPosition": null
         },
         {
-          "driverId": "max_verstappen",
-          "name": "Max Verstappen",
-          "weight": 132.367,
-          "seasonPodiums": 12,
-          "recentPodiums": 9,
+          "driverId": "norris",
+          "name": "Lando Norris",
+          "weight": 68.545,
+          "seasonPodiums": 7,
+          "recentPodiums": 3,
+          "constructorId": "mclaren",
+          "constructor": "McLaren",
+          "constructorStrength": 0.643,
+          "finishProb": 0.959,
+          "uncertainty": 0.36,
+          "gridPosition": null
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "leclerc",
+        "norris",
+        "russell"
+      ],
+      "names": [
+        "Charles Leclerc",
+        "Lando Norris",
+        "George Russell"
+      ],
+      "prob": 1.461,
+      "perDriver": [
+        {
+          "driverId": "leclerc",
+          "name": "Charles Leclerc",
+          "weight": 57.885,
+          "seasonPodiums": 6,
+          "recentPodiums": 2,
+          "constructorId": "ferrari",
+          "constructor": "Ferrari",
+          "constructorStrength": 0.749,
+          "finishProb": 0.952,
+          "uncertainty": 0.337,
+          "gridPosition": null
+        },
+        {
+          "driverId": "norris",
+          "name": "Lando Norris",
+          "weight": 68.545,
+          "seasonPodiums": 7,
+          "recentPodiums": 3,
+          "constructorId": "mclaren",
+          "constructor": "McLaren",
+          "constructorStrength": 0.643,
+          "finishProb": 0.959,
+          "uncertainty": 0.36,
+          "gridPosition": null
+        },
+        {
+          "driverId": "russell",
+          "name": "George Russell",
+          "weight": 105.482,
+          "seasonPodiums": 9,
+          "recentPodiums": 3,
+          "constructorId": "mercedes",
+          "constructor": "Mercedes",
+          "constructorStrength": 1.0,
+          "finishProb": 0.956,
+          "uncertainty": 0.327,
+          "gridPosition": null
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "hadjar",
+        "norris"
+      ],
+      "names": [
+        "Andrea Kimi Antonelli",
+        "Isack Hadjar",
+        "Lando Norris"
+      ],
+      "prob": 1.335,
+      "perDriver": [
+        {
+          "driverId": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "weight": 138.023,
+          "seasonPodiums": 17,
+          "recentPodiums": 7,
+          "constructorId": "mercedes",
+          "constructor": "Mercedes",
+          "constructorStrength": 1.0,
+          "finishProb": 0.959,
+          "uncertainty": 0.348,
+          "gridPosition": null
+        },
+        {
+          "driverId": "hadjar",
+          "name": "Isack Hadjar",
+          "weight": 36.413,
+          "seasonPodiums": 3,
+          "recentPodiums": 2,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.637,
-          "finishProb": 0.917,
-          "uncertainty": 0.367,
+          "constructorStrength": 0.643,
+          "finishProb": 0.953,
+          "uncertainty": 0.452,
+          "gridPosition": null
+        },
+        {
+          "driverId": "norris",
+          "name": "Lando Norris",
+          "weight": 68.545,
+          "seasonPodiums": 7,
+          "recentPodiums": 3,
+          "constructorId": "mclaren",
+          "constructor": "McLaren",
+          "constructorStrength": 0.643,
+          "finishProb": 0.959,
+          "uncertainty": 0.36,
+          "gridPosition": null
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "hamilton",
+        "leclerc"
+      ],
+      "names": [
+        "Andrea Kimi Antonelli",
+        "Lewis Hamilton",
+        "Charles Leclerc"
+      ],
+      "prob": 1.311,
+      "perDriver": [
+        {
+          "driverId": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "weight": 138.023,
+          "seasonPodiums": 17,
+          "recentPodiums": 7,
+          "constructorId": "mercedes",
+          "constructor": "Mercedes",
+          "constructorStrength": 1.0,
+          "finishProb": 0.959,
+          "uncertainty": 0.348,
+          "gridPosition": null
+        },
+        {
+          "driverId": "hamilton",
+          "name": "Lewis Hamilton",
+          "weight": 45.316,
+          "seasonPodiums": 7,
+          "recentPodiums": 2,
+          "constructorId": "ferrari",
+          "constructor": "Ferrari",
+          "constructorStrength": 0.749,
+          "finishProb": 0.954,
+          "uncertainty": 0.344,
+          "gridPosition": null
+        },
+        {
+          "driverId": "leclerc",
+          "name": "Charles Leclerc",
+          "weight": 57.885,
+          "seasonPodiums": 6,
+          "recentPodiums": 2,
+          "constructorId": "ferrari",
+          "constructor": "Ferrari",
+          "constructorStrength": 0.749,
+          "finishProb": 0.952,
+          "uncertainty": 0.337,
+          "gridPosition": null
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "hadjar",
+        "leclerc"
+      ],
+      "names": [
+        "Andrea Kimi Antonelli",
+        "Isack Hadjar",
+        "Charles Leclerc"
+      ],
+      "prob": 1.003,
+      "perDriver": [
+        {
+          "driverId": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "weight": 138.023,
+          "seasonPodiums": 17,
+          "recentPodiums": 7,
+          "constructorId": "mercedes",
+          "constructor": "Mercedes",
+          "constructorStrength": 1.0,
+          "finishProb": 0.959,
+          "uncertainty": 0.348,
+          "gridPosition": null
+        },
+        {
+          "driverId": "hadjar",
+          "name": "Isack Hadjar",
+          "weight": 36.413,
+          "seasonPodiums": 3,
+          "recentPodiums": 2,
+          "constructorId": "red_bull",
+          "constructor": "Red Bull",
+          "constructorStrength": 0.643,
+          "finishProb": 0.953,
+          "uncertainty": 0.452,
+          "gridPosition": null
+        },
+        {
+          "driverId": "leclerc",
+          "name": "Charles Leclerc",
+          "weight": 57.885,
+          "seasonPodiums": 6,
+          "recentPodiums": 2,
+          "constructorId": "ferrari",
+          "constructor": "Ferrari",
+          "constructorStrength": 0.749,
+          "finishProb": 0.952,
+          "uncertainty": 0.337,
           "gridPosition": null
         }
       ]
@@ -636,52 +582,106 @@
       "driverIds": [
         "hadjar",
         "leclerc",
-        "russell"
+        "max_verstappen"
       ],
       "names": [
         "Isack Hadjar",
         "Charles Leclerc",
-        "George Russell"
+        "Max Verstappen"
       ],
-      "prob": 1.083,
+      "prob": 0.812,
       "perDriver": [
         {
           "driverId": "hadjar",
           "name": "Isack Hadjar",
-          "weight": 35.63,
+          "weight": 36.413,
           "seasonPodiums": 3,
           "recentPodiums": 2,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.637,
-          "finishProb": 0.921,
-          "uncertainty": 0.477,
+          "constructorStrength": 0.643,
+          "finishProb": 0.953,
+          "uncertainty": 0.452,
           "gridPosition": null
         },
         {
           "driverId": "leclerc",
           "name": "Charles Leclerc",
-          "weight": 82.702,
+          "weight": 57.885,
           "seasonPodiums": 6,
           "recentPodiums": 2,
           "constructorId": "ferrari",
           "constructor": "Ferrari",
-          "constructorStrength": 0.782,
-          "finishProb": 0.92,
-          "uncertainty": 0.347,
+          "constructorStrength": 0.749,
+          "finishProb": 0.952,
+          "uncertainty": 0.337,
+          "gridPosition": null
+        },
+        {
+          "driverId": "max_verstappen",
+          "name": "Max Verstappen",
+          "weight": 130.042,
+          "seasonPodiums": 13,
+          "recentPodiums": 9,
+          "constructorId": "red_bull",
+          "constructor": "Red Bull",
+          "constructorStrength": 0.643,
+          "finishProb": 0.95,
+          "uncertainty": 0.352,
+          "gridPosition": null
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "hadjar",
+        "norris",
+        "russell"
+      ],
+      "names": [
+        "Isack Hadjar",
+        "Lando Norris",
+        "George Russell"
+      ],
+      "prob": 0.805,
+      "perDriver": [
+        {
+          "driverId": "hadjar",
+          "name": "Isack Hadjar",
+          "weight": 36.413,
+          "seasonPodiums": 3,
+          "recentPodiums": 2,
+          "constructorId": "red_bull",
+          "constructor": "Red Bull",
+          "constructorStrength": 0.643,
+          "finishProb": 0.953,
+          "uncertainty": 0.452,
+          "gridPosition": null
+        },
+        {
+          "driverId": "norris",
+          "name": "Lando Norris",
+          "weight": 68.545,
+          "seasonPodiums": 7,
+          "recentPodiums": 3,
+          "constructorId": "mclaren",
+          "constructor": "McLaren",
+          "constructorStrength": 0.643,
+          "finishProb": 0.959,
+          "uncertainty": 0.36,
           "gridPosition": null
         },
         {
           "driverId": "russell",
           "name": "George Russell",
-          "weight": 87.01,
-          "seasonPodiums": 8,
+          "weight": 105.482,
+          "seasonPodiums": 9,
           "recentPodiums": 3,
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.927,
-          "uncertainty": 0.321,
+          "finishProb": 0.956,
+          "uncertainty": 0.327,
           "gridPosition": null
         }
       ]
@@ -694,43 +694,7 @@
         "max_verstappen",
         "russell"
       ],
-      "prob": 5.902,
-      "happened": true
-    },
-    {
-      "driverIds": [
-        "antonelli",
-        "leclerc",
-        "max_verstappen"
-      ],
-      "prob": 5.687,
-      "happened": true
-    },
-    {
-      "driverIds": [
-        "leclerc",
-        "max_verstappen",
-        "russell"
-      ],
-      "prob": 4.488,
-      "happened": true
-    },
-    {
-      "driverIds": [
-        "antonelli",
-        "hamilton",
-        "max_verstappen"
-      ],
-      "prob": 4.293,
-      "happened": true
-    },
-    {
-      "driverIds": [
-        "antonelli",
-        "leclerc",
-        "russell"
-      ],
-      "prob": 3.912,
+      "prob": 11.408,
       "happened": true
     },
     {
@@ -739,34 +703,34 @@
         "max_verstappen",
         "norris"
       ],
-      "prob": 3.438,
-      "happened": true
-    },
-    {
-      "driverIds": [
-        "hamilton",
-        "max_verstappen",
-        "russell"
-      ],
-      "prob": 3.3,
-      "happened": true
-    },
-    {
-      "driverIds": [
-        "hamilton",
-        "leclerc",
-        "max_verstappen"
-      ],
-      "prob": 3.056,
+      "prob": 6.224,
       "happened": true
     },
     {
       "driverIds": [
         "antonelli",
-        "hamilton",
+        "leclerc",
+        "max_verstappen"
+      ],
+      "prob": 5.175,
+      "happened": true
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "norris",
         "russell"
       ],
-      "prob": 2.699,
+      "prob": 4.773,
+      "happened": true
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "leclerc",
+        "russell"
+      ],
+      "prob": 4.103,
       "happened": true
     },
     {
@@ -775,79 +739,25 @@
         "norris",
         "russell"
       ],
-      "prob": 2.659,
+      "prob": 3.958,
       "happened": true
     },
     {
       "driverIds": [
         "antonelli",
         "hamilton",
-        "leclerc"
-      ],
-      "prob": 2.641,
-      "happened": false
-    },
-    {
-      "driverIds": [
-        "leclerc",
-        "max_verstappen",
-        "norris"
-      ],
-      "prob": 2.464,
-      "happened": true
-    },
-    {
-      "driverIds": [
-        "antonelli",
-        "hadjar",
         "max_verstappen"
       ],
-      "prob": 2.323,
-      "happened": false
-    },
-    {
-      "driverIds": [
-        "antonelli",
-        "norris",
-        "russell"
-      ],
-      "prob": 2.24,
+      "prob": 3.691,
       "happened": true
     },
     {
       "driverIds": [
-        "antonelli",
         "leclerc",
-        "norris"
-      ],
-      "prob": 2.172,
-      "happened": false
-    },
-    {
-      "driverIds": [
-        "hamilton",
-        "leclerc",
-        "russell"
-      ],
-      "prob": 1.942,
-      "happened": true
-    },
-    {
-      "driverIds": [
-        "hamilton",
-        "max_verstappen",
-        "norris"
-      ],
-      "prob": 1.855,
-      "happened": true
-    },
-    {
-      "driverIds": [
-        "hadjar",
         "max_verstappen",
         "russell"
       ],
-      "prob": 1.825,
+      "prob": 3.264,
       "happened": true
     },
     {
@@ -856,97 +766,25 @@
         "max_verstappen",
         "piastri"
       ],
-      "prob": 1.711,
-      "happened": false
-    },
-    {
-      "driverIds": [
-        "hadjar",
-        "leclerc",
-        "max_verstappen"
-      ],
-      "prob": 1.628,
-      "happened": false
-    },
-    {
-      "driverIds": [
-        "leclerc",
-        "norris",
-        "russell"
-      ],
-      "prob": 1.6,
+      "prob": 3.052,
       "happened": false
     },
     {
       "driverIds": [
         "antonelli",
         "hamilton",
-        "norris"
-      ],
-      "prob": 1.525,
-      "happened": false
-    },
-    {
-      "driverIds": [
-        "antonelli",
-        "hadjar",
         "russell"
       ],
-      "prob": 1.514,
-      "happened": false
-    },
-    {
-      "driverIds": [
-        "antonelli",
-        "hadjar",
-        "leclerc"
-      ],
-      "prob": 1.42,
-      "happened": false
-    },
-    {
-      "driverIds": [
-        "max_verstappen",
-        "piastri",
-        "russell"
-      ],
-      "prob": 1.289,
-      "happened": false
-    },
-    {
-      "driverIds": [
-        "hadjar",
-        "hamilton",
-        "max_verstappen"
-      ],
-      "prob": 1.276,
-      "happened": false
-    },
-    {
-      "driverIds": [
-        "leclerc",
-        "max_verstappen",
-        "piastri"
-      ],
-      "prob": 1.212,
+      "prob": 2.95,
       "happened": true
     },
     {
       "driverIds": [
-        "hamilton",
-        "norris",
-        "russell"
-      ],
-      "prob": 1.146,
-      "happened": true
-    },
-    {
-      "driverIds": [
+        "antonelli",
         "hadjar",
-        "leclerc",
-        "russell"
+        "max_verstappen"
       ],
-      "prob": 1.083,
+      "prob": 2.835,
       "happened": false
     },
     {
@@ -955,8 +793,134 @@
         "piastri",
         "russell"
       ],
-      "prob": 1.082,
+      "prob": 2.51,
+      "happened": true
+    },
+    {
+      "driverIds": [
+        "hamilton",
+        "max_verstappen",
+        "russell"
+      ],
+      "prob": 2.303,
+      "happened": true
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "leclerc",
+        "norris"
+      ],
+      "prob": 2.298,
       "happened": false
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "hadjar",
+        "russell"
+      ],
+      "prob": 2.214,
+      "happened": false
+    },
+    {
+      "driverIds": [
+        "max_verstappen",
+        "piastri",
+        "russell"
+      ],
+      "prob": 1.989,
+      "happened": false
+    },
+    {
+      "driverIds": [
+        "leclerc",
+        "max_verstappen",
+        "norris"
+      ],
+      "prob": 1.924,
+      "happened": true
+    },
+    {
+      "driverIds": [
+        "hadjar",
+        "max_verstappen",
+        "russell"
+      ],
+      "prob": 1.734,
+      "happened": true
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "hamilton",
+        "norris"
+      ],
+      "prob": 1.607,
+      "happened": false
+    },
+    {
+      "driverIds": [
+        "leclerc",
+        "norris",
+        "russell"
+      ],
+      "prob": 1.461,
+      "happened": false
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "norris",
+        "piastri"
+      ],
+      "prob": 1.335,
+      "happened": true
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "hadjar",
+        "norris"
+      ],
+      "prob": 1.335,
+      "happened": false
+    },
+    {
+      "driverIds": [
+        "hamilton",
+        "max_verstappen",
+        "norris"
+      ],
+      "prob": 1.325,
+      "happened": true
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "hamilton",
+        "leclerc"
+      ],
+      "prob": 1.311,
+      "happened": false
+    },
+    {
+      "driverIds": [
+        "max_verstappen",
+        "norris",
+        "piastri"
+      ],
+      "prob": 1.148,
+      "happened": true
+    },
+    {
+      "driverIds": [
+        "hamilton",
+        "leclerc",
+        "max_verstappen"
+      ],
+      "prob": 1.078,
+      "happened": true
     },
     {
       "driverIds": [
@@ -964,25 +928,7 @@
         "leclerc",
         "piastri"
       ],
-      "prob": 1.068,
-      "happened": true
-    },
-    {
-      "driverIds": [
-        "hamilton",
-        "leclerc",
-        "norris"
-      ],
-      "prob": 1.037,
-      "happened": false
-    },
-    {
-      "driverIds": [
-        "antonelli",
-        "hadjar",
-        "hamilton"
-      ],
-      "prob": 1.036,
+      "prob": 1.07,
       "happened": true
     },
     {
@@ -991,325 +937,1460 @@
         "max_verstappen",
         "norris"
       ],
-      "prob": 1.033,
+      "prob": 1.05,
       "happened": true
+    },
+    {
+      "driverIds": [
+        "hamilton",
+        "norris",
+        "russell"
+      ],
+      "prob": 1.047,
+      "happened": true
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "hadjar",
+        "leclerc"
+      ],
+      "prob": 1.003,
+      "happened": false
     }
   ],
   "driverForm": [
     {
-      "driverId": "max_verstappen",
-      "name": "Max Verstappen",
-      "weight": 132.367,
-      "seasonPodiums": 12,
-      "recentPodiums": 9,
-      "constructorId": "red_bull",
-      "constructor": "Red Bull",
-      "constructorStrength": 0.637,
-      "finishProb": 0.917,
-      "uncertainty": 0.367,
-      "gridPosition": null
-    },
-    {
       "driverId": "antonelli",
       "name": "Andrea Kimi Antonelli",
-      "weight": 112.134,
-      "seasonPodiums": 16,
-      "recentPodiums": 8,
+      "weight": 138.023,
+      "seasonPodiums": 17,
+      "recentPodiums": 7,
       "constructorId": "mercedes",
       "constructor": "Mercedes",
       "constructorStrength": 1.0,
-      "finishProb": 0.931,
-      "uncertainty": 0.345,
+      "finishProb": 0.959,
+      "uncertainty": 0.348,
+      "gridPosition": null
+    },
+    {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "weight": 130.042,
+      "seasonPodiums": 13,
+      "recentPodiums": 9,
+      "constructorId": "red_bull",
+      "constructor": "Red Bull",
+      "constructorStrength": 0.643,
+      "finishProb": 0.95,
+      "uncertainty": 0.352,
       "gridPosition": null
     },
     {
       "driverId": "russell",
       "name": "George Russell",
-      "weight": 87.01,
-      "seasonPodiums": 8,
+      "weight": 105.482,
+      "seasonPodiums": 9,
       "recentPodiums": 3,
       "constructorId": "mercedes",
       "constructor": "Mercedes",
       "constructorStrength": 1.0,
-      "finishProb": 0.927,
-      "uncertainty": 0.321,
-      "gridPosition": null
-    },
-    {
-      "driverId": "leclerc",
-      "name": "Charles Leclerc",
-      "weight": 82.702,
-      "seasonPodiums": 6,
-      "recentPodiums": 2,
-      "constructorId": "ferrari",
-      "constructor": "Ferrari",
-      "constructorStrength": 0.782,
-      "finishProb": 0.92,
-      "uncertainty": 0.347,
-      "gridPosition": null
-    },
-    {
-      "driverId": "hamilton",
-      "name": "Lewis Hamilton",
-      "weight": 63.971,
-      "seasonPodiums": 7,
-      "recentPodiums": 2,
-      "constructorId": "ferrari",
-      "constructor": "Ferrari",
-      "constructorStrength": 0.782,
-      "finishProb": 0.924,
-      "uncertainty": 0.355,
+      "finishProb": 0.956,
+      "uncertainty": 0.327,
       "gridPosition": null
     },
     {
       "driverId": "norris",
       "name": "Lando Norris",
-      "weight": 49.883,
-      "seasonPodiums": 6,
-      "recentPodiums": 4,
+      "weight": 68.545,
+      "seasonPodiums": 7,
+      "recentPodiums": 3,
       "constructorId": "mclaren",
       "constructor": "McLaren",
-      "constructorStrength": 0.61,
-      "finishProb": 0.932,
-      "uncertainty": 0.361,
+      "constructorStrength": 0.643,
+      "finishProb": 0.959,
+      "uncertainty": 0.36,
       "gridPosition": null
     },
     {
-      "driverId": "hadjar",
-      "name": "Isack Hadjar",
-      "weight": 35.63,
-      "seasonPodiums": 3,
+      "driverId": "leclerc",
+      "name": "Charles Leclerc",
+      "weight": 57.885,
+      "seasonPodiums": 6,
       "recentPodiums": 2,
-      "constructorId": "red_bull",
-      "constructor": "Red Bull",
-      "constructorStrength": 0.637,
-      "finishProb": 0.921,
-      "uncertainty": 0.477,
+      "constructorId": "ferrari",
+      "constructor": "Ferrari",
+      "constructorStrength": 0.749,
+      "finishProb": 0.952,
+      "uncertainty": 0.337,
+      "gridPosition": null
+    },
+    {
+      "driverId": "hamilton",
+      "name": "Lewis Hamilton",
+      "weight": 45.316,
+      "seasonPodiums": 7,
+      "recentPodiums": 2,
+      "constructorId": "ferrari",
+      "constructor": "Ferrari",
+      "constructorStrength": 0.749,
+      "finishProb": 0.954,
+      "uncertainty": 0.344,
       "gridPosition": null
     },
     {
       "driverId": "piastri",
       "name": "Oscar Piastri",
-      "weight": 26.697,
-      "seasonPodiums": 2,
-      "recentPodiums": 0,
+      "weight": 37.837,
+      "seasonPodiums": 4,
+      "recentPodiums": 2,
       "constructorId": "mclaren",
       "constructor": "McLaren",
-      "constructorStrength": 0.61,
-      "finishProb": 0.935,
-      "uncertainty": 0.365,
+      "constructorStrength": 0.643,
+      "finishProb": 0.961,
+      "uncertainty": 0.364,
       "gridPosition": null
     },
     {
-      "driverId": "sainz",
-      "name": "Carlos Sainz",
-      "weight": 1.941,
-      "seasonPodiums": 0,
-      "recentPodiums": 0,
-      "constructorId": "williams",
-      "constructor": "Williams",
-      "constructorStrength": 0.018,
-      "finishProb": 0.859,
-      "uncertainty": 0.761,
+      "driverId": "hadjar",
+      "name": "Isack Hadjar",
+      "weight": 36.413,
+      "seasonPodiums": 3,
+      "recentPodiums": 2,
+      "constructorId": "red_bull",
+      "constructor": "Red Bull",
+      "constructorStrength": 0.643,
+      "finishProb": 0.953,
+      "uncertainty": 0.452,
       "gridPosition": null
     },
     {
       "driverId": "lawson",
       "name": "Liam Lawson",
-      "weight": 1.692,
+      "weight": 2.291,
       "seasonPodiums": 0,
       "recentPodiums": 0,
       "constructorId": "rb",
       "constructor": "RB F1 Team",
-      "constructorStrength": 0.175,
-      "finishProb": 0.914,
-      "uncertainty": 0.937,
-      "gridPosition": null
-    },
-    {
-      "driverId": "alonso",
-      "name": "Fernando Alonso",
-      "weight": 1.631,
-      "seasonPodiums": 0,
-      "recentPodiums": 0,
-      "constructorId": "aston_martin",
-      "constructor": "Aston Martin",
-      "constructorStrength": 0.011,
-      "finishProb": 0.843,
-      "uncertainty": 0.844,
-      "gridPosition": null
-    },
-    {
-      "driverId": "gasly",
-      "name": "Pierre Gasly",
-      "weight": 1.465,
-      "seasonPodiums": 0,
-      "recentPodiums": 0,
-      "constructorId": "alpine",
-      "constructor": "Alpine F1 Team",
-      "constructorStrength": 0.106,
-      "finishProb": 0.902,
-      "uncertainty": 0.922,
+      "constructorStrength": 0.164,
+      "finishProb": 0.942,
+      "uncertainty": 0.923,
       "gridPosition": null
     },
     {
       "driverId": "arvid_lindblad",
       "name": "Arvid Lindblad",
-      "weight": 0.964,
+      "weight": 1.994,
       "seasonPodiums": 0,
       "recentPodiums": 0,
       "constructorId": "rb",
       "constructor": "RB F1 Team",
-      "constructorStrength": 0.175,
-      "finishProb": 0.912,
-      "uncertainty": 1.136,
+      "constructorStrength": 0.164,
+      "finishProb": 0.941,
+      "uncertainty": 1.121,
+      "gridPosition": null
+    },
+    {
+      "driverId": "sainz",
+      "name": "Carlos Sainz",
+      "weight": 1.931,
+      "seasonPodiums": 0,
+      "recentPodiums": 0,
+      "constructorId": "williams",
+      "constructor": "Williams",
+      "constructorStrength": 0.023,
+      "finishProb": 0.913,
+      "uncertainty": 0.757,
+      "gridPosition": null
+    },
+    {
+      "driverId": "alonso",
+      "name": "Fernando Alonso",
+      "weight": 1.637,
+      "seasonPodiums": 0,
+      "recentPodiums": 0,
+      "constructorId": "aston_martin",
+      "constructor": "Aston Martin",
+      "constructorStrength": 0.01,
+      "finishProb": 0.892,
+      "uncertainty": 0.84,
+      "gridPosition": null
+    },
+    {
+      "driverId": "gasly",
+      "name": "Pierre Gasly",
+      "weight": 1.455,
+      "seasonPodiums": 0,
+      "recentPodiums": 0,
+      "constructorId": "alpine",
+      "constructor": "Alpine F1 Team",
+      "constructorStrength": 0.123,
+      "finishProb": 0.941,
+      "uncertainty": 0.914,
       "gridPosition": null
     },
     {
       "driverId": "hulkenberg",
       "name": "Nico Hülkenberg",
-      "weight": 0.867,
+      "weight": 0.855,
       "seasonPodiums": 0,
       "recentPodiums": 0,
       "constructorId": "audi",
       "constructor": "Audi",
-      "constructorStrength": 0.043,
-      "finishProb": 0.909,
-      "uncertainty": 1.257,
+      "constructorStrength": 0.041,
+      "finishProb": 0.945,
+      "uncertainty": 1.238,
       "gridPosition": null
     },
     {
       "driverId": "albon",
       "name": "Alexander Albon",
-      "weight": 0.643,
+      "weight": 0.641,
       "seasonPodiums": 0,
       "recentPodiums": 0,
       "constructorId": "williams",
       "constructor": "Williams",
-      "constructorStrength": 0.018,
-      "finishProb": 0.863,
-      "uncertainty": 0.843,
-      "gridPosition": null
-    },
-    {
-      "driverId": "ocon",
-      "name": "Esteban Ocon",
-      "weight": 0.541,
-      "seasonPodiums": 0,
-      "recentPodiums": 0,
-      "constructorId": "haas",
-      "constructor": "Haas F1 Team",
-      "constructorStrength": 0.048,
-      "finishProb": 0.907,
-      "uncertainty": 1.076,
+      "constructorStrength": 0.023,
+      "finishProb": 0.915,
+      "uncertainty": 0.839,
       "gridPosition": null
     },
     {
       "driverId": "stroll",
       "name": "Lance Stroll",
-      "weight": 0.358,
+      "weight": 0.36,
       "seasonPodiums": 0,
       "recentPodiums": 0,
       "constructorId": "aston_martin",
       "constructor": "Aston Martin",
-      "constructorStrength": 0.011,
-      "finishProb": 0.837,
-      "uncertainty": 0.896,
+      "constructorStrength": 0.01,
+      "finishProb": 0.887,
+      "uncertainty": 0.893,
       "gridPosition": null
     },
     {
       "driverId": "bottas",
       "name": "Valtteri Bottas",
-      "weight": 0.323,
+      "weight": 0.326,
       "seasonPodiums": 0,
       "recentPodiums": 0,
       "constructorId": "cadillac",
       "constructor": "Cadillac F1 Team",
       "constructorStrength": 0.0,
-      "finishProb": 0.79,
-      "uncertainty": 1.389,
+      "finishProb": 0.864,
+      "uncertainty": 1.376,
       "gridPosition": null
     },
     {
       "driverId": "colapinto",
       "name": "Franco Colapinto",
-      "weight": 0.294,
+      "weight": 0.292,
       "seasonPodiums": 0,
       "recentPodiums": 0,
       "constructorId": "alpine",
       "constructor": "Alpine F1 Team",
-      "constructorStrength": 0.106,
-      "finishProb": 0.904,
-      "uncertainty": 1.192,
+      "constructorStrength": 0.123,
+      "finishProb": 0.942,
+      "uncertainty": 1.184,
       "gridPosition": null
     },
     {
       "driverId": "bortoleto",
       "name": "Gabriel Bortoleto",
-      "weight": 0.243,
+      "weight": 0.24,
       "seasonPodiums": 0,
       "recentPodiums": 0,
       "constructorId": "audi",
       "constructor": "Audi",
-      "constructorStrength": 0.043,
-      "finishProb": 0.911,
-      "uncertainty": 1.473,
+      "constructorStrength": 0.041,
+      "finishProb": 0.947,
+      "uncertainty": 1.456,
       "gridPosition": null
     },
     {
       "driverId": "perez",
       "name": "Sergio Pérez",
-      "weight": 0.199,
+      "weight": 0.201,
       "seasonPodiums": 0,
       "recentPodiums": 0,
       "constructorId": "cadillac",
       "constructor": "Cadillac F1 Team",
       "constructorStrength": 0.0,
-      "finishProb": 0.79,
-      "uncertainty": 1.355,
+      "finishProb": 0.864,
+      "uncertainty": 1.343,
       "gridPosition": null
     },
     {
       "driverId": "rafael_camara",
       "name": "Rafael Camara",
-      "weight": 0.191,
+      "weight": 0.196,
       "seasonPodiums": 0,
       "recentPodiums": 0,
       "constructorId": "haas",
       "constructor": "Haas F1 Team",
-      "constructorStrength": 0.048,
-      "finishProb": 0.903,
-      "uncertainty": 1.404,
-      "gridPosition": null
-    },
-    {
-      "driverId": "ryo_hirakawa",
-      "name": "Ryo Hirakawa",
-      "weight": 0.191,
-      "seasonPodiums": 0,
-      "recentPodiums": 0,
-      "constructorId": "haas",
-      "constructor": "Haas F1 Team",
-      "constructorStrength": 0.048,
-      "finishProb": 0.903,
+      "constructorStrength": 0.044,
+      "finishProb": 0.941,
       "uncertainty": 1.403,
       "gridPosition": null
     },
     {
       "driverId": "bearman",
       "name": "Oliver Bearman",
-      "weight": 0.118,
+      "weight": 0.121,
       "seasonPodiums": 0,
       "recentPodiums": 0,
       "constructorId": "haas",
       "constructor": "Haas F1 Team",
-      "constructorStrength": 0.048,
-      "finishProb": 0.908,
+      "constructorStrength": 0.044,
+      "finishProb": 0.944,
       "uncertainty": 1.29,
       "gridPosition": null
     }
   ],
-  "postQuali": null,
+  "postQuali": {
+    "season": "2026",
+    "round": "23",
+    "raceName": "Abu Dhabi Grand Prix",
+    "chanceNextRaceNew": 58.3,
+    "candidates": [
+      {
+        "driverIds": [
+          "antonelli",
+          "hadjar",
+          "max_verstappen"
+        ],
+        "names": [
+          "Andrea Kimi Antonelli",
+          "Isack Hadjar",
+          "Max Verstappen"
+        ],
+        "prob": 18.439,
+        "perDriver": [
+          {
+            "driverId": "antonelli",
+            "name": "Andrea Kimi Antonelli",
+            "weight": 375.006,
+            "seasonPodiums": 17,
+            "recentPodiums": 7,
+            "constructorId": "mercedes",
+            "constructor": "Mercedes",
+            "constructorStrength": 1.0,
+            "finishProb": 0.959,
+            "uncertainty": 0.35,
+            "gridPosition": 2
+          },
+          {
+            "driverId": "hadjar",
+            "name": "Isack Hadjar",
+            "weight": 271.942,
+            "seasonPodiums": 3,
+            "recentPodiums": 2,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.953,
+            "uncertainty": 0.449,
+            "gridPosition": 1
+          },
+          {
+            "driverId": "max_verstappen",
+            "name": "Max Verstappen",
+            "weight": 197.393,
+            "seasonPodiums": 13,
+            "recentPodiums": 9,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.95,
+            "uncertainty": 0.35,
+            "gridPosition": 4
+          }
+        ]
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "hadjar",
+          "russell"
+        ],
+        "names": [
+          "Andrea Kimi Antonelli",
+          "Isack Hadjar",
+          "George Russell"
+        ],
+        "prob": 17.312,
+        "perDriver": [
+          {
+            "driverId": "antonelli",
+            "name": "Andrea Kimi Antonelli",
+            "weight": 375.006,
+            "seasonPodiums": 17,
+            "recentPodiums": 7,
+            "constructorId": "mercedes",
+            "constructor": "Mercedes",
+            "constructorStrength": 1.0,
+            "finishProb": 0.959,
+            "uncertainty": 0.35,
+            "gridPosition": 2
+          },
+          {
+            "driverId": "hadjar",
+            "name": "Isack Hadjar",
+            "weight": 271.942,
+            "seasonPodiums": 3,
+            "recentPodiums": 2,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.953,
+            "uncertainty": 0.449,
+            "gridPosition": 1
+          },
+          {
+            "driverId": "russell",
+            "name": "George Russell",
+            "weight": 194.325,
+            "seasonPodiums": 9,
+            "recentPodiums": 3,
+            "constructorId": "mercedes",
+            "constructor": "Mercedes",
+            "constructorStrength": 1.0,
+            "finishProb": 0.956,
+            "uncertainty": 0.327,
+            "gridPosition": 3
+          }
+        ]
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "hadjar",
+          "norris"
+        ],
+        "names": [
+          "Andrea Kimi Antonelli",
+          "Isack Hadjar",
+          "Lando Norris"
+        ],
+        "prob": 3.526,
+        "perDriver": [
+          {
+            "driverId": "antonelli",
+            "name": "Andrea Kimi Antonelli",
+            "weight": 375.006,
+            "seasonPodiums": 17,
+            "recentPodiums": 7,
+            "constructorId": "mercedes",
+            "constructor": "Mercedes",
+            "constructorStrength": 1.0,
+            "finishProb": 0.959,
+            "uncertainty": 0.35,
+            "gridPosition": 2
+          },
+          {
+            "driverId": "hadjar",
+            "name": "Isack Hadjar",
+            "weight": 271.942,
+            "seasonPodiums": 3,
+            "recentPodiums": 2,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.953,
+            "uncertainty": 0.449,
+            "gridPosition": 1
+          },
+          {
+            "driverId": "norris",
+            "name": "Lando Norris",
+            "weight": 54.755,
+            "seasonPodiums": 7,
+            "recentPodiums": 3,
+            "constructorId": "mclaren",
+            "constructor": "McLaren",
+            "constructorStrength": 0.643,
+            "finishProb": 0.959,
+            "uncertainty": 0.353,
+            "gridPosition": 7
+          }
+        ]
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "hadjar",
+          "piastri"
+        ],
+        "names": [
+          "Andrea Kimi Antonelli",
+          "Isack Hadjar",
+          "Oscar Piastri"
+        ],
+        "prob": 3.027,
+        "perDriver": [
+          {
+            "driverId": "antonelli",
+            "name": "Andrea Kimi Antonelli",
+            "weight": 375.006,
+            "seasonPodiums": 17,
+            "recentPodiums": 7,
+            "constructorId": "mercedes",
+            "constructor": "Mercedes",
+            "constructorStrength": 1.0,
+            "finishProb": 0.959,
+            "uncertainty": 0.35,
+            "gridPosition": 2
+          },
+          {
+            "driverId": "hadjar",
+            "name": "Isack Hadjar",
+            "weight": 271.942,
+            "seasonPodiums": 3,
+            "recentPodiums": 2,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.953,
+            "uncertainty": 0.449,
+            "gridPosition": 1
+          },
+          {
+            "driverId": "piastri",
+            "name": "Oscar Piastri",
+            "weight": 47.762,
+            "seasonPodiums": 4,
+            "recentPodiums": 2,
+            "constructorId": "mclaren",
+            "constructor": "McLaren",
+            "constructorStrength": 0.643,
+            "finishProb": 0.961,
+            "uncertainty": 0.359,
+            "gridPosition": 5
+          }
+        ]
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "hadjar",
+          "leclerc"
+        ],
+        "names": [
+          "Andrea Kimi Antonelli",
+          "Isack Hadjar",
+          "Charles Leclerc"
+        ],
+        "prob": 2.451,
+        "perDriver": [
+          {
+            "driverId": "antonelli",
+            "name": "Andrea Kimi Antonelli",
+            "weight": 375.006,
+            "seasonPodiums": 17,
+            "recentPodiums": 7,
+            "constructorId": "mercedes",
+            "constructor": "Mercedes",
+            "constructorStrength": 1.0,
+            "finishProb": 0.959,
+            "uncertainty": 0.35,
+            "gridPosition": 2
+          },
+          {
+            "driverId": "hadjar",
+            "name": "Isack Hadjar",
+            "weight": 271.942,
+            "seasonPodiums": 3,
+            "recentPodiums": 2,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.953,
+            "uncertainty": 0.449,
+            "gridPosition": 1
+          },
+          {
+            "driverId": "leclerc",
+            "name": "Charles Leclerc",
+            "weight": 40.751,
+            "seasonPodiums": 6,
+            "recentPodiums": 2,
+            "constructorId": "ferrari",
+            "constructor": "Ferrari",
+            "constructorStrength": 0.749,
+            "finishProb": 0.952,
+            "uncertainty": 0.336,
+            "gridPosition": 8
+          }
+        ]
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "max_verstappen",
+          "piastri"
+        ],
+        "names": [
+          "Andrea Kimi Antonelli",
+          "Max Verstappen",
+          "Oscar Piastri"
+        ],
+        "prob": 2.06,
+        "perDriver": [
+          {
+            "driverId": "antonelli",
+            "name": "Andrea Kimi Antonelli",
+            "weight": 375.006,
+            "seasonPodiums": 17,
+            "recentPodiums": 7,
+            "constructorId": "mercedes",
+            "constructor": "Mercedes",
+            "constructorStrength": 1.0,
+            "finishProb": 0.959,
+            "uncertainty": 0.35,
+            "gridPosition": 2
+          },
+          {
+            "driverId": "max_verstappen",
+            "name": "Max Verstappen",
+            "weight": 197.393,
+            "seasonPodiums": 13,
+            "recentPodiums": 9,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.95,
+            "uncertainty": 0.35,
+            "gridPosition": 4
+          },
+          {
+            "driverId": "piastri",
+            "name": "Oscar Piastri",
+            "weight": 47.762,
+            "seasonPodiums": 4,
+            "recentPodiums": 2,
+            "constructorId": "mclaren",
+            "constructor": "McLaren",
+            "constructorStrength": 0.643,
+            "finishProb": 0.961,
+            "uncertainty": 0.359,
+            "gridPosition": 5
+          }
+        ]
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "norris",
+          "russell"
+        ],
+        "names": [
+          "Isack Hadjar",
+          "Lando Norris",
+          "George Russell"
+        ],
+        "prob": 1.353,
+        "perDriver": [
+          {
+            "driverId": "hadjar",
+            "name": "Isack Hadjar",
+            "weight": 271.942,
+            "seasonPodiums": 3,
+            "recentPodiums": 2,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.953,
+            "uncertainty": 0.449,
+            "gridPosition": 1
+          },
+          {
+            "driverId": "norris",
+            "name": "Lando Norris",
+            "weight": 54.755,
+            "seasonPodiums": 7,
+            "recentPodiums": 3,
+            "constructorId": "mclaren",
+            "constructor": "McLaren",
+            "constructorStrength": 0.643,
+            "finishProb": 0.959,
+            "uncertainty": 0.353,
+            "gridPosition": 7
+          },
+          {
+            "driverId": "russell",
+            "name": "George Russell",
+            "weight": 194.325,
+            "seasonPodiums": 9,
+            "recentPodiums": 3,
+            "constructorId": "mercedes",
+            "constructor": "Mercedes",
+            "constructorStrength": 1.0,
+            "finishProb": 0.956,
+            "uncertainty": 0.327,
+            "gridPosition": 3
+          }
+        ]
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "piastri",
+          "russell"
+        ],
+        "names": [
+          "Isack Hadjar",
+          "Oscar Piastri",
+          "George Russell"
+        ],
+        "prob": 1.144,
+        "perDriver": [
+          {
+            "driverId": "hadjar",
+            "name": "Isack Hadjar",
+            "weight": 271.942,
+            "seasonPodiums": 3,
+            "recentPodiums": 2,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.953,
+            "uncertainty": 0.449,
+            "gridPosition": 1
+          },
+          {
+            "driverId": "piastri",
+            "name": "Oscar Piastri",
+            "weight": 47.762,
+            "seasonPodiums": 4,
+            "recentPodiums": 2,
+            "constructorId": "mclaren",
+            "constructor": "McLaren",
+            "constructorStrength": 0.643,
+            "finishProb": 0.961,
+            "uncertainty": 0.359,
+            "gridPosition": 5
+          },
+          {
+            "driverId": "russell",
+            "name": "George Russell",
+            "weight": 194.325,
+            "seasonPodiums": 9,
+            "recentPodiums": 3,
+            "constructorId": "mercedes",
+            "constructor": "Mercedes",
+            "constructorStrength": 1.0,
+            "finishProb": 0.956,
+            "uncertainty": 0.327,
+            "gridPosition": 3
+          }
+        ]
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "hamilton",
+          "russell"
+        ],
+        "names": [
+          "Isack Hadjar",
+          "Lewis Hamilton",
+          "George Russell"
+        ],
+        "prob": 1.066,
+        "perDriver": [
+          {
+            "driverId": "hadjar",
+            "name": "Isack Hadjar",
+            "weight": 271.942,
+            "seasonPodiums": 3,
+            "recentPodiums": 2,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.953,
+            "uncertainty": 0.449,
+            "gridPosition": 1
+          },
+          {
+            "driverId": "hamilton",
+            "name": "Lewis Hamilton",
+            "weight": 46.716,
+            "seasonPodiums": 7,
+            "recentPodiums": 2,
+            "constructorId": "ferrari",
+            "constructor": "Ferrari",
+            "constructorStrength": 0.749,
+            "finishProb": 0.954,
+            "uncertainty": 0.342,
+            "gridPosition": 6
+          },
+          {
+            "driverId": "russell",
+            "name": "George Russell",
+            "weight": 194.325,
+            "seasonPodiums": 9,
+            "recentPodiums": 3,
+            "constructorId": "mercedes",
+            "constructor": "Mercedes",
+            "constructorStrength": 1.0,
+            "finishProb": 0.956,
+            "uncertainty": 0.327,
+            "gridPosition": 3
+          }
+        ]
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "hamilton",
+          "max_verstappen"
+        ],
+        "names": [
+          "Isack Hadjar",
+          "Lewis Hamilton",
+          "Max Verstappen"
+        ],
+        "prob": 1.059,
+        "perDriver": [
+          {
+            "driverId": "hadjar",
+            "name": "Isack Hadjar",
+            "weight": 271.942,
+            "seasonPodiums": 3,
+            "recentPodiums": 2,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.953,
+            "uncertainty": 0.449,
+            "gridPosition": 1
+          },
+          {
+            "driverId": "hamilton",
+            "name": "Lewis Hamilton",
+            "weight": 46.716,
+            "seasonPodiums": 7,
+            "recentPodiums": 2,
+            "constructorId": "ferrari",
+            "constructor": "Ferrari",
+            "constructorStrength": 0.749,
+            "finishProb": 0.954,
+            "uncertainty": 0.342,
+            "gridPosition": 6
+          },
+          {
+            "driverId": "max_verstappen",
+            "name": "Max Verstappen",
+            "weight": 197.393,
+            "seasonPodiums": 13,
+            "recentPodiums": 9,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.95,
+            "uncertainty": 0.35,
+            "gridPosition": 4
+          }
+        ]
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "leclerc",
+          "max_verstappen"
+        ],
+        "names": [
+          "Isack Hadjar",
+          "Charles Leclerc",
+          "Max Verstappen"
+        ],
+        "prob": 0.899,
+        "perDriver": [
+          {
+            "driverId": "hadjar",
+            "name": "Isack Hadjar",
+            "weight": 271.942,
+            "seasonPodiums": 3,
+            "recentPodiums": 2,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.953,
+            "uncertainty": 0.449,
+            "gridPosition": 1
+          },
+          {
+            "driverId": "leclerc",
+            "name": "Charles Leclerc",
+            "weight": 40.751,
+            "seasonPodiums": 6,
+            "recentPodiums": 2,
+            "constructorId": "ferrari",
+            "constructor": "Ferrari",
+            "constructorStrength": 0.749,
+            "finishProb": 0.952,
+            "uncertainty": 0.336,
+            "gridPosition": 8
+          },
+          {
+            "driverId": "max_verstappen",
+            "name": "Max Verstappen",
+            "weight": 197.393,
+            "seasonPodiums": 13,
+            "recentPodiums": 9,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.95,
+            "uncertainty": 0.35,
+            "gridPosition": 4
+          }
+        ]
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "leclerc",
+          "russell"
+        ],
+        "names": [
+          "Isack Hadjar",
+          "Charles Leclerc",
+          "George Russell"
+        ],
+        "prob": 0.898,
+        "perDriver": [
+          {
+            "driverId": "hadjar",
+            "name": "Isack Hadjar",
+            "weight": 271.942,
+            "seasonPodiums": 3,
+            "recentPodiums": 2,
+            "constructorId": "red_bull",
+            "constructor": "Red Bull",
+            "constructorStrength": 0.643,
+            "finishProb": 0.953,
+            "uncertainty": 0.449,
+            "gridPosition": 1
+          },
+          {
+            "driverId": "leclerc",
+            "name": "Charles Leclerc",
+            "weight": 40.751,
+            "seasonPodiums": 6,
+            "recentPodiums": 2,
+            "constructorId": "ferrari",
+            "constructor": "Ferrari",
+            "constructorStrength": 0.749,
+            "finishProb": 0.952,
+            "uncertainty": 0.336,
+            "gridPosition": 8
+          },
+          {
+            "driverId": "russell",
+            "name": "George Russell",
+            "weight": 194.325,
+            "seasonPodiums": 9,
+            "recentPodiums": 3,
+            "constructorId": "mercedes",
+            "constructor": "Mercedes",
+            "constructorStrength": 1.0,
+            "finishProb": 0.956,
+            "uncertainty": 0.327,
+            "gridPosition": 3
+          }
+        ]
+      }
+    ],
+    "trioBoard": [
+      {
+        "driverIds": [
+          "antonelli",
+          "hadjar",
+          "max_verstappen"
+        ],
+        "prob": 18.439,
+        "happened": false
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "hadjar",
+          "russell"
+        ],
+        "prob": 17.312,
+        "happened": false
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "max_verstappen",
+          "russell"
+        ],
+        "prob": 12.201,
+        "happened": true
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "max_verstappen",
+          "russell"
+        ],
+        "prob": 6.614,
+        "happened": true
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "hadjar",
+          "norris"
+        ],
+        "prob": 3.526,
+        "happened": false
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "hadjar",
+          "piastri"
+        ],
+        "prob": 3.027,
+        "happened": false
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "hadjar",
+          "hamilton"
+        ],
+        "prob": 2.925,
+        "happened": true
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "hadjar",
+          "leclerc"
+        ],
+        "prob": 2.451,
+        "happened": false
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "max_verstappen",
+          "norris"
+        ],
+        "prob": 2.398,
+        "happened": true
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "norris",
+          "russell"
+        ],
+        "prob": 2.188,
+        "happened": true
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "max_verstappen",
+          "piastri"
+        ],
+        "prob": 2.06,
+        "happened": false
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "hamilton",
+          "max_verstappen"
+        ],
+        "prob": 2.005,
+        "happened": true
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "piastri",
+          "russell"
+        ],
+        "prob": 1.867,
+        "happened": true
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "hamilton",
+          "russell"
+        ],
+        "prob": 1.841,
+        "happened": true
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "leclerc",
+          "max_verstappen"
+        ],
+        "prob": 1.613,
+        "happened": true
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "leclerc",
+          "russell"
+        ],
+        "prob": 1.552,
+        "happened": true
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "norris",
+          "russell"
+        ],
+        "prob": 1.353,
+        "happened": false
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "max_verstappen",
+          "norris"
+        ],
+        "prob": 1.287,
+        "happened": true
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "max_verstappen",
+          "piastri"
+        ],
+        "prob": 1.147,
+        "happened": true
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "piastri",
+          "russell"
+        ],
+        "prob": 1.144,
+        "happened": false
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "hamilton",
+          "russell"
+        ],
+        "prob": 1.066,
+        "happened": false
+      },
+      {
+        "driverIds": [
+          "hadjar",
+          "hamilton",
+          "max_verstappen"
+        ],
+        "prob": 1.059,
+        "happened": false
+      }
+    ],
+    "driverForm": [
+      {
+        "driverId": "antonelli",
+        "name": "Andrea Kimi Antonelli",
+        "weight": 375.006,
+        "seasonPodiums": 17,
+        "recentPodiums": 7,
+        "constructorId": "mercedes",
+        "constructor": "Mercedes",
+        "constructorStrength": 1.0,
+        "finishProb": 0.959,
+        "uncertainty": 0.35,
+        "gridPosition": 2
+      },
+      {
+        "driverId": "hadjar",
+        "name": "Isack Hadjar",
+        "weight": 271.942,
+        "seasonPodiums": 3,
+        "recentPodiums": 2,
+        "constructorId": "red_bull",
+        "constructor": "Red Bull",
+        "constructorStrength": 0.643,
+        "finishProb": 0.953,
+        "uncertainty": 0.449,
+        "gridPosition": 1
+      },
+      {
+        "driverId": "max_verstappen",
+        "name": "Max Verstappen",
+        "weight": 197.393,
+        "seasonPodiums": 13,
+        "recentPodiums": 9,
+        "constructorId": "red_bull",
+        "constructor": "Red Bull",
+        "constructorStrength": 0.643,
+        "finishProb": 0.95,
+        "uncertainty": 0.35,
+        "gridPosition": 4
+      },
+      {
+        "driverId": "russell",
+        "name": "George Russell",
+        "weight": 194.325,
+        "seasonPodiums": 9,
+        "recentPodiums": 3,
+        "constructorId": "mercedes",
+        "constructor": "Mercedes",
+        "constructorStrength": 1.0,
+        "finishProb": 0.956,
+        "uncertainty": 0.327,
+        "gridPosition": 3
+      },
+      {
+        "driverId": "norris",
+        "name": "Lando Norris",
+        "weight": 54.755,
+        "seasonPodiums": 7,
+        "recentPodiums": 3,
+        "constructorId": "mclaren",
+        "constructor": "McLaren",
+        "constructorStrength": 0.643,
+        "finishProb": 0.959,
+        "uncertainty": 0.353,
+        "gridPosition": 7
+      },
+      {
+        "driverId": "piastri",
+        "name": "Oscar Piastri",
+        "weight": 47.762,
+        "seasonPodiums": 4,
+        "recentPodiums": 2,
+        "constructorId": "mclaren",
+        "constructor": "McLaren",
+        "constructorStrength": 0.643,
+        "finishProb": 0.961,
+        "uncertainty": 0.359,
+        "gridPosition": 5
+      },
+      {
+        "driverId": "hamilton",
+        "name": "Lewis Hamilton",
+        "weight": 46.716,
+        "seasonPodiums": 7,
+        "recentPodiums": 2,
+        "constructorId": "ferrari",
+        "constructor": "Ferrari",
+        "constructorStrength": 0.749,
+        "finishProb": 0.954,
+        "uncertainty": 0.342,
+        "gridPosition": 6
+      },
+      {
+        "driverId": "leclerc",
+        "name": "Charles Leclerc",
+        "weight": 40.751,
+        "seasonPodiums": 6,
+        "recentPodiums": 2,
+        "constructorId": "ferrari",
+        "constructor": "Ferrari",
+        "constructorStrength": 0.749,
+        "finishProb": 0.952,
+        "uncertainty": 0.336,
+        "gridPosition": 8
+      },
+      {
+        "driverId": "lawson",
+        "name": "Liam Lawson",
+        "weight": 1.709,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "rb",
+        "constructor": "RB F1 Team",
+        "constructorStrength": 0.164,
+        "finishProb": 0.942,
+        "uncertainty": 0.897,
+        "gridPosition": 10
+      },
+      {
+        "driverId": "arvid_lindblad",
+        "name": "Arvid Lindblad",
+        "weight": 1.65,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "rb",
+        "constructor": "RB F1 Team",
+        "constructorStrength": 0.164,
+        "finishProb": 0.941,
+        "uncertainty": 1.09,
+        "gridPosition": 9
+      },
+      {
+        "driverId": "gasly",
+        "name": "Pierre Gasly",
+        "weight": 1.024,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "alpine",
+        "constructor": "Alpine F1 Team",
+        "constructorStrength": 0.123,
+        "finishProb": 0.941,
+        "uncertainty": 0.875,
+        "gridPosition": 11
+      },
+      {
+        "driverId": "sainz",
+        "name": "Carlos Sainz",
+        "weight": 0.949,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "williams",
+        "constructor": "Williams",
+        "constructorStrength": 0.023,
+        "finishProb": 0.913,
+        "uncertainty": 0.757,
+        "gridPosition": 15
+      },
+      {
+        "driverId": "alonso",
+        "name": "Fernando Alonso",
+        "weight": 0.663,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "aston_martin",
+        "constructor": "Aston Martin",
+        "constructorStrength": 0.01,
+        "finishProb": 0.892,
+        "uncertainty": 0.822,
+        "gridPosition": 19
+      },
+      {
+        "driverId": "hulkenberg",
+        "name": "Nico Hülkenberg",
+        "weight": 0.591,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "audi",
+        "constructor": "Audi",
+        "constructorStrength": 0.041,
+        "finishProb": 0.945,
+        "uncertainty": 1.191,
+        "gridPosition": 12
+      },
+      {
+        "driverId": "albon",
+        "name": "Alexander Albon",
+        "weight": 0.344,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "williams",
+        "constructor": "Williams",
+        "constructorStrength": 0.023,
+        "finishProb": 0.915,
+        "uncertainty": 0.833,
+        "gridPosition": 17
+      },
+      {
+        "driverId": "colapinto",
+        "name": "Franco Colapinto",
+        "weight": 0.19,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "alpine",
+        "constructor": "Alpine F1 Team",
+        "constructorStrength": 0.123,
+        "finishProb": 0.942,
+        "uncertainty": 1.146,
+        "gridPosition": 13
+      },
+      {
+        "driverId": "stroll",
+        "name": "Lance Stroll",
+        "weight": 0.158,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "aston_martin",
+        "constructor": "Aston Martin",
+        "constructorStrength": 0.01,
+        "finishProb": 0.887,
+        "uncertainty": 0.875,
+        "gridPosition": 20
+      },
+      {
+        "driverId": "bortoleto",
+        "name": "Gabriel Bortoleto",
+        "weight": 0.14,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "audi",
+        "constructor": "Audi",
+        "constructorStrength": 0.041,
+        "finishProb": 0.947,
+        "uncertainty": 1.406,
+        "gridPosition": 16
+      },
+      {
+        "driverId": "rafael_camara",
+        "name": "Rafael Camara",
+        "weight": 0.112,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "haas",
+        "constructor": "Haas F1 Team",
+        "constructorStrength": 0.044,
+        "finishProb": 0.941,
+        "uncertainty": 1.383,
+        "gridPosition": 18
+      },
+      {
+        "driverId": "bottas",
+        "name": "Valtteri Bottas",
+        "weight": 0.107,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "cadillac",
+        "constructor": "Cadillac F1 Team",
+        "constructorStrength": 0.0,
+        "finishProb": 0.864,
+        "uncertainty": 1.368,
+        "gridPosition": 21
+      },
+      {
+        "driverId": "bearman",
+        "name": "Oliver Bearman",
+        "weight": 0.089,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "haas",
+        "constructor": "Haas F1 Team",
+        "constructorStrength": 0.044,
+        "finishProb": 0.944,
+        "uncertainty": 1.269,
+        "gridPosition": 14
+      },
+      {
+        "driverId": "perez",
+        "name": "Sergio Pérez",
+        "weight": 0.084,
+        "seasonPodiums": 0,
+        "recentPodiums": 0,
+        "constructorId": "cadillac",
+        "constructor": "Cadillac F1 Team",
+        "constructorStrength": 0.0,
+        "finishProb": 0.864,
+        "uncertainty": 1.334,
+        "gridPosition": 22
+      }
+    ]
+  },
   "bySeason": {
     "2018": [
       {
@@ -2121,6 +3202,104 @@
         }
       }
     ],
+    "2023": [
+      {
+        "driverIds": [
+          "alonso",
+          "max_verstappen",
+          "perez"
+        ],
+        "names": [
+          "Fernando Alonso",
+          "Max Verstappen",
+          "Sergio Pérez"
+        ],
+        "firstRace": {
+          "round": "1",
+          "raceName": "Bahrain Grand Prix"
+        }
+      },
+      {
+        "driverIds": [
+          "alonso",
+          "max_verstappen",
+          "ocon"
+        ],
+        "names": [
+          "Fernando Alonso",
+          "Max Verstappen",
+          "Esteban Ocon"
+        ],
+        "firstRace": {
+          "round": "6",
+          "raceName": "Monaco Grand Prix"
+        }
+      },
+      {
+        "driverIds": [
+          "alonso",
+          "gasly",
+          "max_verstappen"
+        ],
+        "names": [
+          "Fernando Alonso",
+          "Pierre Gasly",
+          "Max Verstappen"
+        ],
+        "firstRace": {
+          "round": "13",
+          "raceName": "Dutch Grand Prix"
+        }
+      },
+      {
+        "driverIds": [
+          "hamilton",
+          "norris",
+          "sainz"
+        ],
+        "names": [
+          "Lewis Hamilton",
+          "Lando Norris",
+          "Carlos Sainz"
+        ],
+        "firstRace": {
+          "round": "15",
+          "raceName": "Singapore Grand Prix"
+        }
+      },
+      {
+        "driverIds": [
+          "max_verstappen",
+          "norris",
+          "piastri"
+        ],
+        "names": [
+          "Max Verstappen",
+          "Lando Norris",
+          "Oscar Piastri"
+        ],
+        "firstRace": {
+          "round": "16",
+          "raceName": "Japanese Grand Prix"
+        }
+      },
+      {
+        "driverIds": [
+          "alonso",
+          "max_verstappen",
+          "norris"
+        ],
+        "names": [
+          "Fernando Alonso",
+          "Max Verstappen",
+          "Lando Norris"
+        ],
+        "firstRace": {
+          "round": "20",
+          "raceName": "São Paulo Grand Prix"
+        }
+      }
+    ],
     "1999": [
       {
         "driverIds": [
@@ -2766,104 +3945,6 @@
         "firstRace": {
           "round": "16",
           "raceName": "Brazilian Grand Prix"
-        }
-      }
-    ],
-    "2023": [
-      {
-        "driverIds": [
-          "alonso",
-          "max_verstappen",
-          "perez"
-        ],
-        "names": [
-          "Fernando Alonso",
-          "Max Verstappen",
-          "Sergio Pérez"
-        ],
-        "firstRace": {
-          "round": "1",
-          "raceName": "Bahrain Grand Prix"
-        }
-      },
-      {
-        "driverIds": [
-          "alonso",
-          "max_verstappen",
-          "ocon"
-        ],
-        "names": [
-          "Fernando Alonso",
-          "Max Verstappen",
-          "Esteban Ocon"
-        ],
-        "firstRace": {
-          "round": "6",
-          "raceName": "Monaco Grand Prix"
-        }
-      },
-      {
-        "driverIds": [
-          "alonso",
-          "gasly",
-          "max_verstappen"
-        ],
-        "names": [
-          "Fernando Alonso",
-          "Pierre Gasly",
-          "Max Verstappen"
-        ],
-        "firstRace": {
-          "round": "13",
-          "raceName": "Dutch Grand Prix"
-        }
-      },
-      {
-        "driverIds": [
-          "hamilton",
-          "norris",
-          "sainz"
-        ],
-        "names": [
-          "Lewis Hamilton",
-          "Lando Norris",
-          "Carlos Sainz"
-        ],
-        "firstRace": {
-          "round": "15",
-          "raceName": "Singapore Grand Prix"
-        }
-      },
-      {
-        "driverIds": [
-          "max_verstappen",
-          "norris",
-          "piastri"
-        ],
-        "names": [
-          "Max Verstappen",
-          "Lando Norris",
-          "Oscar Piastri"
-        ],
-        "firstRace": {
-          "round": "16",
-          "raceName": "Japanese Grand Prix"
-        }
-      },
-      {
-        "driverIds": [
-          "alonso",
-          "max_verstappen",
-          "norris"
-        ],
-        "names": [
-          "Fernando Alonso",
-          "Max Verstappen",
-          "Lando Norris"
-        ],
-        "firstRace": {
-          "round": "20",
-          "raceName": "São Paulo Grand Prix"
         }
       }
     ],
@@ -6854,6 +7935,22 @@
         "firstRace": {
           "round": "20",
           "raceName": "Brazilian Grand Prix"
+        }
+      },
+      {
+        "driverIds": [
+          "antonelli",
+          "piastri",
+          "russell"
+        ],
+        "names": [
+          "Andrea Kimi Antonelli",
+          "Oscar Piastri",
+          "George Russell"
+        ],
+        "firstRace": {
+          "round": "22",
+          "raceName": "Qatar Grand Prix"
         }
       }
     ],
@@ -13568,11 +14665,11 @@
     "2010": 10,
     "1997": 15,
     "2016": 9,
+    "2023": 6,
     "1999": 8,
     "2022": 11,
     "1986": 9,
     "2009": 12,
-    "2023": 6,
     "1985": 12,
     "1983": 15,
     "2002": 6,
@@ -13599,7 +14696,7 @@
     "2000": 6,
     "2004": 8,
     "1980": 11,
-    "2026": 12,
+    "2026": 13,
     "1995": 12,
     "2001": 8,
     "1974": 13,

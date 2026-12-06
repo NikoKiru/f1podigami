@@ -5,8 +5,8 @@
   },
   "asOf": {
     "season": "2026",
-    "round": "20",
-    "raceName": "Brazilian Grand Prix"
+    "round": "22",
+    "raceName": "Qatar Grand Prix"
   },
   "allTime": [
     {
@@ -20,26 +20,26 @@
         "Max Verstappen",
         "Oscar Piastri"
       ],
-      "racesTogether": 90,
-      "score": 8.0378,
+      "racesTogether": 92,
+      "score": 8.5631,
       "perDriver": [
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Max Verstappen",
-          "podiums": 139,
-          "starts": 253,
-          "rate": 0.5494
+          "podiums": 140,
+          "starts": 255,
+          "rate": 0.549
         },
         {
           "name": "Oscar Piastri",
-          "podiums": 28,
-          "starts": 90,
-          "rate": 0.3111
+          "podiums": 30,
+          "starts": 92,
+          "rate": 0.3261
         }
       ]
     },
@@ -54,26 +54,26 @@
         "Charles Leclerc",
         "Lando Norris"
       ],
-      "racesTogether": 171,
-      "score": 7.5362,
+      "racesTogether": 173,
+      "score": 7.5708,
       "perDriver": [
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Charles Leclerc",
           "podiums": 56,
-          "starts": 193,
-          "rate": 0.2902
+          "starts": 195,
+          "rate": 0.2872
         },
         {
           "name": "Lando Norris",
-          "podiums": 50,
-          "starts": 172,
-          "rate": 0.2907
+          "podiums": 51,
+          "starts": 174,
+          "rate": 0.2931
         }
       ]
     },
@@ -88,26 +88,26 @@
         "Valtteri Bottas",
         "Lewis Hamilton"
       ],
-      "racesTogether": 226,
-      "score": 7.0111,
+      "racesTogether": 228,
+      "score": 6.9546,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Valtteri Bottas",
           "podiums": 67,
-          "starts": 267,
-          "rate": 0.2509
+          "starts": 269,
+          "rate": 0.2491
         },
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         }
       ]
     },
@@ -123,19 +123,19 @@
         "Sebastian Vettel"
       ],
       "racesTogether": 120,
-      "score": 6.3437,
+      "score": 6.311,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Max Verstappen",
-          "podiums": 139,
-          "starts": 253,
-          "rate": 0.5494
+          "podiums": 140,
+          "starts": 255,
+          "rate": 0.549
         },
         {
           "name": "Sebastian Vettel",
@@ -157,13 +157,13 @@
         "Sebastian Vettel"
       ],
       "racesTogether": 58,
-      "score": 6.202,
+      "score": 6.1712,
       "perDriver": [
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Michael Schumacher",
@@ -190,26 +190,26 @@
         "Valtteri Bottas",
         "Max Verstappen"
       ],
-      "racesTogether": 188,
-      "score": 6.1326,
+      "racesTogether": 190,
+      "score": 6.1201,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Valtteri Bottas",
           "podiums": 67,
-          "starts": 267,
-          "rate": 0.2509
+          "starts": 269,
+          "rate": 0.2491
         },
         {
           "name": "Max Verstappen",
-          "podiums": 139,
-          "starts": 253,
-          "rate": 0.5494
+          "podiums": 140,
+          "starts": 255,
+          "rate": 0.549
         }
       ]
     },
@@ -224,26 +224,26 @@
         "Charles Leclerc",
         "Max Verstappen"
       ],
-      "racesTogether": 155,
-      "score": 5.8463,
+      "racesTogether": 157,
+      "score": 5.8309,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Charles Leclerc",
           "podiums": 56,
-          "starts": 193,
-          "rate": 0.2902
+          "starts": 195,
+          "rate": 0.2872
         },
         {
           "name": "Max Verstappen",
-          "podiums": 139,
-          "starts": 253,
-          "rate": 0.5494
+          "podiums": 140,
+          "starts": 255,
+          "rate": 0.549
         }
       ]
     },
@@ -258,26 +258,26 @@
         "Lewis Hamilton",
         "Lando Norris"
       ],
-      "racesTogether": 147,
-      "score": 5.6028,
+      "racesTogether": 149,
+      "score": 5.6552,
       "perDriver": [
         {
           "name": "Valtteri Bottas",
           "podiums": 67,
-          "starts": 267,
-          "rate": 0.2509
+          "starts": 269,
+          "rate": 0.2491
         },
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Lando Norris",
-          "podiums": 50,
-          "starts": 172,
-          "rate": 0.2907
+          "podiums": 51,
+          "starts": 174,
+          "rate": 0.2931
         }
       ]
     },
@@ -292,26 +292,26 @@
         "Lewis Hamilton",
         "Charles Leclerc"
       ],
-      "racesTogether": 155,
-      "score": 5.56,
+      "racesTogether": 157,
+      "score": 5.5216,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Charles Leclerc",
           "podiums": 56,
-          "starts": 193,
-          "rate": 0.2902
+          "starts": 195,
+          "rate": 0.2872
         }
       ]
     },
@@ -361,19 +361,19 @@
         "Sebastian Vettel"
       ],
       "racesTogether": 80,
-      "score": 5.1959,
+      "score": 5.2352,
       "perDriver": [
         {
           "name": "Max Verstappen",
-          "podiums": 139,
-          "starts": 253,
-          "rate": 0.5494
+          "podiums": 140,
+          "starts": 255,
+          "rate": 0.549
         },
         {
           "name": "Lando Norris",
-          "podiums": 50,
-          "starts": 172,
-          "rate": 0.2907
+          "podiums": 51,
+          "starts": 174,
+          "rate": 0.2931
         },
         {
           "name": "Sebastian Vettel",
@@ -395,19 +395,19 @@
         "Sebastian Vettel"
       ],
       "racesTogether": 79,
-      "score": 4.8797,
+      "score": 4.8956,
       "perDriver": [
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Lando Norris",
-          "podiums": 50,
-          "starts": 172,
-          "rate": 0.2907
+          "podiums": 51,
+          "starts": 174,
+          "rate": 0.2931
         },
         {
           "name": "Sebastian Vettel",
@@ -428,26 +428,26 @@
         "Lewis Hamilton",
         "Lando Norris"
       ],
-      "racesTogether": 134,
-      "score": 4.8157,
+      "racesTogether": 136,
+      "score": 4.8817,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Lando Norris",
-          "podiums": 50,
-          "starts": 172,
-          "rate": 0.2907
+          "podiums": 51,
+          "starts": 174,
+          "rate": 0.2931
         }
       ]
     },
@@ -463,13 +463,13 @@
         "Sebastian Vettel"
       ],
       "racesTogether": 177,
-      "score": 4.7125,
+      "score": 4.6915,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Nico Rosberg",
@@ -532,26 +532,26 @@
         "Max Verstappen",
         "Oscar Piastri"
       ],
-      "racesTogether": 90,
-      "score": 8.0378,
+      "racesTogether": 92,
+      "score": 8.5631,
       "perDriver": [
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Max Verstappen",
-          "podiums": 139,
-          "starts": 253,
-          "rate": 0.5494
+          "podiums": 140,
+          "starts": 255,
+          "rate": 0.549
         },
         {
           "name": "Oscar Piastri",
-          "podiums": 28,
-          "starts": 90,
-          "rate": 0.3111
+          "podiums": 30,
+          "starts": 92,
+          "rate": 0.3261
         }
       ]
     },
@@ -566,26 +566,26 @@
         "Charles Leclerc",
         "Lando Norris"
       ],
-      "racesTogether": 171,
-      "score": 7.5362,
+      "racesTogether": 173,
+      "score": 7.5708,
       "perDriver": [
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Charles Leclerc",
           "podiums": 56,
-          "starts": 193,
-          "rate": 0.2902
+          "starts": 195,
+          "rate": 0.2872
         },
         {
           "name": "Lando Norris",
-          "podiums": 50,
-          "starts": 172,
-          "rate": 0.2907
+          "podiums": 51,
+          "starts": 174,
+          "rate": 0.2931
         }
       ]
     },
@@ -600,26 +600,26 @@
         "Valtteri Bottas",
         "Lewis Hamilton"
       ],
-      "racesTogether": 226,
-      "score": 7.0111,
+      "racesTogether": 228,
+      "score": 6.9546,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Valtteri Bottas",
           "podiums": 67,
-          "starts": 267,
-          "rate": 0.2509
+          "starts": 269,
+          "rate": 0.2491
         },
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         }
       ]
     },
@@ -634,26 +634,26 @@
         "Valtteri Bottas",
         "Max Verstappen"
       ],
-      "racesTogether": 188,
-      "score": 6.1326,
+      "racesTogether": 190,
+      "score": 6.1201,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Valtteri Bottas",
           "podiums": 67,
-          "starts": 267,
-          "rate": 0.2509
+          "starts": 269,
+          "rate": 0.2491
         },
         {
           "name": "Max Verstappen",
-          "podiums": 139,
-          "starts": 253,
-          "rate": 0.5494
+          "podiums": 140,
+          "starts": 255,
+          "rate": 0.549
         }
       ]
     },
@@ -668,26 +668,26 @@
         "Charles Leclerc",
         "Max Verstappen"
       ],
-      "racesTogether": 155,
-      "score": 5.8463,
+      "racesTogether": 157,
+      "score": 5.8309,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Charles Leclerc",
           "podiums": 56,
-          "starts": 193,
-          "rate": 0.2902
+          "starts": 195,
+          "rate": 0.2872
         },
         {
           "name": "Max Verstappen",
-          "podiums": 139,
-          "starts": 253,
-          "rate": 0.5494
+          "podiums": 140,
+          "starts": 255,
+          "rate": 0.549
         }
       ]
     },
@@ -702,26 +702,26 @@
         "Lewis Hamilton",
         "Lando Norris"
       ],
-      "racesTogether": 147,
-      "score": 5.6028,
+      "racesTogether": 149,
+      "score": 5.6552,
       "perDriver": [
         {
           "name": "Valtteri Bottas",
           "podiums": 67,
-          "starts": 267,
-          "rate": 0.2509
+          "starts": 269,
+          "rate": 0.2491
         },
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Lando Norris",
-          "podiums": 50,
-          "starts": 172,
-          "rate": 0.2907
+          "podiums": 51,
+          "starts": 174,
+          "rate": 0.2931
         }
       ]
     },
@@ -736,26 +736,26 @@
         "Lewis Hamilton",
         "Charles Leclerc"
       ],
-      "racesTogether": 155,
-      "score": 5.56,
+      "racesTogether": 157,
+      "score": 5.5216,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Charles Leclerc",
           "podiums": 56,
-          "starts": 193,
-          "rate": 0.2902
+          "starts": 195,
+          "rate": 0.2872
         }
       ]
     },
@@ -770,26 +770,26 @@
         "Lewis Hamilton",
         "Lando Norris"
       ],
-      "racesTogether": 134,
-      "score": 4.8157,
+      "racesTogether": 136,
+      "score": 4.8817,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Lando Norris",
-          "podiums": 50,
-          "starts": 172,
-          "rate": 0.2907
+          "podiums": 51,
+          "starts": 174,
+          "rate": 0.2931
         }
       ]
     },
@@ -804,26 +804,26 @@
         "Lewis Hamilton",
         "Sergio Pérez"
       ],
-      "racesTogether": 264,
-      "score": 4.4553,
+      "racesTogether": 266,
+      "score": 4.4044,
       "perDriver": [
         {
           "name": "Valtteri Bottas",
           "podiums": 67,
-          "starts": 267,
-          "rate": 0.2509
+          "starts": 269,
+          "rate": 0.2491
         },
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "Sergio Pérez",
           "podiums": 39,
-          "starts": 303,
-          "rate": 0.1287
+          "starts": 305,
+          "rate": 0.1279
         }
       ]
     },
@@ -838,26 +838,26 @@
         "Max Verstappen",
         "George Russell"
       ],
-      "racesTogether": 148,
-      "score": 3.7961,
+      "racesTogether": 150,
+      "score": 3.8901,
       "perDriver": [
         {
           "name": "Valtteri Bottas",
           "podiums": 67,
-          "starts": 267,
-          "rate": 0.2509
+          "starts": 269,
+          "rate": 0.2491
         },
         {
           "name": "Max Verstappen",
-          "podiums": 139,
-          "starts": 253,
-          "rate": 0.5494
+          "podiums": 140,
+          "starts": 255,
+          "rate": 0.549
         },
         {
           "name": "George Russell",
-          "podiums": 32,
-          "starts": 172,
-          "rate": 0.186
+          "podiums": 33,
+          "starts": 174,
+          "rate": 0.1897
         }
       ]
     },
@@ -872,60 +872,60 @@
         "Max Verstappen",
         "Oscar Piastri"
       ],
-      "racesTogether": 90,
-      "score": 3.6398,
+      "racesTogether": 92,
+      "score": 3.8797,
       "perDriver": [
         {
           "name": "Fernando Alonso",
           "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
+          "starts": 450,
+          "rate": 0.2356
         },
         {
           "name": "Max Verstappen",
-          "podiums": 139,
-          "starts": 253,
-          "rate": 0.5494
+          "podiums": 140,
+          "starts": 255,
+          "rate": 0.549
         },
         {
           "name": "Oscar Piastri",
-          "podiums": 28,
-          "starts": 90,
-          "rate": 0.3111
+          "podiums": 30,
+          "starts": 92,
+          "rate": 0.3261
         }
       ]
     },
     {
       "driverIds": [
-        "bottas",
-        "max_verstappen",
-        "sainz"
+        "alonso",
+        "hamilton",
+        "piastri"
       ],
       "names": [
-        "Valtteri Bottas",
-        "Max Verstappen",
-        "Carlos Sainz"
+        "Fernando Alonso",
+        "Lewis Hamilton",
+        "Oscar Piastri"
       ],
-      "racesTogether": 228,
-      "score": 3.6173,
+      "racesTogether": 92,
+      "score": 3.674,
       "perDriver": [
         {
-          "name": "Valtteri Bottas",
-          "podiums": 67,
-          "starts": 267,
-          "rate": 0.2509
+          "name": "Fernando Alonso",
+          "podiums": 106,
+          "starts": 450,
+          "rate": 0.2356
         },
         {
-          "name": "Max Verstappen",
-          "podiums": 139,
-          "starts": 253,
-          "rate": 0.5494
+          "name": "Lewis Hamilton",
+          "podiums": 209,
+          "starts": 402,
+          "rate": 0.5199
         },
         {
-          "name": "Carlos Sainz",
-          "podiums": 29,
-          "starts": 252,
-          "rate": 0.1151
+          "name": "Oscar Piastri",
+          "podiums": 30,
+          "starts": 92,
+          "rate": 0.3261
         }
       ]
     },
@@ -940,94 +940,94 @@
         "Lewis Hamilton",
         "George Russell"
       ],
-      "racesTogether": 147,
-      "score": 3.5858,
+      "racesTogether": 149,
+      "score": 3.6593,
       "perDriver": [
         {
           "name": "Valtteri Bottas",
           "podiums": 67,
-          "starts": 267,
-          "rate": 0.2509
+          "starts": 269,
+          "rate": 0.2491
         },
         {
           "name": "Lewis Hamilton",
           "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "starts": 402,
+          "rate": 0.5199
         },
         {
           "name": "George Russell",
-          "podiums": 32,
-          "starts": 172,
-          "rate": 0.186
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "alonso",
-        "hamilton",
-        "piastri"
-      ],
-      "names": [
-        "Fernando Alonso",
-        "Lewis Hamilton",
-        "Oscar Piastri"
-      ],
-      "racesTogether": 90,
-      "score": 3.4616,
-      "perDriver": [
-        {
-          "name": "Fernando Alonso",
-          "podiums": 106,
-          "starts": 448,
-          "rate": 0.2366
-        },
-        {
-          "name": "Lewis Hamilton",
-          "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
-        },
-        {
-          "name": "Oscar Piastri",
-          "podiums": 28,
-          "starts": 90,
-          "rate": 0.3111
+          "podiums": 33,
+          "starts": 174,
+          "rate": 0.1897
         }
       ]
     },
     {
       "driverIds": [
         "bottas",
-        "hamilton",
+        "max_verstappen",
         "sainz"
       ],
       "names": [
         "Valtteri Bottas",
-        "Lewis Hamilton",
+        "Max Verstappen",
         "Carlos Sainz"
       ],
-      "racesTogether": 227,
-      "score": 3.4251,
+      "racesTogether": 230,
+      "score": 3.5909,
       "perDriver": [
         {
           "name": "Valtteri Bottas",
           "podiums": 67,
-          "starts": 267,
-          "rate": 0.2509
+          "starts": 269,
+          "rate": 0.2491
         },
         {
-          "name": "Lewis Hamilton",
-          "podiums": 209,
-          "starts": 400,
-          "rate": 0.5225
+          "name": "Max Verstappen",
+          "podiums": 140,
+          "starts": 255,
+          "rate": 0.549
         },
         {
           "name": "Carlos Sainz",
           "podiums": 29,
-          "starts": 252,
-          "rate": 0.1151
+          "starts": 254,
+          "rate": 0.1142
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "antonelli",
+        "max_verstappen",
+        "piastri"
+      ],
+      "names": [
+        "Andrea Kimi Antonelli",
+        "Max Verstappen",
+        "Oscar Piastri"
+      ],
+      "racesTogether": 46,
+      "score": 3.5806,
+      "perDriver": [
+        {
+          "name": "Andrea Kimi Antonelli",
+          "podiums": 20,
+          "starts": 46,
+          "rate": 0.4348
+        },
+        {
+          "name": "Max Verstappen",
+          "podiums": 140,
+          "starts": 255,
+          "rate": 0.549
+        },
+        {
+          "name": "Oscar Piastri",
+          "podiums": 30,
+          "starts": 92,
+          "rate": 0.3261
         }
       ]
     }
