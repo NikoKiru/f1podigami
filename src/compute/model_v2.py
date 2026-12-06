@@ -831,3 +831,63 @@ def predict_race(
         ((t, p) for t, p in probs.items() if t not in seen_here), key=lambda kv: (-kv[1], kv[0])
     )
     return {"trio_probs": probs, "p_new": p_new, "ranked_new": ranked_new, "draws_used": used}
+
+
+def trio_probability(
+    trio: tuple[str, str, str],
+    mu_var: dict[str, tuple[float, float]],
+    p_fin: dict[str, float],
+    temp: float,
+    params: dict,
+    *,
+    draws: int,
+    seed: int,
+    exact_rivals: int = 5,
+) -> float:
+    """P(exactly ``trio`` fills the podium), estimated with low noise in the tail.
+
+    The same model as ``predict_race``: Gaussian skill noise on each log-worth,
+    an independent finish chance per car, Plackett-Luce over the finishers at
+    the race temperature. ``predict_race`` is fine for likely trios but far too
+    noisy for long shots, whose probability comes almost entirely from rare
+    draws where they have a great day and the favourites retire. Two changes
+    keep that tail in reach:
+
+    * the trio's own skill draws are tilted up by their noise / temperature and
+      weighted back (importance sampling), so their good days are sampled often;
+    * the ``exact_rivals`` rivals whose survival moves the field's total worth
+      most (worth x sqrt(p(1-p))) have every finish/retire combination summed
+      exactly, and the rest are sampled, so the estimate stays unbiased.
+
+    Unlike ``predict_race`` it does not condition on at least three cars
+    finishing; the trio needs its own three, so the difference is negligible.
+    """
+    rng = random.Random(seed)
+    ids = sorted(mu_var)
+    trio_set = set(trio)
+    rivals = [d for d in ids if d not in trio_set]
+    p3 = p_fin[trio[0]] * p_fin[trio[1]] * p_fin[trio[2]]
+    acc = 0.0
+    for _ in range(draws):
+        t_eff = temp * (params["t_wild"] if rng.random() < params["p_wild"] else 1.0)
+        log_weight = 0.0
+        w: dict[str, float] = {}
+        for d in ids:
+            mean, var = mu_var[d]
+            sd = math.sqrt(var)
+            theta = sd / t_eff if d in trio_set else 0.0
+            z = rng.gauss(0.0, 1.0) + theta
+            log_weight += -theta * z + 0.5 * theta * theta
+            w[d] = math.exp(max(-30.0, min(30.0, (mean + z * sd) / t_eff)))
+        swing = sorted(rivals, key=lambda d: (-w[d] * math.sqrt(p_fin[d] * (1.0 - p_fin[d])), d))
+        exact, sampled = swing[:exact_rivals], swing[exact_rivals:]
+        rest = sum(w[d] for d in sampled if rng.random() < p_fin[d])
+        atoms = [(0.0, 1.0)]
+        for d in exact:
+            p = p_fin[d]
+            atoms = [(r, q * (1.0 - p)) for r, q in atoms] + [(r + w[d], q * p) for r, q in atoms]
+        base = w[trio[0]] + w[trio[1]] + w[trio[2]] + rest
+        acc += math.exp(log_weight) * sum(
+            q * model.pl_set_prob(trio, w, base + r) for r, q in atoms
+        )
+    return p3 * acc / max(draws, 1)
