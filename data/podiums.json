@@ -20069,5 +20069,22 @@
       "driverId": "piastri",
       "name": "Oscar Piastri"
     }
+  },
+  {
+    "season": "2026",
+    "round": "23",
+    "raceName": "Abu Dhabi Grand Prix",
+    "p1": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen"
+    },
+    "p2": {
+      "driverId": "piastri",
+      "name": "Oscar Piastri"
+    },
+    "p3": {
+      "driverId": "antonelli",
+      "name": "Andrea Kimi Antonelli"
+    }
   }
 ]
