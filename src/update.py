@@ -37,6 +37,7 @@ STEPS = [
     ("Computing podigami", "compute/compute_podigami.py"),
     ("Fetching driver races", "fetch/fetch_driver_races.py"),
     ("Computing overdue podiums", "compute/compute_overdue.py"),
+    ("Fetching team names", "fetch/fetch_constructors.py"),
     ("Computing unlikeliest podiums", "compute/compute_unlikeliest.py"),
     ("Backtesting predictor accuracy", "compute/backtest.py"),
     # Last: it logs the prediction computed above and reads the backtest's base rate.
@@ -56,7 +57,12 @@ def main() -> None:
         print(f"\n[{i}/{total}] {label}...")
         cmd = [PYTHON, str(SRC / script)]
         if args.full and script.endswith(
-            ("fetch_podiums.py", "fetch_race_results.py", "fetch_qualifying.py")
+            (
+                "fetch_podiums.py",
+                "fetch_race_results.py",
+                "fetch_qualifying.py",
+                "fetch_constructors.py",
+            )
         ):
             cmd.append("--full")
         if args.full and script.endswith("fetch_race_links.py"):

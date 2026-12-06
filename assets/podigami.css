@@ -2372,6 +2372,12 @@ a.tl-where:hover {
     white-space: normal;
 }
 
+/* A list inside a wrapping stat (each Unlikeliest driver's grid slot and car)
+   breaks between its items, never inside one. */
+.rr-each {
+    white-space: nowrap;
+}
+
 @media (max-width: 1080px) {
     .sc-facts {
         grid-template-columns: 1fr 1fr;

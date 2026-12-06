@@ -1,0 +1,11 @@
+$kind: http-request
+description: Every constructor's display name, 100 per page. Used by `src/fetch/fetch_constructors.py`, only when `race_results.json` names a team it hasn't seen (or under `--full`).
+url: "{{jolpica}}/constructors.json?limit=100&offset={{offset}}"
+method: GET
+queryParams:
+  - key: limit
+    value: "100"
+  - key: offset
+    value: "{{offset}}"
+    description: Read MRData.total.
+order: 11000

@@ -16,7 +16,7 @@ No server. No database. No JavaScript framework. Just Python, one `requests` dep
 [![Live site](https://img.shields.io/badge/live-nikokiru.github.io-e10600?style=flat-square&logo=githubpages&logoColor=white)](https://nikokiru.github.io/f1podigami/)
 
 [![Python](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-1485%20passing-brightgreen?style=flat-square&logo=pytest&logoColor=white)](tests/)
+[![Tests](https://img.shields.io/badge/tests-1516%20passing-brightgreen?style=flat-square&logo=pytest&logoColor=white)](tests/)
 [![Coverage](https://img.shields.io/badge/coverage-%E2%89%A570%25-brightgreen?style=flat-square&logo=codecov&logoColor=white)](pyproject.toml)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json&style=flat-square)](https://github.com/astral-sh/ruff)
 [![Data: Jolpica F1](https://img.shields.io/badge/data-Jolpica%20F1%20API-15151E?style=flat-square&logo=formula1&logoColor=white)](https://api.jolpi.ca)
@@ -39,7 +39,7 @@ No server. No database. No JavaScript framework. Just Python, one `requests` dep
 - 🏁 **Next race + last race** — when and where the upcoming GP runs, in your local time, plus a compact recap of the last race's podium trio with its podigami status and linked history. On desktop the next circuit is drawn large across the band's right side, turned to whatever angle fills the space best.
 - 🗓️ **Season timeline** — drag a year slider to see every trio that debuted on a podium in each season since 1950.
 - ⏳ **Overdue trios** — driver pairs whose individual form says they *should* share a podium, but haven't yet.
-- 🎲 **Unlikeliest podiums** — the mirror of Overdue: trios that *did* happen despite the odds, ranked by how big a fluke they were.
+- 🎲 **Unlikeliest podiums** — the mirror of Overdue: trios that *did* happen despite the odds, ranked by how big a fluke they were on the day. Each is judged from the grid that race started from, with every driver's car and form, and shows where each started, in what car, and where the model ranked them.
 - 🤝 **Soulmates** — the shared-podium matrix showing which drivers have stood on the box together most.
 - 📋 **Prediction scorecard** — every prediction as it was published, frozen at lights out and scored against the real podium.
 - 🔗 **Cited sources** — every race links to its official Formula 1 result page, with a Wikipedia fallback.
@@ -56,7 +56,7 @@ No server. No database. No JavaScript framework. Just Python, one `requests` dep
 | 🔮 | **`index.html`** | The **Podigami predictor** — next/last race (with the upcoming qualifying time; the last race reads "NO PODIGAMI (n)" or "PODIGAMI"), most likely brand-new trio and a **trio board** ranking every trio in play for the next race — already-happened ones muted with their history on hover/tap, never-happened ones highlighted — all of which **refresh after qualifying using the starting grid** (with a collapsible current-form tower), season debut timeline (with quick-pick season chips), FAQ, plus live-stat discovery hooks and a "Keep exploring" grid routing to every other page (on phones: one "Explore" list, the FAQ behind "Questions & answers", the top 3 trios and the newest 3 new trios with buttons for the rest) |
 | 🧩 | `combos.html` | Every unique three-driver combination that has shared a podium since 1950 — sortable, filterable by driver and season range (on mobile the filters fold into a slide-out panel), expandable (on phones each trio collapses to one row — its three drivers stacked one per line beside the podium count — with its detail on tap), with shared-drive podiums marked |
 | ⏳ | `overdue.html` | Trios "overdue" to appear — driver pairs whose current form suggests a shared podium is imminent |
-| 🎲 | `unlikeliest.html` | The mirror of Overdue — podium trios that *did* happen ranked by how statistically improbable they were, led by the single biggest fluke in F1 history |
+| 🎲 | `unlikeliest.html` | The mirror of Overdue — podium trios that *did* happen, ranked by the prediction model's lights-out odds of exactly that trio at the race where it first happened (Indianapolis 500 podiums left out), led by the single biggest fluke in F1 history |
 | 🤝 | `soulmates.html` | Shared-podium matrix — which drivers have stood on the box together most often |
 | 📋 | `scorecard.html` | How the predictions held up — each race's published prediction against its real podium, with the totals |
 
@@ -131,6 +131,7 @@ flowchart TD
         FS["fetch_schedule"]:::fetch
         FO["fetch_openf1"]:::fetch
         FSG["fetch_starting_grid"]:::fetch
+        FCN["fetch_constructors"]:::fetch
     end
 
     API -.-> FETCH
@@ -182,7 +183,7 @@ assets/         source CSS + JS (copied into dist/ at build time)
 .claude/        Claude Code rules, commit hook and helper scripts
 data/           committed JSON datasets the site builds from
 dist/           generated, deployable site (git-ignored)
-tests/          pytest suite (1485 tests, run in CI)
+tests/          pytest suite (1516 tests, run in CI)
 ```
 
 </details>
@@ -223,7 +224,7 @@ python src/build_site.py
 ```bash
 pip install -r requirements-dev.txt   # tooling: ruff, pytest-cov, pip-audit
 ruff check . && ruff format --check .  # lint + format
-pytest --cov                          # 1485 tests + coverage gate (≥70%)
+pytest --cov                          # 1516 tests + coverage gate (≥70%)
 ```
 
 The suite covers **pure helpers**, **cross-dataset integrity** (combos derive from podiums, podigami
@@ -281,6 +282,7 @@ flowchart LR
 | `src/fetch/fetch_schedule.py` | Fetch race calendar + circuit track outlines → `data/schedule.json` |
 | `src/fetch/fetch_constructor_standings.py` | Fetch constructor championship standings → `data/constructor_standings.json` |
 | `src/fetch/fetch_driver_races.py` | Fetch per-driver race participation → `data/driver_races.json` |
+| `src/fetch/fetch_constructors.py` | Every team's display name, fetched only when a team is missing → `data/constructor_names.json` |
 | `src/fetch/fetch_openf1.py` | OpenF1 fast lane: fill the newest race/qualifying before Jolpica publishes |
 | `src/fetch/fetch_starting_grid.py` | F1's official starting grid (penalties applied) for the next race, via OpenF1 → `data/starting_grids.json` |
 | `src/fetch/api_cache.py` | Cache-buster for freshness-critical API reads (see below) |
@@ -290,7 +292,7 @@ flowchart LR
 | `src/compute/shared_drives.py` | Expand a shared-drive podium (one car, two classified drivers) into every real trio |
 | `src/compute/compute_podigami.py` | 🔮 Predict the next brand-new trio → `data/podigami.json` |
 | `src/compute/compute_overdue.py` | Find trios overdue based on driver form → `data/overdue.json` |
-| `src/compute/compute_unlikeliest.py` | Rank podium trios that happened despite the odds → `data/unlikeliest.json` |
+| `src/compute/compute_unlikeliest.py` | Rank podium trios that happened by model v2's lights-out odds at their first race → `data/unlikeliest.json` |
 | `src/compute/compute_soulmates.py` | Shared-podium matrix for the top 40 → `data/soulmates.json` |
 | `src/compute/model.py` | Plackett–Luce strength model core (v1, fallback) |
 | `src/compute/model_v2.py` | 🔮 Dynamic Bayesian rating engine (pace + reliability + chaos + simulation) |

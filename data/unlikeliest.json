@@ -1,6 +1,11 @@
 {
   "params": {
-    "topN": 30
+    "topN": 30,
+    "draws": 256,
+    "refineDraws": 4096,
+    "exactRivals": 5,
+    "excludedIndy": 14,
+    "unscored": 0
   },
   "asOf": {
     "season": "2026",
@@ -10,561 +15,83 @@
   "trios": [
     {
       "driverIds": [
-        "moreno",
-        "piquet",
-        "suzuki"
+        "gasly",
+        "max_verstappen",
+        "sainz"
       ],
       "names": [
-        "Roberto Moreno",
-        "Nelson Piquet",
-        "Aguri Suzuki"
+        "Pierre Gasly",
+        "Max Verstappen",
+        "Carlos Sainz"
       ],
-      "racesTogether": 16,
-      "score": 0.0017,
+      "probability": 1.814e-06,
       "count": 1,
       "happened": {
-        "season": "1990",
-        "round": "15",
-        "raceName": "Japanese Grand Prix"
+        "season": "2019",
+        "round": "20",
+        "raceName": "Brazilian Grand Prix"
       },
+      "starters": 20,
+      "finishers": 19,
       "perDriver": [
         {
-          "name": "Roberto Moreno",
-          "podiums": 1,
-          "starts": 43,
-          "rate": 0.0233
+          "name": "Pierre Gasly",
+          "constructor": "Toro Rosso",
+          "grid": 6,
+          "formRank": 10
         },
         {
-          "name": "Nelson Piquet",
-          "podiums": 60,
-          "starts": 205,
-          "rate": 0.2927
+          "name": "Max Verstappen",
+          "constructor": "Red Bull",
+          "grid": 1,
+          "formRank": 1
         },
         {
-          "name": "Aguri Suzuki",
-          "podiums": 1,
-          "starts": 66,
-          "rate": 0.0152
+          "name": "Carlos Sainz",
+          "constructor": "McLaren",
+          "grid": 20,
+          "formRank": 18
         }
       ]
     },
     {
       "driverIds": [
-        "berger",
-        "bernard",
-        "panis"
-      ],
-      "names": [
-        "Gerhard Berger",
-        "Éric Bernard",
-        "Olivier Panis"
-      ],
-      "racesTogether": 14,
-      "score": 0.0023,
-      "count": 1,
-      "happened": {
-        "season": "1994",
-        "round": "9",
-        "raceName": "German Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Gerhard Berger",
-          "podiums": 48,
-          "starts": 210,
-          "rate": 0.2286
-        },
-        {
-          "name": "Éric Bernard",
-          "podiums": 1,
-          "starts": 45,
-          "rate": 0.0222
-        },
-        {
-          "name": "Olivier Panis",
-          "podiums": 5,
-          "starts": 158,
-          "rate": 0.0316
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "attwood",
-        "bianchi",
-        "hill"
-      ],
-      "names": [
-        "Richard Attwood",
-        "Lucien Bianchi",
-        "Graham Hill"
-      ],
-      "racesTogether": 5,
-      "score": 0.0035,
-      "count": 1,
-      "happened": {
-        "season": "1968",
-        "round": "3",
-        "raceName": "Monaco Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Richard Attwood",
-          "podiums": 1,
-          "starts": 17,
-          "rate": 0.0588
-        },
-        {
-          "name": "Lucien Bianchi",
-          "podiums": 1,
-          "starts": 17,
-          "rate": 0.0588
-        },
-        {
-          "name": "Graham Hill",
-          "podiums": 36,
-          "starts": 177,
-          "rate": 0.2034
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "damon_hill",
-        "morbidelli",
-        "panis"
-      ],
-      "names": [
-        "Damon Hill",
-        "Gianni Morbidelli",
-        "Olivier Panis"
-      ],
-      "racesTogether": 30,
-      "score": 0.0051,
-      "count": 1,
-      "happened": {
-        "season": "1995",
-        "round": "17",
-        "raceName": "Australian Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Damon Hill",
-          "podiums": 42,
-          "starts": 116,
-          "rate": 0.3621
-        },
-        {
-          "name": "Gianni Morbidelli",
-          "podiums": 1,
-          "starts": 68,
-          "rate": 0.0147
-        },
-        {
-          "name": "Olivier Panis",
-          "podiums": 5,
-          "starts": 158,
-          "rate": 0.0316
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "collins",
-        "frere",
-        "perdisa"
-      ],
-      "names": [
-        "Peter Collins",
-        "Paul Frère",
-        "Cesare Perdisa"
-      ],
-      "racesTogether": 1,
-      "score": 0.0051,
-      "count": 1,
-      "happened": {
-        "season": "1956",
-        "round": "4",
-        "raceName": "Belgian Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Peter Collins",
-          "podiums": 9,
-          "starts": 36,
-          "rate": 0.25
-        },
-        {
-          "name": "Paul Frère",
-          "podiums": 1,
-          "starts": 11,
-          "rate": 0.0909
-        },
-        {
-          "name": "Cesare Perdisa",
-          "podiums": 2,
-          "starts": 9,
-          "rate": 0.2222
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "emerson_fittipaldi",
-        "schenken",
-        "siffert"
-      ],
-      "names": [
-        "Emerson Fittipaldi",
-        "Tim Schenken",
-        "Jo Siffert"
-      ],
-      "racesTogether": 12,
-      "score": 0.0052,
-      "count": 1,
-      "happened": {
-        "season": "1971",
-        "round": "8",
-        "raceName": "Austrian Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Emerson Fittipaldi",
-          "podiums": 35,
-          "starts": 146,
-          "rate": 0.2397
-        },
-        {
-          "name": "Tim Schenken",
-          "podiums": 1,
-          "starts": 34,
-          "rate": 0.0294
-        },
-        {
-          "name": "Jo Siffert",
-          "podiums": 6,
-          "starts": 97,
-          "rate": 0.0619
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "alonso",
-        "michael_schumacher",
-        "wurz"
-      ],
-      "names": [
-        "Fernando Alonso",
-        "Michael Schumacher",
-        "Alexander Wurz"
-      ],
-      "racesTogether": 1,
-      "score": 0.0052,
-      "count": 1,
-      "happened": {
-        "season": "2005",
-        "round": "4",
-        "raceName": "San Marino Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Fernando Alonso",
-          "podiums": 106,
-          "starts": 450,
-          "rate": 0.2356
-        },
-        {
-          "name": "Michael Schumacher",
-          "podiums": 155,
-          "starts": 308,
-          "rate": 0.5032
-        },
-        {
-          "name": "Alexander Wurz",
-          "podiums": 3,
-          "starts": 69,
-          "rate": 0.0435
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "ocon",
-        "perez",
-        "stroll"
-      ],
-      "names": [
-        "Esteban Ocon",
-        "Sergio Pérez",
-        "Lance Stroll"
-      ],
-      "racesTogether": 162,
-      "score": 0.0059,
-      "count": 1,
-      "happened": {
-        "season": "2020",
-        "round": "16",
-        "raceName": "Sakhir Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Esteban Ocon",
-          "podiums": 4,
-          "starts": 198,
-          "rate": 0.0202
-        },
-        {
-          "name": "Sergio Pérez",
-          "podiums": 39,
-          "starts": 305,
-          "rate": 0.1279
-        },
-        {
-          "name": "Lance Stroll",
-          "podiums": 3,
-          "starts": 213,
-          "rate": 0.0141
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "bonnier",
-        "gregory",
-        "jack_brabham"
-      ],
-      "names": [
-        "Jo Bonnier",
-        "Masten Gregory",
-        "Jack Brabham"
-      ],
-      "racesTogether": 37,
-      "score": 0.0059,
-      "count": 1,
-      "happened": {
-        "season": "1959",
-        "round": "3",
-        "raceName": "Dutch Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Jo Bonnier",
-          "podiums": 1,
-          "starts": 106,
-          "rate": 0.0094
-        },
-        {
-          "name": "Masten Gregory",
-          "podiums": 3,
-          "starts": 43,
-          "rate": 0.0698
-        },
-        {
-          "name": "Jack Brabham",
-          "podiums": 31,
-          "starts": 129,
-          "rate": 0.2403
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "button",
-        "heidfeld",
-        "rosa"
-      ],
-      "names": [
-        "Jenson Button",
-        "Nick Heidfeld",
-        "Pedro de la Rosa"
-      ],
-      "racesTogether": 56,
-      "score": 0.006,
-      "count": 1,
-      "happened": {
-        "season": "2006",
-        "round": "13",
-        "raceName": "Hungarian Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Jenson Button",
-          "podiums": 50,
-          "starts": 309,
-          "rate": 0.1618
-        },
-        {
-          "name": "Nick Heidfeld",
-          "podiums": 13,
-          "starts": 184,
-          "rate": 0.0707
-        },
-        {
-          "name": "Pedro de la Rosa",
-          "podiums": 1,
-          "starts": 106,
-          "rate": 0.0094
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "donohue",
-        "peterson",
+        "beltoise",
+        "rodriguez",
         "stewart"
       ],
       "names": [
-        "Mark Donohue",
-        "Ronnie Peterson",
+        "Jean-Pierre Beltoise",
+        "Pedro Rodríguez",
         "Jackie Stewart"
       ],
-      "racesTogether": 1,
-      "score": 0.0061,
+      "probability": 2.474e-06,
       "count": 1,
       "happened": {
-        "season": "1971",
-        "round": "10",
-        "raceName": "Canadian Grand Prix"
+        "season": "1968",
+        "round": "5",
+        "raceName": "Dutch Grand Prix"
       },
+      "starters": 19,
+      "finishers": 9,
       "perDriver": [
         {
-          "name": "Mark Donohue",
-          "podiums": 1,
-          "starts": 15,
-          "rate": 0.0667
+          "name": "Jean-Pierre Beltoise",
+          "constructor": "Matra",
+          "grid": 16,
+          "formRank": 18
         },
         {
-          "name": "Ronnie Peterson",
-          "podiums": 26,
-          "starts": 123,
-          "rate": 0.2114
+          "name": "Pedro Rodríguez",
+          "constructor": "BRM",
+          "grid": 11,
+          "formRank": 9
         },
         {
           "name": "Jackie Stewart",
-          "podiums": 43,
-          "starts": 100,
-          "rate": 0.43
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "brambilla",
-        "hunt",
-        "pryce"
-      ],
-      "names": [
-        "Vittorio Brambilla",
-        "James Hunt",
-        "Tom Pryce"
-      ],
-      "racesTogether": 41,
-      "score": 0.0065,
-      "count": 1,
-      "happened": {
-        "season": "1975",
-        "round": "12",
-        "raceName": "Austrian Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Vittorio Brambilla",
-          "podiums": 1,
-          "starts": 74,
-          "rate": 0.0135
-        },
-        {
-          "name": "James Hunt",
-          "podiums": 23,
-          "starts": 93,
-          "rate": 0.2473
-        },
-        {
-          "name": "Tom Pryce",
-          "podiums": 2,
-          "starts": 42,
-          "rate": 0.0476
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "keke_rosberg",
-        "laffite",
-        "streiff"
-      ],
-      "names": [
-        "Keke Rosberg",
-        "Jacques Laffite",
-        "Philippe Streiff"
-      ],
-      "racesTogether": 14,
-      "score": 0.0072,
-      "count": 1,
-      "happened": {
-        "season": "1985",
-        "round": "16",
-        "raceName": "Australian Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Keke Rosberg",
-          "podiums": 17,
-          "starts": 114,
-          "rate": 0.1491
-        },
-        {
-          "name": "Jacques Laffite",
-          "podiums": 33,
-          "starts": 177,
-          "rate": 0.1864
-        },
-        {
-          "name": "Philippe Streiff",
-          "podiums": 1,
-          "starts": 54,
-          "rate": 0.0185
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "bettenhausen",
-        "davies",
-        "sweikert"
-      ],
-      "names": [
-        "Tony Bettenhausen",
-        "Jimmy Davies",
-        "Bob Sweikert"
-      ],
-      "racesTogether": 3,
-      "score": 0.0077,
-      "count": 1,
-      "happened": {
-        "season": "1955",
-        "round": "3",
-        "raceName": "Indianapolis 500"
-      },
-      "perDriver": [
-        {
-          "name": "Tony Bettenhausen",
-          "podiums": 1,
-          "starts": 13,
-          "rate": 0.0769
-        },
-        {
-          "name": "Jimmy Davies",
-          "podiums": 1,
-          "starts": 6,
-          "rate": 0.1667
-        },
-        {
-          "name": "Bob Sweikert",
-          "podiums": 1,
-          "starts": 5,
-          "rate": 0.2
+          "constructor": "Matra-Ford",
+          "grid": 5,
+          "formRank": 16
         }
       ]
     },
@@ -579,552 +106,74 @@
         "Carlos Sainz",
         "Lance Stroll"
       ],
-      "racesTogether": 197,
-      "score": 0.0079,
+      "probability": 4.432e-06,
       "count": 1,
       "happened": {
         "season": "2020",
         "round": "8",
         "raceName": "Italian Grand Prix"
       },
+      "starters": 20,
+      "finishers": 16,
       "perDriver": [
         {
           "name": "Pierre Gasly",
-          "podiums": 5,
-          "starts": 200,
-          "rate": 0.025
+          "constructor": "AlphaTauri",
+          "grid": 10,
+          "formRank": 13
         },
         {
           "name": "Carlos Sainz",
-          "podiums": 29,
-          "starts": 254,
-          "rate": 0.1142
+          "constructor": "McLaren",
+          "grid": 3,
+          "formRank": 5
         },
         {
           "name": "Lance Stroll",
-          "podiums": 3,
-          "starts": 213,
-          "rate": 0.0141
+          "constructor": "Racing Point",
+          "grid": 8,
+          "formRank": 10
         }
       ]
     },
     {
       "driverIds": [
-        "emerson_fittipaldi",
-        "rodriguez",
-        "wisell"
+        "ocon",
+        "perez",
+        "stroll"
       ],
       "names": [
-        "Emerson Fittipaldi",
-        "Pedro Rodríguez",
-        "Reine Wisell"
+        "Esteban Ocon",
+        "Sergio Pérez",
+        "Lance Stroll"
       ],
-      "racesTogether": 6,
-      "score": 0.0081,
+      "probability": 4.535e-06,
       "count": 1,
       "happened": {
-        "season": "1970",
-        "round": "12",
-        "raceName": "United States Grand Prix"
+        "season": "2020",
+        "round": "16",
+        "raceName": "Sakhir Grand Prix"
       },
+      "starters": 20,
+      "finishers": 17,
       "perDriver": [
         {
-          "name": "Emerson Fittipaldi",
-          "podiums": 35,
-          "starts": 146,
-          "rate": 0.2397
+          "name": "Esteban Ocon",
+          "constructor": "Renault",
+          "grid": 11,
+          "formRank": 12
         },
         {
-          "name": "Pedro Rodríguez",
-          "podiums": 7,
-          "starts": 54,
-          "rate": 0.1296
+          "name": "Sergio Pérez",
+          "constructor": "Racing Point",
+          "grid": 5,
+          "formRank": 4
         },
         {
-          "name": "Reine Wisell",
-          "podiums": 1,
-          "starts": 23,
-          "rate": 0.0435
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "button",
-        "kevin_magnussen",
-        "rosberg"
-      ],
-      "names": [
-        "Jenson Button",
-        "Kevin Magnussen",
-        "Nico Rosberg"
-      ],
-      "racesTogether": 41,
-      "score": 0.0099,
-      "count": 1,
-      "happened": {
-        "season": "2014",
-        "round": "1",
-        "raceName": "Australian Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Jenson Button",
-          "podiums": 50,
-          "starts": 309,
-          "rate": 0.1618
-        },
-        {
-          "name": "Kevin Magnussen",
-          "podiums": 1,
-          "starts": 186,
-          "rate": 0.0054
-        },
-        {
-          "name": "Nico Rosberg",
-          "podiums": 57,
-          "starts": 206,
-          "rate": 0.2767
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "jack_brabham",
-        "pescarolo",
-        "rindt"
-      ],
-      "names": [
-        "Jack Brabham",
-        "Henri Pescarolo",
-        "Jochen Rindt"
-      ],
-      "racesTogether": 12,
-      "score": 0.011,
-      "count": 1,
-      "happened": {
-        "season": "1970",
-        "round": "3",
-        "raceName": "Monaco Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Jack Brabham",
-          "podiums": 31,
-          "starts": 129,
-          "rate": 0.2403
-        },
-        {
-          "name": "Henri Pescarolo",
-          "podiums": 1,
-          "starts": 56,
-          "rate": 0.0179
-        },
-        {
-          "name": "Jochen Rindt",
-          "podiums": 13,
-          "starts": 61,
-          "rate": 0.2131
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "davies",
-        "paul_russo",
-        "sweikert"
-      ],
-      "names": [
-        "Jimmy Davies",
-        "Paul Russo",
-        "Bob Sweikert"
-      ],
-      "racesTogether": 3,
-      "score": 0.0111,
-      "count": 1,
-      "happened": {
-        "season": "1955",
-        "round": "3",
-        "raceName": "Indianapolis 500"
-      },
-      "perDriver": [
-        {
-          "name": "Jimmy Davies",
-          "podiums": 1,
-          "starts": 6,
-          "rate": 0.1667
-        },
-        {
-          "name": "Paul Russo",
-          "podiums": 1,
-          "starts": 9,
-          "rate": 0.1111
-        },
-        {
-          "name": "Bob Sweikert",
-          "podiums": 1,
-          "starts": 5,
-          "rate": 0.2
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "arnoux",
-        "jarier",
-        "regazzoni"
-      ],
-      "names": [
-        "René Arnoux",
-        "Jean-Pierre Jarier",
-        "Clay Regazzoni"
-      ],
-      "racesTogether": 18,
-      "score": 0.0122,
-      "count": 1,
-      "happened": {
-        "season": "1979",
-        "round": "9",
-        "raceName": "British Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "René Arnoux",
-          "podiums": 22,
-          "starts": 151,
-          "rate": 0.1457
-        },
-        {
-          "name": "Jean-Pierre Jarier",
-          "podiums": 3,
-          "starts": 138,
-          "rate": 0.0217
-        },
-        {
-          "name": "Clay Regazzoni",
-          "podiums": 28,
-          "starts": 131,
-          "rate": 0.2137
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "allison",
-        "mclaren",
-        "trintignant"
-      ],
-      "names": [
-        "Cliff Allison",
-        "Bruce McLaren",
-        "Maurice Trintignant"
-      ],
-      "racesTogether": 9,
-      "score": 0.0145,
-      "count": 1,
-      "happened": {
-        "season": "1960",
-        "round": "1",
-        "raceName": "Argentine Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Cliff Allison",
-          "podiums": 1,
-          "starts": 17,
-          "rate": 0.0588
-        },
-        {
-          "name": "Bruce McLaren",
-          "podiums": 27,
-          "starts": 103,
-          "rate": 0.2621
-        },
-        {
-          "name": "Maurice Trintignant",
-          "podiums": 9,
-          "starts": 86,
-          "rate": 0.1047
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "collins",
-        "frere",
-        "moss"
-      ],
-      "names": [
-        "Peter Collins",
-        "Paul Frère",
-        "Stirling Moss"
-      ],
-      "racesTogether": 2,
-      "score": 0.0149,
-      "count": 1,
-      "happened": {
-        "season": "1956",
-        "round": "4",
-        "raceName": "Belgian Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Peter Collins",
-          "podiums": 9,
-          "starts": 36,
-          "rate": 0.25
-        },
-        {
-          "name": "Paul Frère",
-          "podiums": 1,
-          "starts": 11,
-          "rate": 0.0909
-        },
-        {
-          "name": "Stirling Moss",
-          "podiums": 24,
-          "starts": 73,
-          "rate": 0.3288
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "love",
-        "rodriguez",
-        "surtees"
-      ],
-      "names": [
-        "John Love",
-        "Pedro Rodríguez",
-        "John Surtees"
-      ],
-      "racesTogether": 5,
-      "score": 0.0154,
-      "count": 1,
-      "happened": {
-        "season": "1967",
-        "round": "1",
-        "raceName": "South African Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "John Love",
-          "podiums": 1,
-          "starts": 9,
-          "rate": 0.1111
-        },
-        {
-          "name": "Pedro Rodríguez",
-          "podiums": 7,
-          "starts": 54,
-          "rate": 0.1296
-        },
-        {
-          "name": "John Surtees",
-          "podiums": 24,
-          "starts": 112,
-          "rate": 0.2143
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "cesaris",
-        "patrese",
-        "pironi"
-      ],
-      "names": [
-        "Andrea de Cesaris",
-        "Riccardo Patrese",
-        "Didier Pironi"
-      ],
-      "racesTogether": 28,
-      "score": 0.0174,
-      "count": 1,
-      "happened": {
-        "season": "1982",
-        "round": "6",
-        "raceName": "Monaco Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Andrea de Cesaris",
-          "podiums": 5,
-          "starts": 209,
-          "rate": 0.0239
-        },
-        {
-          "name": "Riccardo Patrese",
-          "podiums": 37,
-          "starts": 257,
-          "rate": 0.144
-        },
-        {
-          "name": "Didier Pironi",
-          "podiums": 13,
-          "starts": 72,
-          "rate": 0.1806
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "glock",
-        "kovalainen",
-        "raikkonen"
-      ],
-      "names": [
-        "Timo Glock",
-        "Heikki Kovalainen",
-        "Kimi Räikkönen"
-      ],
-      "racesTogether": 53,
-      "score": 0.0175,
-      "count": 1,
-      "happened": {
-        "season": "2008",
-        "round": "11",
-        "raceName": "Hungarian Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Timo Glock",
-          "podiums": 3,
-          "starts": 95,
-          "rate": 0.0316
-        },
-        {
-          "name": "Heikki Kovalainen",
-          "podiums": 4,
-          "starts": 112,
-          "rate": 0.0357
-        },
-        {
-          "name": "Kimi Räikkönen",
-          "podiums": 103,
-          "starts": 352,
-          "rate": 0.2926
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "button",
-        "glock",
-        "heidfeld"
-      ],
-      "names": [
-        "Jenson Button",
-        "Timo Glock",
-        "Nick Heidfeld"
-      ],
-      "racesTogether": 53,
-      "score": 0.0191,
-      "count": 1,
-      "happened": {
-        "season": "2009",
-        "round": "2",
-        "raceName": "Malaysian Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Jenson Button",
-          "podiums": 50,
-          "starts": 309,
-          "rate": 0.1618
-        },
-        {
-          "name": "Timo Glock",
-          "podiums": 3,
-          "starts": 95,
-          "rate": 0.0316
-        },
-        {
-          "name": "Nick Heidfeld",
-          "podiums": 13,
-          "starts": 184,
-          "rate": 0.0707
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "frentzen",
-        "ralf_schumacher",
-        "salo"
-      ],
-      "names": [
-        "Heinz-Harald Frentzen",
-        "Ralf Schumacher",
-        "Mika Salo"
-      ],
-      "racesTogether": 71,
-      "score": 0.0219,
-      "count": 1,
-      "happened": {
-        "season": "1999",
-        "round": "13",
-        "raceName": "Italian Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Heinz-Harald Frentzen",
-          "podiums": 18,
-          "starts": 158,
-          "rate": 0.1139
-        },
-        {
-          "name": "Ralf Schumacher",
-          "podiums": 27,
-          "starts": 180,
-          "rate": 0.15
-        },
-        {
-          "name": "Mika Salo",
-          "podiums": 2,
-          "starts": 111,
-          "rate": 0.018
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "courage",
-        "hill",
-        "siffert"
-      ],
-      "names": [
-        "Piers Courage",
-        "Graham Hill",
-        "Jo Siffert"
-      ],
-      "racesTogether": 27,
-      "score": 0.0234,
-      "count": 1,
-      "happened": {
-        "season": "1969",
-        "round": "3",
-        "raceName": "Monaco Grand Prix"
-      },
-      "perDriver": [
-        {
-          "name": "Piers Courage",
-          "podiums": 2,
-          "starts": 29,
-          "rate": 0.069
-        },
-        {
-          "name": "Graham Hill",
-          "podiums": 36,
-          "starts": 177,
-          "rate": 0.2034
-        },
-        {
-          "name": "Jo Siffert",
-          "podiums": 6,
-          "starts": 97,
-          "rate": 0.0619
+          "name": "Lance Stroll",
+          "constructor": "Racing Point",
+          "grid": 10,
+          "formRank": 8
         }
       ]
     },
@@ -1139,72 +188,1058 @@
         "Johnny Herbert",
         "Jarno Trulli"
       ],
-      "racesTogether": 63,
-      "score": 0.0244,
+      "probability": 4.795e-06,
       "count": 1,
       "happened": {
         "season": "1999",
         "round": "14",
         "raceName": "European Grand Prix"
       },
+      "starters": 22,
+      "finishers": 10,
       "perDriver": [
         {
           "name": "Rubens Barrichello",
-          "podiums": 68,
-          "starts": 326,
-          "rate": 0.2086
+          "constructor": "Stewart",
+          "grid": 15,
+          "formRank": 9
         },
         {
           "name": "Johnny Herbert",
-          "podiums": 7,
-          "starts": 162,
-          "rate": 0.0432
+          "constructor": "Stewart",
+          "grid": 14,
+          "formRank": 11
         },
         {
           "name": "Jarno Trulli",
-          "podiums": 11,
-          "starts": 256,
-          "rate": 0.043
+          "constructor": "Prost",
+          "grid": 10,
+          "formRank": 16
         }
       ]
     },
     {
       "driverIds": [
-        "castellotti",
-        "perdisa",
-        "trintignant"
+        "gasly",
+        "max_verstappen",
+        "ocon"
       ],
       "names": [
-        "Eugenio Castellotti",
-        "Cesare Perdisa",
-        "Maurice Trintignant"
+        "Pierre Gasly",
+        "Max Verstappen",
+        "Esteban Ocon"
       ],
-      "racesTogether": 6,
-      "score": 0.0246,
+      "probability": 5.598e-06,
       "count": 1,
       "happened": {
-        "season": "1955",
-        "round": "2",
-        "raceName": "Monaco Grand Prix"
+        "season": "2024",
+        "round": "21",
+        "raceName": "São Paulo Grand Prix"
       },
+      "starters": 18,
+      "finishers": 15,
       "perDriver": [
         {
-          "name": "Eugenio Castellotti",
-          "podiums": 3,
-          "starts": 17,
-          "rate": 0.1765
+          "name": "Pierre Gasly",
+          "constructor": "Alpine F1 Team",
+          "grid": 13,
+          "formRank": 13
         },
         {
-          "name": "Cesare Perdisa",
-          "podiums": 2,
-          "starts": 9,
-          "rate": 0.2222
+          "name": "Max Verstappen",
+          "constructor": "Red Bull",
+          "grid": 17,
+          "formRank": 5
         },
         {
-          "name": "Maurice Trintignant",
-          "podiums": 9,
-          "starts": 86,
-          "rate": 0.1047
+          "name": "Esteban Ocon",
+          "constructor": "Alpine F1 Team",
+          "grid": 4,
+          "formRank": 10
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "brambilla",
+        "hunt",
+        "pryce"
+      ],
+      "names": [
+        "Vittorio Brambilla",
+        "James Hunt",
+        "Tom Pryce"
+      ],
+      "probability": 8.607e-06,
+      "count": 1,
+      "happened": {
+        "season": "1975",
+        "round": "12",
+        "raceName": "Austrian Grand Prix"
+      },
+      "starters": 28,
+      "finishers": 17,
+      "perDriver": [
+        {
+          "name": "Vittorio Brambilla",
+          "constructor": "March",
+          "grid": 8,
+          "formRank": 18
+        },
+        {
+          "name": "James Hunt",
+          "constructor": "Hesketh",
+          "grid": 2,
+          "formRank": 1
+        },
+        {
+          "name": "Tom Pryce",
+          "constructor": "Shadow-Ford",
+          "grid": 15,
+          "formRank": 26
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "button",
+        "heidfeld",
+        "rosa"
+      ],
+      "names": [
+        "Jenson Button",
+        "Nick Heidfeld",
+        "Pedro de la Rosa"
+      ],
+      "probability": 1.073e-05,
+      "count": 1,
+      "happened": {
+        "season": "2006",
+        "round": "13",
+        "raceName": "Hungarian Grand Prix"
+      },
+      "starters": 22,
+      "finishers": 13,
+      "perDriver": [
+        {
+          "name": "Jenson Button",
+          "constructor": "Honda",
+          "grid": 14,
+          "formRank": 10
+        },
+        {
+          "name": "Nick Heidfeld",
+          "constructor": "BMW Sauber",
+          "grid": 10,
+          "formRank": 14
+        },
+        {
+          "name": "Pedro de la Rosa",
+          "constructor": "McLaren",
+          "grid": 4,
+          "formRank": 8
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "coulthard",
+        "herbert",
+        "panis"
+      ],
+      "names": [
+        "David Coulthard",
+        "Johnny Herbert",
+        "Olivier Panis"
+      ],
+      "probability": 2.757e-05,
+      "count": 1,
+      "happened": {
+        "season": "1996",
+        "round": "6",
+        "raceName": "Monaco Grand Prix"
+      },
+      "starters": 21,
+      "finishers": 6,
+      "perDriver": [
+        {
+          "name": "David Coulthard",
+          "constructor": "McLaren",
+          "grid": 5,
+          "formRank": 6
+        },
+        {
+          "name": "Johnny Herbert",
+          "constructor": "Sauber",
+          "grid": 13,
+          "formRank": 15
+        },
+        {
+          "name": "Olivier Panis",
+          "constructor": "Ligier",
+          "grid": 14,
+          "formRank": 11
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "berger",
+        "bernard",
+        "panis"
+      ],
+      "names": [
+        "Gerhard Berger",
+        "Éric Bernard",
+        "Olivier Panis"
+      ],
+      "probability": 3.228e-05,
+      "count": 1,
+      "happened": {
+        "season": "1994",
+        "round": "9",
+        "raceName": "German Grand Prix"
+      },
+      "starters": 26,
+      "finishers": 8,
+      "perDriver": [
+        {
+          "name": "Gerhard Berger",
+          "constructor": "Ferrari",
+          "grid": 1,
+          "formRank": 1
+        },
+        {
+          "name": "Éric Bernard",
+          "constructor": "Ligier",
+          "grid": 14,
+          "formRank": 15
+        },
+        {
+          "name": "Olivier Panis",
+          "constructor": "Ligier",
+          "grid": 12,
+          "formRank": 13
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "gasly",
+        "perez",
+        "vettel"
+      ],
+      "names": [
+        "Pierre Gasly",
+        "Sergio Pérez",
+        "Sebastian Vettel"
+      ],
+      "probability": 3.78e-05,
+      "count": 1,
+      "happened": {
+        "season": "2021",
+        "round": "6",
+        "raceName": "Azerbaijan Grand Prix"
+      },
+      "starters": 20,
+      "finishers": 16,
+      "perDriver": [
+        {
+          "name": "Pierre Gasly",
+          "constructor": "AlphaTauri",
+          "grid": 4,
+          "formRank": 7
+        },
+        {
+          "name": "Sergio Pérez",
+          "constructor": "Red Bull",
+          "grid": 6,
+          "formRank": 6
+        },
+        {
+          "name": "Sebastian Vettel",
+          "constructor": "Aston Martin",
+          "grid": 11,
+          "formRank": 10
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "damon_hill",
+        "morbidelli",
+        "panis"
+      ],
+      "names": [
+        "Damon Hill",
+        "Gianni Morbidelli",
+        "Olivier Panis"
+      ],
+      "probability": 4.201e-05,
+      "count": 1,
+      "happened": {
+        "season": "1995",
+        "round": "17",
+        "raceName": "Australian Grand Prix"
+      },
+      "starters": 24,
+      "finishers": 8,
+      "perDriver": [
+        {
+          "name": "Damon Hill",
+          "constructor": "Williams",
+          "grid": 1,
+          "formRank": 1
+        },
+        {
+          "name": "Gianni Morbidelli",
+          "constructor": "Footwork",
+          "grid": 13,
+          "formRank": 17
+        },
+        {
+          "name": "Olivier Panis",
+          "constructor": "Ligier",
+          "grid": 12,
+          "formRank": 12
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "damon_hill",
+        "herbert",
+        "villeneuve"
+      ],
+      "names": [
+        "Damon Hill",
+        "Johnny Herbert",
+        "Jacques Villeneuve"
+      ],
+      "probability": 4.909e-05,
+      "count": 1,
+      "happened": {
+        "season": "1997",
+        "round": "11",
+        "raceName": "Hungarian Grand Prix"
+      },
+      "starters": 22,
+      "finishers": 13,
+      "perDriver": [
+        {
+          "name": "Damon Hill",
+          "constructor": "Arrows",
+          "grid": 3,
+          "formRank": 13
+        },
+        {
+          "name": "Johnny Herbert",
+          "constructor": "Sauber",
+          "grid": 10,
+          "formRank": 17
+        },
+        {
+          "name": "Jacques Villeneuve",
+          "constructor": "Williams",
+          "grid": 2,
+          "formRank": 2
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "boutsen",
+        "cesaris",
+        "patrese"
+      ],
+      "names": [
+        "Thierry Boutsen",
+        "Andrea de Cesaris",
+        "Riccardo Patrese"
+      ],
+      "probability": 6.183e-05,
+      "count": 1,
+      "happened": {
+        "season": "1989",
+        "round": "6",
+        "raceName": "Canadian Grand Prix"
+      },
+      "starters": 26,
+      "finishers": 8,
+      "perDriver": [
+        {
+          "name": "Thierry Boutsen",
+          "constructor": "Williams",
+          "grid": 6,
+          "formRank": 9
+        },
+        {
+          "name": "Andrea de Cesaris",
+          "constructor": "Dallara",
+          "grid": 9,
+          "formRank": 20
+        },
+        {
+          "name": "Riccardo Patrese",
+          "constructor": "Williams",
+          "grid": 3,
+          "formRank": 5
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "beltoise",
+        "hailwood",
+        "reutemann"
+      ],
+      "names": [
+        "Jean-Pierre Beltoise",
+        "Mike Hailwood",
+        "Carlos Reutemann"
+      ],
+      "probability": 6.648e-05,
+      "count": 1,
+      "happened": {
+        "season": "1974",
+        "round": "3",
+        "raceName": "South African Grand Prix"
+      },
+      "starters": 27,
+      "finishers": 19,
+      "perDriver": [
+        {
+          "name": "Jean-Pierre Beltoise",
+          "constructor": "BRM",
+          "grid": 11,
+          "formRank": 21
+        },
+        {
+          "name": "Mike Hailwood",
+          "constructor": "McLaren",
+          "grid": 12,
+          "formRank": 7
+        },
+        {
+          "name": "Carlos Reutemann",
+          "constructor": "Brabham",
+          "grid": 4,
+          "formRank": 8
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "kvyat",
+        "max_verstappen",
+        "vettel"
+      ],
+      "names": [
+        "Daniil Kvyat",
+        "Max Verstappen",
+        "Sebastian Vettel"
+      ],
+      "probability": 7.376e-05,
+      "count": 1,
+      "happened": {
+        "season": "2019",
+        "round": "11",
+        "raceName": "German Grand Prix"
+      },
+      "starters": 20,
+      "finishers": 14,
+      "perDriver": [
+        {
+          "name": "Daniil Kvyat",
+          "constructor": "Toro Rosso",
+          "grid": 14,
+          "formRank": 13
+        },
+        {
+          "name": "Max Verstappen",
+          "constructor": "Red Bull",
+          "grid": 2,
+          "formRank": 3
+        },
+        {
+          "name": "Sebastian Vettel",
+          "constructor": "Ferrari",
+          "grid": 20,
+          "formRank": 6
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "gavin",
+        "hulme",
+        "ickx"
+      ],
+      "names": [
+        "Johnny Servoz-Gavin",
+        "Denny Hulme",
+        "Jacky Ickx"
+      ],
+      "probability": 7.808e-05,
+      "count": 1,
+      "happened": {
+        "season": "1968",
+        "round": "9",
+        "raceName": "Italian Grand Prix"
+      },
+      "starters": 20,
+      "finishers": 6,
+      "perDriver": [
+        {
+          "name": "Johnny Servoz-Gavin",
+          "constructor": "Matra-Ford",
+          "grid": 13,
+          "formRank": 18
+        },
+        {
+          "name": "Denny Hulme",
+          "constructor": "McLaren-Ford",
+          "grid": 7,
+          "formRank": 17
+        },
+        {
+          "name": "Jacky Ickx",
+          "constructor": "Ferrari",
+          "grid": 4,
+          "formRank": 5
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "hamilton",
+        "ocon",
+        "sainz"
+      ],
+      "names": [
+        "Lewis Hamilton",
+        "Esteban Ocon",
+        "Carlos Sainz"
+      ],
+      "probability": 8.428e-05,
+      "count": 1,
+      "happened": {
+        "season": "2021",
+        "round": "11",
+        "raceName": "Hungarian Grand Prix"
+      },
+      "starters": 20,
+      "finishers": 13,
+      "perDriver": [
+        {
+          "name": "Lewis Hamilton",
+          "constructor": "Mercedes",
+          "grid": 1,
+          "formRank": 1
+        },
+        {
+          "name": "Esteban Ocon",
+          "constructor": "Alpine F1 Team",
+          "grid": 8,
+          "formRank": 11
+        },
+        {
+          "name": "Carlos Sainz",
+          "constructor": "Ferrari",
+          "grid": 15,
+          "formRank": 9
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "moreno",
+        "piquet",
+        "suzuki"
+      ],
+      "names": [
+        "Roberto Moreno",
+        "Nelson Piquet",
+        "Aguri Suzuki"
+      ],
+      "probability": 8.485e-05,
+      "count": 1,
+      "happened": {
+        "season": "1990",
+        "round": "15",
+        "raceName": "Japanese Grand Prix"
+      },
+      "starters": 25,
+      "finishers": 10,
+      "perDriver": [
+        {
+          "name": "Roberto Moreno",
+          "constructor": "Benetton",
+          "grid": 8,
+          "formRank": 8
+        },
+        {
+          "name": "Nelson Piquet",
+          "constructor": "Benetton",
+          "grid": 6,
+          "formRank": 5
+        },
+        {
+          "name": "Aguri Suzuki",
+          "constructor": "Larrousse",
+          "grid": 9,
+          "formRank": 22
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "barrichello",
+        "irvine",
+        "michael_schumacher"
+      ],
+      "names": [
+        "Rubens Barrichello",
+        "Eddie Irvine",
+        "Michael Schumacher"
+      ],
+      "probability": 9.08e-05,
+      "count": 3,
+      "happened": {
+        "season": "1997",
+        "round": "5",
+        "raceName": "Monaco Grand Prix"
+      },
+      "starters": 22,
+      "finishers": 10,
+      "perDriver": [
+        {
+          "name": "Rubens Barrichello",
+          "constructor": "Stewart",
+          "grid": 10,
+          "formRank": 16
+        },
+        {
+          "name": "Eddie Irvine",
+          "constructor": "Ferrari",
+          "grid": 15,
+          "formRank": 11
+        },
+        {
+          "name": "Michael Schumacher",
+          "constructor": "Ferrari",
+          "grid": 2,
+          "formRank": 2
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "bottas",
+        "ricciardo",
+        "stroll"
+      ],
+      "names": [
+        "Valtteri Bottas",
+        "Daniel Ricciardo",
+        "Lance Stroll"
+      ],
+      "probability": 9.697e-05,
+      "count": 1,
+      "happened": {
+        "season": "2017",
+        "round": "8",
+        "raceName": "Azerbaijan Grand Prix"
+      },
+      "starters": 20,
+      "finishers": 14,
+      "perDriver": [
+        {
+          "name": "Valtteri Bottas",
+          "constructor": "Mercedes",
+          "grid": 2,
+          "formRank": 2
+        },
+        {
+          "name": "Daniel Ricciardo",
+          "constructor": "Red Bull",
+          "grid": 10,
+          "formRank": 6
+        },
+        {
+          "name": "Lance Stroll",
+          "constructor": "Williams",
+          "grid": 8,
+          "formRank": 10
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "alonso",
+        "hamilton",
+        "perez"
+      ],
+      "names": [
+        "Fernando Alonso",
+        "Lewis Hamilton",
+        "Sergio Pérez"
+      ],
+      "probability": 0.0001022,
+      "count": 2,
+      "happened": {
+        "season": "2012",
+        "round": "2",
+        "raceName": "Malaysian Grand Prix"
+      },
+      "starters": 24,
+      "finishers": 22,
+      "perDriver": [
+        {
+          "name": "Fernando Alonso",
+          "constructor": "Ferrari",
+          "grid": 8,
+          "formRank": 5
+        },
+        {
+          "name": "Lewis Hamilton",
+          "constructor": "McLaren",
+          "grid": 1,
+          "formRank": 1
+        },
+        {
+          "name": "Sergio Pérez",
+          "constructor": "Sauber",
+          "grid": 9,
+          "formRank": 14
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "frentzen",
+        "hakkinen",
+        "herbert"
+      ],
+      "names": [
+        "Heinz-Harald Frentzen",
+        "Mika Häkkinen",
+        "Johnny Herbert"
+      ],
+      "probability": 0.0001023,
+      "count": 1,
+      "happened": {
+        "season": "1995",
+        "round": "12",
+        "raceName": "Italian Grand Prix"
+      },
+      "starters": 24,
+      "finishers": 10,
+      "perDriver": [
+        {
+          "name": "Heinz-Harald Frentzen",
+          "constructor": "Sauber",
+          "grid": 10,
+          "formRank": 13
+        },
+        {
+          "name": "Mika Häkkinen",
+          "constructor": "McLaren",
+          "grid": 7,
+          "formRank": 8
+        },
+        {
+          "name": "Johnny Herbert",
+          "constructor": "Benetton",
+          "grid": 8,
+          "formRank": 7
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "ireland",
+        "jack_brabham",
+        "surtees"
+      ],
+      "names": [
+        "Innes Ireland",
+        "Jack Brabham",
+        "John Surtees"
+      ],
+      "probability": 0.0001039,
+      "count": 1,
+      "happened": {
+        "season": "1960",
+        "round": "7",
+        "raceName": "British Grand Prix"
+      },
+      "starters": 24,
+      "finishers": 16,
+      "perDriver": [
+        {
+          "name": "Innes Ireland",
+          "constructor": "Team Lotus",
+          "grid": 5,
+          "formRank": 14
+        },
+        {
+          "name": "Jack Brabham",
+          "constructor": "Cooper-Climax",
+          "grid": 1,
+          "formRank": 2
+        },
+        {
+          "name": "John Surtees",
+          "constructor": "Team Lotus",
+          "grid": 11,
+          "formRank": 16
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "emerson_fittipaldi",
+        "patrese",
+        "piquet"
+      ],
+      "names": [
+        "Emerson Fittipaldi",
+        "Riccardo Patrese",
+        "Nelson Piquet"
+      ],
+      "probability": 0.0001049,
+      "count": 1,
+      "happened": {
+        "season": "1980",
+        "round": "4",
+        "raceName": "United States Grand Prix West"
+      },
+      "starters": 24,
+      "finishers": 10,
+      "perDriver": [
+        {
+          "name": "Emerson Fittipaldi",
+          "constructor": "Fittipaldi",
+          "grid": 24,
+          "formRank": 18
+        },
+        {
+          "name": "Riccardo Patrese",
+          "constructor": "Arrows",
+          "grid": 8,
+          "formRank": 17
+        },
+        {
+          "name": "Nelson Piquet",
+          "constructor": "Brabham",
+          "grid": 1,
+          "formRank": 3
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "michael_schumacher",
+        "montoya",
+        "villeneuve"
+      ],
+      "names": [
+        "Michael Schumacher",
+        "Juan Pablo Montoya",
+        "Jacques Villeneuve"
+      ],
+      "probability": 0.0001241,
+      "count": 1,
+      "happened": {
+        "season": "2001",
+        "round": "5",
+        "raceName": "Spanish Grand Prix"
+      },
+      "starters": 22,
+      "finishers": 16,
+      "perDriver": [
+        {
+          "name": "Michael Schumacher",
+          "constructor": "Ferrari",
+          "grid": 1,
+          "formRank": 1
+        },
+        {
+          "name": "Juan Pablo Montoya",
+          "constructor": "Williams",
+          "grid": 12,
+          "formRank": 6
+        },
+        {
+          "name": "Jacques Villeneuve",
+          "constructor": "BAR",
+          "grid": 7,
+          "formRank": 17
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "pace",
+        "reutemann",
+        "scheckter"
+      ],
+      "names": [
+        "Carlos Pace",
+        "Carlos Reutemann",
+        "Jody Scheckter"
+      ],
+      "probability": 0.0001323,
+      "count": 1,
+      "happened": {
+        "season": "1977",
+        "round": "1",
+        "raceName": "Argentine Grand Prix"
+      },
+      "starters": 20,
+      "finishers": 7,
+      "perDriver": [
+        {
+          "name": "Carlos Pace",
+          "constructor": "Brabham",
+          "grid": 6,
+          "formRank": 8
+        },
+        {
+          "name": "Carlos Reutemann",
+          "constructor": "Ferrari",
+          "grid": 7,
+          "formRank": 5
+        },
+        {
+          "name": "Jody Scheckter",
+          "constructor": "Wolf",
+          "grid": 11,
+          "formRank": 17
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "coulthard",
+        "heidfeld",
+        "kubica"
+      ],
+      "names": [
+        "David Coulthard",
+        "Nick Heidfeld",
+        "Robert Kubica"
+      ],
+      "probability": 0.0001336,
+      "count": 1,
+      "happened": {
+        "season": "2008",
+        "round": "7",
+        "raceName": "Canadian Grand Prix"
+      },
+      "starters": 20,
+      "finishers": 13,
+      "perDriver": [
+        {
+          "name": "David Coulthard",
+          "constructor": "Red Bull",
+          "grid": 13,
+          "formRank": 13
+        },
+        {
+          "name": "Nick Heidfeld",
+          "constructor": "BMW Sauber",
+          "grid": 8,
+          "formRank": 7
+        },
+        {
+          "name": "Robert Kubica",
+          "constructor": "BMW Sauber",
+          "grid": 2,
+          "formRank": 3
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "fangio",
+        "flockhart",
+        "moss"
+      ],
+      "names": [
+        "Juan Fangio",
+        "Ron Flockhart",
+        "Stirling Moss"
+      ],
+      "probability": 0.0001431,
+      "count": 1,
+      "happened": {
+        "season": "1956",
+        "round": "8",
+        "raceName": "Italian Grand Prix"
+      },
+      "starters": 25,
+      "finishers": 12,
+      "perDriver": [
+        {
+          "name": "Juan Fangio",
+          "constructor": "Ferrari",
+          "grid": 7,
+          "formRank": 4
+        },
+        {
+          "name": "Ron Flockhart",
+          "constructor": "Connaught",
+          "grid": 26,
+          "formRank": 25
+        },
+        {
+          "name": "Stirling Moss",
+          "constructor": "Maserati",
+          "grid": 6,
+          "formRank": 5
+        }
+      ]
+    },
+    {
+      "driverIds": [
+        "angelis",
+        "boutsen",
+        "tambay"
+      ],
+      "names": [
+        "Elio de Angelis",
+        "Thierry Boutsen",
+        "Patrick Tambay"
+      ],
+      "probability": 0.0001465,
+      "count": 1,
+      "happened": {
+        "season": "1985",
+        "round": "3",
+        "raceName": "San Marino Grand Prix"
+      },
+      "starters": 26,
+      "finishers": 10,
+      "perDriver": [
+        {
+          "name": "Elio de Angelis",
+          "constructor": "Team Lotus",
+          "grid": 3,
+          "formRank": 6
+        },
+        {
+          "name": "Thierry Boutsen",
+          "constructor": "Arrows",
+          "grid": 5,
+          "formRank": 17
+        },
+        {
+          "name": "Patrick Tambay",
+          "constructor": "Renault",
+          "grid": 11,
+          "formRank": 7
         }
       ]
     }

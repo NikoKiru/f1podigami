@@ -175,23 +175,29 @@ class Overdue(_Base):
 
 class UnlikeliestPerDriver(_Base):
     name: str
-    podiums: int
-    starts: int
-    rate: float
+    constructor: str  # display name of the car this driver started in
+    grid: int  # the classification's grid slot (0 = pit-lane start)
+    formRank: int  # place among the starters by lights-out strength (grid included)
 
 
 class UnlikeliestTrio(_Base):
     driverIds: list[str]
     names: list[str]
-    racesTogether: int
-    score: float
+    probability: float  # model's lights-out P(exactly this trio), 4 sig figs
     count: int
     happened: RaceRef
+    starters: int
+    finishers: int
     perDriver: list[UnlikeliestPerDriver]
 
 
 class UnlikeliestParams(_Base):
     topN: int
+    draws: int
+    refineDraws: int
+    exactRivals: int
+    excludedIndy: int
+    unscored: int
 
 
 class Unlikeliest(_Base):
@@ -487,6 +493,15 @@ class ConstructorStandings(_Base):
     round: str
     constructors: list[Constructor]
     driverConstructor: dict[str, str]
+
+
+# --- constructor_names.json ---------------------------------------------------
+
+
+class ConstructorNames(_Base):
+    """Every team's display name, keyed by Jolpica constructorId."""
+
+    constructors: dict[str, str]
 
 
 # --- race_results.json / qualifying.json (model v2 raw inputs) ----------------

@@ -329,18 +329,9 @@ def score_window_v2(
             entrants = sorted(snap["drivers"])
             mu_var = {d: (v[0], v[1]) for d, v in snap["drivers"].items()}
             if post_quali:
-                qpos: dict[str, int] = {}
-                for q in sorted(
-                    (quali_map.get(rk) or {}).get("results", ()), key=lambda q: q["position"]
-                ):
-                    qpos.setdefault(q["driverId"], q["position"])
-                qpos = {d: g for d, g in qpos.items() if d in mu_var}
-                started = [
-                    row for row in model_v2.starters(race["results"]) if row["driverId"] in mu_var
-                ]
-                gpos = model_v2.start_slots(started, qpos) or qpos
-                offs = model_v2.grid_offsets(gpos, snap["disp_ratio"], params)
-                mu_var = {d: (mv[0] + offs.get(d, 0.0), mv[1]) for d, mv in mu_var.items()}
+                mu_var = model_v2.lights_out_means(
+                    mu_var, race, quali_map.get(rk), snap["disp_ratio"], params
+                )
             p_fin = {d: v[2] for d, v in snap["drivers"].items()}
             seed = 20260704 + int(race["season"]) * 100 + int(race["round"])
             fine = model_v2.predict_race(
