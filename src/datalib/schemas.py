@@ -489,6 +489,15 @@ class ConstructorStandings(_Base):
     driverConstructor: dict[str, str]
 
 
+# --- constructor_names.json ---------------------------------------------------
+
+
+class ConstructorNames(_Base):
+    """Every team's display name, keyed by Jolpica constructorId."""
+
+    constructors: dict[str, str]
+
+
 # --- race_results.json / qualifying.json (model v2 raw inputs) ----------------
 
 
