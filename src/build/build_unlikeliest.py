@@ -1,16 +1,14 @@
 """Render data/unlikeliest.json into dist/unlikeliest.html.
 
 The mirror of the Overdue page: podium trios that *did* happen, ranked by how
-statistically unlikely they were. Every rank is a row in the shared ranked
-table (``_rows.render_row``) that expands to show each driver's career podium
-rate, how often they raced together, and how many times it hit. The #1 trio —
-the single most improbable podium in F1 history — is the same closed row,
-marked only by an accent rail.
+unlikely they were on the day. Every rank is a row in the shared ranked table
+(``_rows.render_row``) that expands to show where each driver started and in
+what car, where the model ranked them at lights out, how many cars finished,
+and how many times the trio hit. The #1 trio — the single most improbable
+podium in F1 history — is the same closed row, marked only by an accent rail.
 
-The headline "1 in N" is the odds the trio would *ever* share a podium, derived
-from the expected co-podium count s = racesTogether x rates via the Poisson
-tail P(at least once) = 1 - e^-s. More shared races push the odds up (more
-chances), so a trio that did it in few shared races is the bigger fluke.
+The headline "1 in N" is 1 / the model's lights-out probability of exactly this
+trio at the race where it first happened (see compute_unlikeliest.py).
 """
 
 from __future__ import annotations
@@ -59,12 +57,6 @@ def esc(s: str) -> str:
     return html.escape(str(s))
 
 
-def ever_prob(score: float) -> float:
-    """Probability the trio would share a podium at least once, from the expected
-    co-podium count ``score`` (Poisson tail): P(>=1) = 1 - e^-score."""
-    return 1.0 - math.exp(-score)
-
-
 def _round_sig2(n: float) -> int:
     """Round to 2 significant figures (e.g. 154 -> 150, 1234 -> 1200); integers
     below 10 are returned as-is so we never print '1 in 5.8'."""
@@ -74,11 +66,16 @@ def _round_sig2(n: float) -> int:
     return int(round(n / factor) * factor)
 
 
-def format_odds(score: float) -> str:
-    """'1 in N' odds the trio would ever share a podium."""
-    p = ever_prob(score)
-    n = _round_sig2(1.0 / p) if p > 0 else 0
-    return f"1 in {n:,}"
+def format_odds(probability: float) -> str:
+    """'1 in N' odds of exactly this trio, from its lights-out probability."""
+    return f"1 in {_round_sig2(1.0 / probability):,}"
+
+
+def ordinal(n: int) -> str:
+    """1st, 2nd, 3rd, 4th ... 11th, 12th, 13th ... 21st, 22nd."""
+    if n % 100 in (11, 12, 13):
+        return f"{n}th"
+    return f"{n}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th') }"
 
 
 def render_trio(names: list[str]) -> str:
@@ -100,8 +97,19 @@ def render_trio(names: list[str]) -> str:
     )
 
 
-def _rates_cells(e: UnlikeliestTrio) -> str:
-    return " &middot; ".join(f"{p.rate * 100:.0f}%" for p in e.perDriver)
+def started_cell(e: UnlikeliestTrio) -> str:
+    """Each driver's grid slot and car, kept whole so a phone wraps the line
+    only between drivers. Grid 0 is a pit-lane start."""
+    parts = []
+    for p in e.perDriver:
+        slot = f"P{p.grid}" if p.grid > 0 else "Pit lane"
+        parts.append(f'<span class="rr-each">{slot} {esc(p.constructor)}</span>')
+    return " &middot; ".join(parts)
+
+
+def _form_cell(e: UnlikeliestTrio) -> str:
+    ranks = " &middot; ".join(ordinal(p.formRank) for p in e.perDriver)
+    return f"{ranks} of {e.starters}"
 
 
 def _race_link(e: UnlikeliestTrio, links: dict | None = None) -> str:
@@ -115,8 +123,9 @@ def _stats(e: UnlikeliestTrio, race: str) -> str:
     """Stat cells for the expanded drawer. The race repeats here because CSS
     moves it off the row face and into the drawer on phones."""
     return (
-        render_stat("Podium rates", _rates_cells(e))
-        + render_stat("Raced together", f"{e.racesTogether}&times;")
+        render_stat("Started", started_cell(e), extra_class="rr-stat-wide")
+        + render_stat("Form ranking", _form_cell(e))
+        + render_stat("Finished", f"{e.finishers} of {e.starters} starters")
         + render_stat("Times it happened", str(e.count))
         + render_stat("Race", race, extra_class="rr-stat-race")
         + render_link(combos_link(e.names), "See this trio")
@@ -128,7 +137,7 @@ def render_row_entry(e: UnlikeliestTrio, links: dict | None = None, hero: bool =
     race = _race_link(e, links)
     return render_row(
         render_trio(e.names),
-        format_odds(e.score),
+        format_odds(e.probability),
         _stats(e, race),
         race_html=race,
         hero=hero,
@@ -155,9 +164,9 @@ def main() -> int:
     as_of = data.asOf
     body = render_section(
         "Against the odds",
-        "Every trio ranked by how improbable their podium was &mdash; the odds they would "
-        "<em>ever</em> share one, from each driver&rsquo;s career podium rate and how often "
-        "the three raced together.",
+        "Every trio ranked by how improbable their podium was on the day &mdash; the odds of "
+        "exactly these three finishing in the top three, judged from the starting grid and "
+        "each driver&rsquo;s form in the car they drove.",
         render_cards(data.trios, load_race_links()),
     )
 
@@ -165,7 +174,7 @@ def main() -> int:
         head(
             "F1 Unlikeliest Podiums — Most Improbable Trios Ever",
             "podigami.css",
-            description="The most statistically improbable podiums in F1 history: trios of drivers who rarely podiumed, yet once all three shared the rostrum against the odds.",
+            description="The most improbable podiums in F1 history, judged from the grid: trios who reached the rostrum together against the odds, given their cars, their form and where they started.",
             page_path="unlikeliest.html",
             json_ld=[
                 organization_schema(),
@@ -179,13 +188,13 @@ def main() -> int:
 <header>
     <div class="container">
         <h1><span class="accent">F1</span> Unlikeliest Podiums</h1>
-        <p class="tagline">The podiums that <em>almost shouldn't have happened</em> &mdash; trios who barely podiumed, or barely raced together, yet once all three lined up on the rostrum against the odds.</p>
+        <p class="tagline">The podiums that <em>almost shouldn't have happened</em> &mdash; judged from the grid each race started from, with every driver's car and form taken into account.</p>
     </div>
 </header>
 <main>
     <div class="container">
         {body}
-        <p class="as-of">The odds are the chance a trio would <em>ever</em> share a podium, from each driver's career podium rate and how often the three raced together (more shared races &rarr; better odds). A long-shot that happened anyway is the surprise. Up to date through the {
+        <p class="as-of">The odds are the chance of exactly this trio filling the podium at the race where it first happened, as the site's prediction model saw it at lights out: each driver's form and car up to that race, plus the grid it started from. Indianapolis 500 podiums (1950&ndash;1960) are left out: their drivers rarely raced anywhere else in the championship, so the model has nothing to judge them by. Up to date through the {
         esc(as_of.season)
     } {esc(as_of.raceName)} (round {esc(as_of.round)}).</p>
         {explore_grid("unlikeliest.html")}

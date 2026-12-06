@@ -1218,6 +1218,38 @@ def test_nothing_leaves_its_card_or_the_page(dist, page_name, width, wider_font)
 
 
 @pytest.mark.parametrize("wider_font", [False, True], ids=["site-font", "wider-font"])
+@pytest.mark.parametrize("width", [320, 390])
+def test_unlikeliest_open_drawers_fit_on_phones(dist, width, wider_font):
+    """The drawer names every driver's car, and some team names are long
+    ("De Tomaso-Alfa Romeo"). Closed drawers render nothing, so the page-wide
+    check above can't see them: open every one and check nothing inside the
+    table runs past its right edge."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": width, "height": 800})
+        page.goto(_url(dist, "unlikeliest.html"))
+        page.wait_for_load_state("load")
+        if wider_font:
+            page.add_style_tag(content=WIDER_FONT)
+        cut_off = page.evaluate(
+            """() => {
+                document.querySelectorAll('.rank-list details').forEach(d => { d.open = true; });
+                const edge = document.querySelector('.rank-wrap').getBoundingClientRect().right;
+                const bad = [];
+                for (const el of document.querySelectorAll('.rank-wrap .rr-stats *')) {
+                    const r = el.getBoundingClientRect();
+                    if (r.width && r.right > Math.min(edge, innerWidth) + 0.5) {
+                        bad.push(el.className + ' ' + el.textContent.slice(0, 40));
+                    }
+                }
+                return bad.slice(0, 5);
+            }"""
+        )
+        browser.close()
+    assert cut_off == []
+
+
+@pytest.mark.parametrize("wider_font", [False, True], ids=["site-font", "wider-font"])
 @pytest.mark.parametrize("width", [1024, 1280])
 def test_combos_rows_stay_on_one_line_on_desktop(dist, width, wider_font):
     """A season range can make any race a trio ran the "Last seen" one, so every
