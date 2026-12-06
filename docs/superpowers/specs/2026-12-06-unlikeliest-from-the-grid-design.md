@@ -28,7 +28,7 @@ grid-aware mode, plus that race's starting grid.
 - Rank every trio by the model's lights-out probability of that exact trio, at
   the race where it first happened. Lowest first, top 30 kept.
 - Explain each entry with race context: each driver's car and starting slot, the
-  model's pre-race form ranking, and how many of the starters finished.
+  model's ranking at lights out, and how many of the starters were classified.
 - Leave out trios first produced by an Indianapolis 500 (1950–1960). The model
   knows nothing about Indy-only drivers, so every Indy podium looks like a shock.
 
@@ -37,7 +37,7 @@ grid-aware mode, plus that race's starting grid.
 - No change to the prediction model, its parameters or the backtest numbers.
 - No new page, no new nav entry, no visual restyle. The ranked table, its columns
   and its row behaviour stay as they are.
-- No per-season constructor standings history: the form ranking carries the
+- No per-season constructor standings history: the model ranking carries the
   car's strength.
 
 ## Anti-goals
@@ -66,7 +66,7 @@ A throwaway pass scored every real podium with model v2:
 The new top five: Nürburgring 1999, Monza 2020, Zandvoort 1968, Austria 1975,
 Brazil 2019. That spike used the noisy `predict_race` estimate. With the
 shipped estimator (see Decisions) the top five are Brazil 2019, Zandvoort 1968,
-Monza 2020, Sakhir 2020 and São Paulo 2024, and Japan 1990 is #20 (1 in 11,000). Race morning (before qualifying) was rejected: it puts Dijon 1979
+Monza 2020, Sakhir 2020 and São Paulo 2024, and Japan 1990 is #19 (1 in 12,000). Race morning (before qualifying) was rejected: it puts Dijon 1979
 at #1 (1 in 1.7 million) even though the Renaults started 1–2. From the grid it
 drops to #36.
 
@@ -113,14 +113,18 @@ everything else to Claude, so the rest of this section is Claude's call.
     other rivals' survival is still sampled, so the estimate stays unbiased.
 
   At 256 draws, two seeds agree within 3 places and about 7% on the odds
-  (median), and the whole history takes about 22 s. Seeds follow the backtest
+  (median). The final review found the mid-table looser (Monaco 1996 varied by
+  35% between seeds), so a second pass rescores the lowest 2 × top_n trios at
+  4,096 draws, cutting that to about 7%. The step takes about 50 s. Seeds follow the backtest
   convention, `20260704 + season*100 + round`. Stored to 4 significant figures.
 - **Per-driver context:** car = the constructor on the driver's starting row,
   shown by its display name. Grid = the classification's `grid` value (0 means a
-  pit-lane start). Form ranking = the driver's place among that race's starters
-  by snapshot rating mean, before the grid term, ties broken by driverId. Also
-  stored: starter and finisher counts.
-- **Constructor names:** a new dataset `data/constructors.json`
+  pit-lane start). Model ranking (`formRank`) = the driver's place among that
+  race's starters by lights-out strength, grid term included, ties broken by
+  driverId. That's the same strength the odds use. Ratings from before the
+  grid term were rejected: before 1994 they never see qualifying, so they
+  rank pole-sitters as low as 13th. Also stored: starter and classified counts.
+- **Constructor names:** a new dataset `data/constructor_names.json`
   (`constructorId → name`) and a fetcher `src/fetch/fetch_constructors.py`. The
   fetcher reads Jolpica's paged `/constructors.json`, but only when
   `race_results.json` names a constructor the map lacks, or under `--full`.
@@ -133,7 +137,7 @@ everything else to Claude, so the rest of this section is Claude's call.
   counts.
 - **Page:** the odds column shows `1 in N` = 1 / probability, rounded to 2
   significant figures. The drawer shows Started (`P8 Benetton · P6 Benetton · P9
-  Larrousse`), Form ranking (`8th · 5th · 22nd of 25`), Finished (`10 of 25
+  Larrousse`), Model ranking (`8th · 5th · 22nd of 25`), Classified (`10 of 25
   starters`), Times it happened, the race (phone), and See this trio. Names keep
   today's order (sorted driverId), and every per-driver list follows it. The
   tagline, section intro, method note and meta description are rewritten for

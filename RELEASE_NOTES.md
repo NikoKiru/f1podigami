@@ -3,7 +3,7 @@
 ## 2026-12-06
 
 ### Improvements
-- **Unlikeliest podiums are now judged by the car each driver drove, from the grid the race started from.** The old ranking multiplied career podium rates, so a stand-in in a front-running car looked like a huge shock: Moreno, subbing for Nannini in the 1990 Benetton, made Japan 1990 the #1. Each trio is now scored by the prediction model at the race where it first happened, using only what was known before that race plus its starting grid. Japan 1990 drops to #20, because the real long shot was Suzuki in the Larrousse. Brazil 2019 (Gasly / Verstappen / Sainz) is the new #1. Each row now shows where every driver started and in what car, where the model ranked them, and how many cars finished. Indianapolis 500 podiums are left out, because the model has no other races to judge their drivers by (#PR)
+- **Unlikeliest podiums are now judged by the car each driver drove, from the grid the race started from.** The old ranking multiplied career podium rates, so a stand-in in a front-running car looked like a huge shock: Moreno, subbing for Nannini in the 1990 Benetton, made Japan 1990 the #1. Each trio is now scored by the prediction model at the race where it first happened, using only what was known before that race plus its starting grid. Japan 1990 drops to #19, because the real long shot was Suzuki in the Larrousse. Brazil 2019 (Gasly / Verstappen / Sainz) is the new #1. Each row now shows where every driver started and in what car, where the model ranked them at lights out, and how many cars were classified. Indianapolis 500 podiums are left out, because the model has no other races to judge their drivers by (#PR)
 
 ## 2026-11-28
 

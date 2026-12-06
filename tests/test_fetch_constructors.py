@@ -91,3 +91,12 @@ def test_main_keeps_the_old_map_when_the_fetch_fails(data_dir, monkeypatch, caps
     assert fc.main([]) == 0
     assert path.read_text(encoding="utf-8") == before
     assert "offline" in capsys.readouterr().err
+
+
+def test_main_keeps_the_old_map_when_the_api_sends_an_unexpected_body(data_dir, monkeypatch):
+    """A 200 with a reshaped body must not abort the data update either."""
+    path = _write_names(data_dir, {"benetton": "Benetton"})
+    before = path.read_text(encoding="utf-8")
+    monkeypatch.setattr(fc, "get", lambda url, params: {"MRData": {"total": "n/a"}})
+    assert fc.main([]) == 0
+    assert path.read_text(encoding="utf-8") == before

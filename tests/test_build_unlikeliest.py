@@ -107,7 +107,9 @@ def test_drawer_shows_started_form_and_finishers():
     assert '<span class="rr-each">P9 Larrousse</span>' in html
     assert "8th &middot; 5th &middot; 22nd of 25" in html
     assert "10 of 25 starters" in html
-    assert "Form ranking" in html and "Started" in html and "Finished" in html
+    assert "Model ranking" in html and "Started" in html and "Classified" in html
+    # the number includes the grid slot, and late retirements can be classified
+    assert "Form ranking" not in html and "Finished" not in html
     assert "Podium rates" not in html and "Raced together" not in html
 
 

@@ -2,6 +2,7 @@
   "params": {
     "topN": 30,
     "draws": 256,
+    "refineDraws": 4096,
     "exactRivals": 5,
     "excludedIndy": 14,
     "unscored": 0
@@ -23,7 +24,7 @@
         "Max Verstappen",
         "Carlos Sainz"
       ],
-      "probability": 1.831e-06,
+      "probability": 1.814e-06,
       "count": 1,
       "happened": {
         "season": "2019",
@@ -64,7 +65,7 @@
         "Pedro Rodríguez",
         "Jackie Stewart"
       ],
-      "probability": 2.799e-06,
+      "probability": 2.474e-06,
       "count": 1,
       "happened": {
         "season": "1968",
@@ -105,7 +106,7 @@
         "Carlos Sainz",
         "Lance Stroll"
       ],
-      "probability": 4.356e-06,
+      "probability": 4.432e-06,
       "count": 1,
       "happened": {
         "season": "2020",
@@ -146,7 +147,7 @@
         "Sergio Pérez",
         "Lance Stroll"
       ],
-      "probability": 4.688e-06,
+      "probability": 4.535e-06,
       "count": 1,
       "happened": {
         "season": "2020",
@@ -178,47 +179,6 @@
     },
     {
       "driverIds": [
-        "gasly",
-        "max_verstappen",
-        "ocon"
-      ],
-      "names": [
-        "Pierre Gasly",
-        "Max Verstappen",
-        "Esteban Ocon"
-      ],
-      "probability": 5.659e-06,
-      "count": 1,
-      "happened": {
-        "season": "2024",
-        "round": "21",
-        "raceName": "São Paulo Grand Prix"
-      },
-      "starters": 18,
-      "finishers": 15,
-      "perDriver": [
-        {
-          "name": "Pierre Gasly",
-          "constructor": "Alpine F1 Team",
-          "grid": 13,
-          "formRank": 13
-        },
-        {
-          "name": "Max Verstappen",
-          "constructor": "Red Bull",
-          "grid": 17,
-          "formRank": 5
-        },
-        {
-          "name": "Esteban Ocon",
-          "constructor": "Alpine F1 Team",
-          "grid": 4,
-          "formRank": 10
-        }
-      ]
-    },
-    {
-      "driverIds": [
         "barrichello",
         "herbert",
         "trulli"
@@ -228,7 +188,7 @@
         "Johnny Herbert",
         "Jarno Trulli"
       ],
-      "probability": 6.169e-06,
+      "probability": 4.795e-06,
       "count": 1,
       "happened": {
         "season": "1999",
@@ -260,6 +220,47 @@
     },
     {
       "driverIds": [
+        "gasly",
+        "max_verstappen",
+        "ocon"
+      ],
+      "names": [
+        "Pierre Gasly",
+        "Max Verstappen",
+        "Esteban Ocon"
+      ],
+      "probability": 5.598e-06,
+      "count": 1,
+      "happened": {
+        "season": "2024",
+        "round": "21",
+        "raceName": "São Paulo Grand Prix"
+      },
+      "starters": 18,
+      "finishers": 15,
+      "perDriver": [
+        {
+          "name": "Pierre Gasly",
+          "constructor": "Alpine F1 Team",
+          "grid": 13,
+          "formRank": 13
+        },
+        {
+          "name": "Max Verstappen",
+          "constructor": "Red Bull",
+          "grid": 17,
+          "formRank": 5
+        },
+        {
+          "name": "Esteban Ocon",
+          "constructor": "Alpine F1 Team",
+          "grid": 4,
+          "formRank": 10
+        }
+      ]
+    },
+    {
+      "driverIds": [
         "brambilla",
         "hunt",
         "pryce"
@@ -269,7 +270,7 @@
         "James Hunt",
         "Tom Pryce"
       ],
-      "probability": 9.183e-06,
+      "probability": 8.607e-06,
       "count": 1,
       "happened": {
         "season": "1975",
@@ -310,7 +311,7 @@
         "Nick Heidfeld",
         "Pedro de la Rosa"
       ],
-      "probability": 1e-05,
+      "probability": 1.073e-05,
       "count": 1,
       "happened": {
         "season": "2006",
@@ -342,6 +343,47 @@
     },
     {
       "driverIds": [
+        "coulthard",
+        "herbert",
+        "panis"
+      ],
+      "names": [
+        "David Coulthard",
+        "Johnny Herbert",
+        "Olivier Panis"
+      ],
+      "probability": 2.757e-05,
+      "count": 1,
+      "happened": {
+        "season": "1996",
+        "round": "6",
+        "raceName": "Monaco Grand Prix"
+      },
+      "starters": 21,
+      "finishers": 6,
+      "perDriver": [
+        {
+          "name": "David Coulthard",
+          "constructor": "McLaren",
+          "grid": 5,
+          "formRank": 6
+        },
+        {
+          "name": "Johnny Herbert",
+          "constructor": "Sauber",
+          "grid": 13,
+          "formRank": 15
+        },
+        {
+          "name": "Olivier Panis",
+          "constructor": "Ligier",
+          "grid": 14,
+          "formRank": 11
+        }
+      ]
+    },
+    {
+      "driverIds": [
         "berger",
         "bernard",
         "panis"
@@ -351,7 +393,7 @@
         "Éric Bernard",
         "Olivier Panis"
       ],
-      "probability": 3.099e-05,
+      "probability": 3.228e-05,
       "count": 1,
       "happened": {
         "season": "1994",
@@ -392,7 +434,7 @@
         "Sergio Pérez",
         "Sebastian Vettel"
       ],
-      "probability": 3.909e-05,
+      "probability": 3.78e-05,
       "count": 1,
       "happened": {
         "season": "2021",
@@ -433,7 +475,7 @@
         "Gianni Morbidelli",
         "Olivier Panis"
       ],
-      "probability": 4.281e-05,
+      "probability": 4.201e-05,
       "count": 1,
       "happened": {
         "season": "1995",
@@ -465,47 +507,6 @@
     },
     {
       "driverIds": [
-        "coulthard",
-        "herbert",
-        "panis"
-      ],
-      "names": [
-        "David Coulthard",
-        "Johnny Herbert",
-        "Olivier Panis"
-      ],
-      "probability": 4.411e-05,
-      "count": 1,
-      "happened": {
-        "season": "1996",
-        "round": "6",
-        "raceName": "Monaco Grand Prix"
-      },
-      "starters": 21,
-      "finishers": 6,
-      "perDriver": [
-        {
-          "name": "David Coulthard",
-          "constructor": "McLaren",
-          "grid": 5,
-          "formRank": 6
-        },
-        {
-          "name": "Johnny Herbert",
-          "constructor": "Sauber",
-          "grid": 13,
-          "formRank": 15
-        },
-        {
-          "name": "Olivier Panis",
-          "constructor": "Ligier",
-          "grid": 14,
-          "formRank": 11
-        }
-      ]
-    },
-    {
-      "driverIds": [
         "damon_hill",
         "herbert",
         "villeneuve"
@@ -515,7 +516,7 @@
         "Johnny Herbert",
         "Jacques Villeneuve"
       ],
-      "probability": 4.603e-05,
+      "probability": 4.909e-05,
       "count": 1,
       "happened": {
         "season": "1997",
@@ -556,7 +557,7 @@
         "Andrea de Cesaris",
         "Riccardo Patrese"
       ],
-      "probability": 4.711e-05,
+      "probability": 6.183e-05,
       "count": 1,
       "happened": {
         "season": "1989",
@@ -597,7 +598,7 @@
         "Mike Hailwood",
         "Carlos Reutemann"
       ],
-      "probability": 6.842e-05,
+      "probability": 6.648e-05,
       "count": 1,
       "happened": {
         "season": "1974",
@@ -638,7 +639,7 @@
         "Max Verstappen",
         "Sebastian Vettel"
       ],
-      "probability": 7.331e-05,
+      "probability": 7.376e-05,
       "count": 1,
       "happened": {
         "season": "2019",
@@ -670,88 +671,6 @@
     },
     {
       "driverIds": [
-        "barrichello",
-        "irvine",
-        "michael_schumacher"
-      ],
-      "names": [
-        "Rubens Barrichello",
-        "Eddie Irvine",
-        "Michael Schumacher"
-      ],
-      "probability": 7.821e-05,
-      "count": 3,
-      "happened": {
-        "season": "1997",
-        "round": "5",
-        "raceName": "Monaco Grand Prix"
-      },
-      "starters": 22,
-      "finishers": 10,
-      "perDriver": [
-        {
-          "name": "Rubens Barrichello",
-          "constructor": "Stewart",
-          "grid": 10,
-          "formRank": 16
-        },
-        {
-          "name": "Eddie Irvine",
-          "constructor": "Ferrari",
-          "grid": 15,
-          "formRank": 11
-        },
-        {
-          "name": "Michael Schumacher",
-          "constructor": "Ferrari",
-          "grid": 2,
-          "formRank": 2
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "hamilton",
-        "ocon",
-        "sainz"
-      ],
-      "names": [
-        "Lewis Hamilton",
-        "Esteban Ocon",
-        "Carlos Sainz"
-      ],
-      "probability": 8.275e-05,
-      "count": 1,
-      "happened": {
-        "season": "2021",
-        "round": "11",
-        "raceName": "Hungarian Grand Prix"
-      },
-      "starters": 20,
-      "finishers": 13,
-      "perDriver": [
-        {
-          "name": "Lewis Hamilton",
-          "constructor": "Mercedes",
-          "grid": 1,
-          "formRank": 1
-        },
-        {
-          "name": "Esteban Ocon",
-          "constructor": "Alpine F1 Team",
-          "grid": 8,
-          "formRank": 11
-        },
-        {
-          "name": "Carlos Sainz",
-          "constructor": "Ferrari",
-          "grid": 15,
-          "formRank": 9
-        }
-      ]
-    },
-    {
-      "driverIds": [
         "gavin",
         "hulme",
         "ickx"
@@ -761,7 +680,7 @@
         "Denny Hulme",
         "Jacky Ickx"
       ],
-      "probability": 8.538e-05,
+      "probability": 7.808e-05,
       "count": 1,
       "happened": {
         "season": "1968",
@@ -793,6 +712,47 @@
     },
     {
       "driverIds": [
+        "hamilton",
+        "ocon",
+        "sainz"
+      ],
+      "names": [
+        "Lewis Hamilton",
+        "Esteban Ocon",
+        "Carlos Sainz"
+      ],
+      "probability": 8.428e-05,
+      "count": 1,
+      "happened": {
+        "season": "2021",
+        "round": "11",
+        "raceName": "Hungarian Grand Prix"
+      },
+      "starters": 20,
+      "finishers": 13,
+      "perDriver": [
+        {
+          "name": "Lewis Hamilton",
+          "constructor": "Mercedes",
+          "grid": 1,
+          "formRank": 1
+        },
+        {
+          "name": "Esteban Ocon",
+          "constructor": "Alpine F1 Team",
+          "grid": 8,
+          "formRank": 11
+        },
+        {
+          "name": "Carlos Sainz",
+          "constructor": "Ferrari",
+          "grid": 15,
+          "formRank": 9
+        }
+      ]
+    },
+    {
+      "driverIds": [
         "moreno",
         "piquet",
         "suzuki"
@@ -802,7 +762,7 @@
         "Nelson Piquet",
         "Aguri Suzuki"
       ],
-      "probability": 8.77e-05,
+      "probability": 8.485e-05,
       "count": 1,
       "happened": {
         "season": "1990",
@@ -834,6 +794,47 @@
     },
     {
       "driverIds": [
+        "barrichello",
+        "irvine",
+        "michael_schumacher"
+      ],
+      "names": [
+        "Rubens Barrichello",
+        "Eddie Irvine",
+        "Michael Schumacher"
+      ],
+      "probability": 9.08e-05,
+      "count": 3,
+      "happened": {
+        "season": "1997",
+        "round": "5",
+        "raceName": "Monaco Grand Prix"
+      },
+      "starters": 22,
+      "finishers": 10,
+      "perDriver": [
+        {
+          "name": "Rubens Barrichello",
+          "constructor": "Stewart",
+          "grid": 10,
+          "formRank": 16
+        },
+        {
+          "name": "Eddie Irvine",
+          "constructor": "Ferrari",
+          "grid": 15,
+          "formRank": 11
+        },
+        {
+          "name": "Michael Schumacher",
+          "constructor": "Ferrari",
+          "grid": 2,
+          "formRank": 2
+        }
+      ]
+    },
+    {
+      "driverIds": [
         "bottas",
         "ricciardo",
         "stroll"
@@ -843,7 +844,7 @@
         "Daniel Ricciardo",
         "Lance Stroll"
       ],
-      "probability": 9.357e-05,
+      "probability": 9.697e-05,
       "count": 1,
       "happened": {
         "season": "2017",
@@ -884,7 +885,7 @@
         "Lewis Hamilton",
         "Sergio Pérez"
       ],
-      "probability": 0.0001034,
+      "probability": 0.0001022,
       "count": 2,
       "happened": {
         "season": "2012",
@@ -925,7 +926,7 @@
         "Mika Häkkinen",
         "Johnny Herbert"
       ],
-      "probability": 0.0001049,
+      "probability": 0.0001023,
       "count": 1,
       "happened": {
         "season": "1995",
@@ -957,47 +958,6 @@
     },
     {
       "driverIds": [
-        "emerson_fittipaldi",
-        "patrese",
-        "piquet"
-      ],
-      "names": [
-        "Emerson Fittipaldi",
-        "Riccardo Patrese",
-        "Nelson Piquet"
-      ],
-      "probability": 0.0001077,
-      "count": 1,
-      "happened": {
-        "season": "1980",
-        "round": "4",
-        "raceName": "United States Grand Prix West"
-      },
-      "starters": 24,
-      "finishers": 10,
-      "perDriver": [
-        {
-          "name": "Emerson Fittipaldi",
-          "constructor": "Fittipaldi",
-          "grid": 24,
-          "formRank": 18
-        },
-        {
-          "name": "Riccardo Patrese",
-          "constructor": "Arrows",
-          "grid": 8,
-          "formRank": 17
-        },
-        {
-          "name": "Nelson Piquet",
-          "constructor": "Brabham",
-          "grid": 1,
-          "formRank": 3
-        }
-      ]
-    },
-    {
-      "driverIds": [
         "ireland",
         "jack_brabham",
         "surtees"
@@ -1007,7 +967,7 @@
         "Jack Brabham",
         "John Surtees"
       ],
-      "probability": 0.0001213,
+      "probability": 0.0001039,
       "count": 1,
       "happened": {
         "season": "1960",
@@ -1039,6 +999,47 @@
     },
     {
       "driverIds": [
+        "emerson_fittipaldi",
+        "patrese",
+        "piquet"
+      ],
+      "names": [
+        "Emerson Fittipaldi",
+        "Riccardo Patrese",
+        "Nelson Piquet"
+      ],
+      "probability": 0.0001049,
+      "count": 1,
+      "happened": {
+        "season": "1980",
+        "round": "4",
+        "raceName": "United States Grand Prix West"
+      },
+      "starters": 24,
+      "finishers": 10,
+      "perDriver": [
+        {
+          "name": "Emerson Fittipaldi",
+          "constructor": "Fittipaldi",
+          "grid": 24,
+          "formRank": 18
+        },
+        {
+          "name": "Riccardo Patrese",
+          "constructor": "Arrows",
+          "grid": 8,
+          "formRank": 17
+        },
+        {
+          "name": "Nelson Piquet",
+          "constructor": "Brabham",
+          "grid": 1,
+          "formRank": 3
+        }
+      ]
+    },
+    {
+      "driverIds": [
         "michael_schumacher",
         "montoya",
         "villeneuve"
@@ -1048,7 +1049,7 @@
         "Juan Pablo Montoya",
         "Jacques Villeneuve"
       ],
-      "probability": 0.000131,
+      "probability": 0.0001241,
       "count": 1,
       "happened": {
         "season": "2001",
@@ -1080,42 +1081,42 @@
     },
     {
       "driverIds": [
-        "baghetti",
-        "clark",
-        "gurney"
+        "pace",
+        "reutemann",
+        "scheckter"
       ],
       "names": [
-        "Giancarlo Baghetti",
-        "Jim Clark",
-        "Dan Gurney"
+        "Carlos Pace",
+        "Carlos Reutemann",
+        "Jody Scheckter"
       ],
-      "probability": 0.0001339,
+      "probability": 0.0001323,
       "count": 1,
       "happened": {
-        "season": "1961",
-        "round": "4",
-        "raceName": "French Grand Prix"
+        "season": "1977",
+        "round": "1",
+        "raceName": "Argentine Grand Prix"
       },
-      "starters": 26,
-      "finishers": 15,
+      "starters": 20,
+      "finishers": 7,
       "perDriver": [
         {
-          "name": "Giancarlo Baghetti",
-          "constructor": "Ferrari",
-          "grid": 12,
-          "formRank": 7
-        },
-        {
-          "name": "Jim Clark",
-          "constructor": "Lotus-Climax",
-          "grid": 9,
+          "name": "Carlos Pace",
+          "constructor": "Brabham",
+          "grid": 6,
           "formRank": 8
         },
         {
-          "name": "Dan Gurney",
-          "constructor": "Porsche",
-          "grid": 5,
-          "formRank": 18
+          "name": "Carlos Reutemann",
+          "constructor": "Ferrari",
+          "grid": 7,
+          "formRank": 5
+        },
+        {
+          "name": "Jody Scheckter",
+          "constructor": "Wolf",
+          "grid": 11,
+          "formRank": 17
         }
       ]
     },
@@ -1130,7 +1131,7 @@
         "Nick Heidfeld",
         "Robert Kubica"
       ],
-      "probability": 0.000135,
+      "probability": 0.0001336,
       "count": 1,
       "happened": {
         "season": "2008",
@@ -1162,6 +1163,47 @@
     },
     {
       "driverIds": [
+        "fangio",
+        "flockhart",
+        "moss"
+      ],
+      "names": [
+        "Juan Fangio",
+        "Ron Flockhart",
+        "Stirling Moss"
+      ],
+      "probability": 0.0001431,
+      "count": 1,
+      "happened": {
+        "season": "1956",
+        "round": "8",
+        "raceName": "Italian Grand Prix"
+      },
+      "starters": 25,
+      "finishers": 12,
+      "perDriver": [
+        {
+          "name": "Juan Fangio",
+          "constructor": "Ferrari",
+          "grid": 7,
+          "formRank": 4
+        },
+        {
+          "name": "Ron Flockhart",
+          "constructor": "Connaught",
+          "grid": 26,
+          "formRank": 25
+        },
+        {
+          "name": "Stirling Moss",
+          "constructor": "Maserati",
+          "grid": 6,
+          "formRank": 5
+        }
+      ]
+    },
+    {
+      "driverIds": [
         "angelis",
         "boutsen",
         "tambay"
@@ -1171,7 +1213,7 @@
         "Thierry Boutsen",
         "Patrick Tambay"
       ],
-      "probability": 0.0001382,
+      "probability": 0.0001465,
       "count": 1,
       "happened": {
         "season": "1985",
@@ -1198,47 +1240,6 @@
           "constructor": "Renault",
           "grid": 11,
           "formRank": 7
-        }
-      ]
-    },
-    {
-      "driverIds": [
-        "grosjean",
-        "raikkonen",
-        "vettel"
-      ],
-      "names": [
-        "Romain Grosjean",
-        "Kimi Räikkönen",
-        "Sebastian Vettel"
-      ],
-      "probability": 0.0001437,
-      "count": 4,
-      "happened": {
-        "season": "2012",
-        "round": "4",
-        "raceName": "Bahrain Grand Prix"
-      },
-      "starters": 24,
-      "finishers": 22,
-      "perDriver": [
-        {
-          "name": "Romain Grosjean",
-          "constructor": "Lotus F1",
-          "grid": 7,
-          "formRank": 10
-        },
-        {
-          "name": "Kimi Räikkönen",
-          "constructor": "Lotus F1",
-          "grid": 11,
-          "formRank": 7
-        },
-        {
-          "name": "Sebastian Vettel",
-          "constructor": "Red Bull",
-          "grid": 1,
-          "formRank": 1
         }
       ]
     }

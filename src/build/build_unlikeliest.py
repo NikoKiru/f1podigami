@@ -3,7 +3,7 @@
 The mirror of the Overdue page: podium trios that *did* happen, ranked by how
 unlikely they were on the day. Every rank is a row in the shared ranked table
 (``_rows.render_row``) that expands to show where each driver started and in
-what car, where the model ranked them at lights out, how many cars finished,
+what car, where the model ranked them at lights out, how many cars were classified,
 and how many times the trio hit. The #1 trio — the single most improbable
 podium in F1 history — is the same closed row, marked only by an accent rail.
 
@@ -124,8 +124,8 @@ def _stats(e: UnlikeliestTrio, race: str) -> str:
     moves it off the row face and into the drawer on phones."""
     return (
         render_stat("Started", started_cell(e), extra_class="rr-stat-wide")
-        + render_stat("Form ranking", _form_cell(e))
-        + render_stat("Finished", f"{e.finishers} of {e.starters} starters")
+        + render_stat("Model ranking", _form_cell(e))
+        + render_stat("Classified", f"{e.finishers} of {e.starters} starters")
         + render_stat("Times it happened", str(e.count))
         + render_stat("Race", race, extra_class="rr-stat-race")
         + render_link(combos_link(e.names), "See this trio")
@@ -194,7 +194,7 @@ def main() -> int:
 <main>
     <div class="container">
         {body}
-        <p class="as-of">The odds are the chance of exactly this trio filling the podium at the race where it first happened, as the site's prediction model saw it at lights out: each driver's form and car up to that race, plus the grid it started from. Indianapolis 500 podiums (1950&ndash;1960) are left out: their drivers rarely raced anywhere else in the championship, so the model has nothing to judge them by. Up to date through the {
+        <p class="as-of">The odds are the chance of exactly this trio filling the podium at the race where it first happened, as the site's prediction model saw it at lights out: each driver's form and car up to that race, plus the grid it started from. <em>Model ranking</em> is where it placed each driver at lights out, grid slot included, and <em>Classified</em> counts the cars that were still running or close enough to the end to be classified. Indianapolis 500 podiums (1950&ndash;1960) are left out: their drivers rarely raced anywhere else in the championship, so the model has nothing to judge them by. Up to date through the {
         esc(as_of.season)
     } {esc(as_of.raceName)} (round {esc(as_of.round)}).</p>
         {explore_grid("unlikeliest.html")}

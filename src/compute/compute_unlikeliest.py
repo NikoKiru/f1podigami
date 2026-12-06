@@ -40,7 +40,8 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 OUT_PATH = DATA_DIR / "unlikeliest.json"
 
 TOP_N = 30  # how many of the most unlikely trios to keep
-DRAWS = 256  # estimator draws per race: top-30 ranks settle within ~3 places
+DRAWS = 256  # first pass, every trio: enough to find the shortlist
+REFINE_DRAWS = 4096  # second pass, the lowest 2 x TOP_N: the rows the page shows
 EXACT_RIVALS = 5  # rivals whose finish/retire combinations are summed exactly
 INDY = "Indianapolis 500"
 
@@ -54,6 +55,17 @@ def team_name(cid: str, names: dict[str, str]) -> str:
     return names.get(cid) or cid.replace("_", " ").title()
 
 
+def _estimate(est: tuple, draws: int, params: dict) -> float:
+    trio, lights, p_fin, temp, seed = est
+    return model_v2.trio_probability(
+        trio, lights, p_fin, temp, params, draws=draws, seed=seed, exact_rivals=EXACT_RIVALS
+    )
+
+
+def _order(e: dict) -> tuple:
+    return e["probability"], " | ".join(e["names"]).lower()
+
+
 def compute(
     race_results: list[dict],
     qualifying: list[dict],
@@ -63,8 +75,13 @@ def compute(
     *,
     top_n: int = TOP_N,
     draws: int = DRAWS,
+    refine_draws: int = REFINE_DRAWS,
 ) -> dict:
-    """Pure core: returns the unlikeliest.json payload. No file IO."""
+    """Pure core: returns the unlikeliest.json payload. No file IO.
+
+    Two passes: every trio at ``draws``, then the lowest ``2 * top_n`` again at
+    ``refine_draws``, so the rows on the page carry a quarter of the noise
+    without paying for 4096 draws on every trio in history."""
     params = dict(model_v2.DEFAULT_PARAMS_V2)
     qmap = {(q["season"], q["round"]): q for q in qualifying}
     combo_by_trio = {tuple(sorted(c["driverIds"])): c for c in combos}
@@ -87,7 +104,7 @@ def compute(
                 first_at.setdefault((r["season"], r["round"]), []).append(t)
 
     hf = model_v2.HistoryFilter(params, grid_aware=True)
-    trios: list[dict] = []
+    scored: list[tuple[dict, tuple]] = []
     for race in sorted(race_results, key=_key):
         rk = (race["season"], race["round"])
         snap = hf.step(race, qmap.get(rk), snapshot_after_quali=True)
@@ -104,16 +121,8 @@ def compute(
         for t in new:
             if any(d not in mu_var for d in t):
                 continue
-            p = model_v2.trio_probability(
-                t,
-                lights,
-                p_fin,
-                snap["temp"],
-                params,
-                draws=draws,
-                seed=seed,
-                exact_rivals=EXACT_RIVALS,
-            )
+            est = (t, lights, p_fin, snap["temp"], seed)
+            p = _estimate(est, draws, params)
             if p <= 0.0:
                 continue
             combo = combo_by_trio.get(t) or {
@@ -121,38 +130,43 @@ def compute(
                 "firstRace": {"season": rk[0], "round": rk[1], "raceName": race["raceName"]},
             }
             first = combo["firstRace"]
-            trios.append(
-                {
-                    "driverIds": list(t),
-                    "names": [name_by_id[d] for d in t],
-                    "probability": float(f"{p:.4g}"),
-                    "count": combo["count"],
-                    "happened": {
-                        "season": first["season"],
-                        "round": first["round"],
-                        "raceName": first["raceName"],
-                    },
-                    "starters": len(rows),
-                    "finishers": finishers,
-                    "perDriver": [
-                        {
-                            "name": name_by_id[d],
-                            "constructor": team_name(rows[d]["constructorId"], constructor_names),
-                            "grid": rows[d]["grid"],
-                            "formRank": form[d],
-                        }
-                        for d in t
-                    ],
-                }
-            )
+            entry = {
+                "driverIds": list(t),
+                "names": [name_by_id[d] for d in t],
+                "probability": float(f"{p:.4g}"),
+                "count": combo["count"],
+                "happened": {
+                    "season": first["season"],
+                    "round": first["round"],
+                    "raceName": first["raceName"],
+                },
+                "starters": len(rows),
+                "finishers": finishers,
+                "perDriver": [
+                    {
+                        "name": name_by_id[d],
+                        "constructor": team_name(rows[d]["constructorId"], constructor_names),
+                        "grid": rows[d]["grid"],
+                        "formRank": form[d],
+                    }
+                    for d in t
+                ],
+            }
+            scored.append((entry, est))
 
-    trios.sort(key=lambda e: (e["probability"], " | ".join(e["names"]).lower()))
+    scored.sort(key=lambda pair: _order(pair[0]))
+    for entry, est in scored[: 2 * top_n]:
+        p = _estimate(est, refine_draws, params)
+        if p > 0.0:
+            entry["probability"] = float(f"{p:.4g}")
+    trios = sorted((entry for entry, _ in scored), key=_order)
     scheduled = sum(len(v) for v in first_at.values())
     last = max(podiums, key=_key)
     return {
         "params": {
             "topN": top_n,
             "draws": draws,
+            "refineDraws": refine_draws,
             "exactRivals": EXACT_RIVALS,
             "excludedIndy": excluded,
             "unscored": scheduled - len(trios),

@@ -109,6 +109,7 @@ def qualifying_for(results):
 
 def run(results, podiums, **kw):
     kw.setdefault("draws", 64)
+    kw.setdefault("refine_draws", 128)
     return cu.compute(results, qualifying_for(results), podiums, combos_from(podiums), NAMES, **kw)
 
 
@@ -200,7 +201,24 @@ def test_top_n_truncates_and_params_reported(history):
     assert res["params"] == {
         "topN": 1,
         "draws": 64,
+        "refineDraws": 128,
         "exactRivals": 5,
         "excludedIndy": 0,
         "unscored": 0,
     }
+
+
+def test_the_shortlist_is_rescored_with_more_draws(history, monkeypatch):
+    """The lowest 2 x top_n trios are re-estimated with ``refine_draws``, so the
+    rows the page shows carry far less sampling noise than the first pass."""
+    calls = []
+    real = cu.model_v2.trio_probability
+
+    def spy(trio, *args, **kwargs):
+        calls.append((trio, kwargs["draws"]))
+        return real(trio, *args, **kwargs)
+
+    monkeypatch.setattr(cu.model_v2, "trio_probability", spy)
+    res = run(*history, top_n=1, refine_draws=200)
+    assert {t for t, d in calls if d == 200} == {("alf", "bob", "cas"), ("alf", "bob", "dan")}
+    assert res["params"]["refineDraws"] == 200

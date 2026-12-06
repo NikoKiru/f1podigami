@@ -4,7 +4,7 @@
 
 **Goal:** Re-rank the Unlikeliest page by the prediction model's lights-out probability of each trio at the race where it first happened, and explain each entry with car, grid slot, form ranking and finishers.
 
-**Architecture:** `compute_unlikeliest.py` runs model v2's grid-aware history pass, adjusts each race's ratings for its grid with a helper moved out of the backtest, and scores the race's new trios with a low-noise estimator added to `model_v2`. Team display names come from a new `data/constructors.json`. The fetcher that writes it only touches the network when a team ID is missing. The builder reads only `unlikeliest.json`.
+**Architecture:** `compute_unlikeliest.py` runs model v2's grid-aware history pass, adjusts each race's ratings for its grid with a helper moved out of the backtest, and scores the race's new trios with a low-noise estimator added to `model_v2`. Team display names come from a new `data/constructor_names.json`. The fetcher that writes it only touches the network when a team ID is missing. The builder reads only `unlikeliest.json`.
 
 **Tech Stack:** Python 3.11+, stdlib `random`/`math`, Pydantic v2 (datalib), `requests`, pytest, Playwright (e2e).
 
@@ -19,14 +19,14 @@
 - Model params: `model_v2.DEFAULT_PARAMS_V2`, unchanged. Use `HistoryFilter(params, grid_aware=True)` with `step(..., snapshot_after_quali=True)`.
 - Estimator settings: `DRAWS = 256`, `EXACT_RIVALS = 5`. Keep `TOP_N = 30`.
 - Exclusion: a trio whose first race's `raceName` is `"Indianapolis 500"` is dropped.
-- The build stage never reads `constructors.json` and never touches the network.
+- The build stage never reads `constructor_names.json` and never touches the network.
 - HTML copy uses `esc()` for all data. Never use gendered pronouns for drivers.
 - Every PR carries a `RELEASE_NOTES.md` entry under `## 2026-12-06`.
 
 ## Review Focus
 
 1. **`podiums.json` ahead of `race_results.json`** (a known upstream lag, #239). The newest trio has no classification yet. Expected: it's counted in `params.unscored`, not a crash, and it gets scored on the next update. Test in Task 4.
-2. **Team ID missing from `constructors.json`**, for example a new team before the fetch, or a failed fetch. Expected: the page shows a title-cased ID (`red_bull` → `Red Bull`), and compute never raises. Tests in Task 3 (fetch failure keeps the old map and exits 0) and Task 4 (fallback name).
+2. **Team ID missing from `constructor_names.json`**, for example a new team before the fetch, or a failed fetch. Expected: the page shows a title-cased ID (`red_bull` → `Red Bull`), and compute never raises. Tests in Task 3 (fetch failure keeps the old map and exits 0) and Task 4 (fallback name).
 3. **Long team names in the phone drawer** (`De Tomaso-Alfa Romeo`, `Brabham-Alfa Romeo`) at 320/390 px with `WIDER_FONT`. Expected: the Started line wraps between drivers and nothing leaves `.rank-wrap`. E2E test in Task 5.
 4. **Pit-lane start (`grid == 0`).** Expected: the drawer shows "Pit lane", not "P0". Test in Task 5.
 5. **Run-to-run stability.** Expected: computing twice gives equal payloads, and the saved file round-trips byte-identically. Tests in Task 4 plus the existing `test_dataset_roundtrips_byte_identical`.
@@ -144,7 +144,7 @@ Docstring: the same model as `predict_race`. The trio's skill draws are tilted b
 
 ---
 
-### Task 3: Team display names (`data/constructors.json`)
+### Task 3: Team display names (`data/constructor_names.json`)
 
 **Files:**
 - Create: `src/fetch/fetch_constructors.py`
@@ -153,10 +153,10 @@ Docstring: the same model as `predict_race`. The trio's skill draws are tilted b
 - Modify: `src/datalib/schemas.py`, `src/datalib/repository.py`, `src/datalib/__init__.py`
 - Modify: `src/update.py` (the STEPS list and the `--full` tuple)
 - Modify: `tests/test_datalib.py` (the smoke line in `test_loaders_return_typed_objects`)
-- Create (generated): `data/constructors.json`
+- Create (generated): `data/constructor_names.json`
 
 **Interfaces:**
-- Produces: schema `Constructors(_Base): constructors: dict[str, str]`, `load_constructors() -> Constructors`, `save_constructors(data) -> None`, and `REGISTRY["constructors.json"]` (indent=2, not compact). Dict keys are written sorted.
+- Produces: schema `ConstructorNames(_Base): constructors: dict[str, str]`, `load_constructor_names() -> Constructors`, `save_constructor_names(data) -> None`, and `REGISTRY["constructor_names.json"]` (indent=2, not compact). Dict keys are written sorted.
 - Produces: `fetch_constructors.missing_ids(names: dict[str, str], race_results: list[dict]) -> set[str]`, `fetch_constructors.parse_page(data: dict) -> dict[str, str]` (from `MRData.ConstructorTable.Constructors[*]` `constructorId`/`name`), and `fetch_constructors.fetch_all(get) -> dict[str, str]` (pages `limit=100` by `offset` until `MRData.total`). `get(url, params) -> dict` is injected so tests don't touch the network. `main(argv: list[str] | None = None) -> int`.
 
 - [ ] **Step 1: Write failing tests**
@@ -186,7 +186,7 @@ def test_main_keeps_the_old_map_when_the_fetch_fails(monkeypatch, tmp_path):
 ```
 $kind: http-request
 description: Every constructor's display name, 100 per page. Used by `src/fetch/fetch_constructors.py`, only when `race_results.json` names a team it hasn't seen (or under `--full`).
-url: "{{jolpica}}/constructors.json?limit=100&offset={{offset}}"
+url: "{{jolpica}}/constructor_names.json?limit=100&offset={{offset}}"
 method: GET
 queryParams:
   - key: limit
@@ -199,9 +199,9 @@ order: 11000
 
 - [ ] **Step 4: Run the tests.** `.venv/Scripts/python.exe -m pytest tests/test_fetch_constructors.py tests/test_postman_collection.py tests/test_datalib.py -q`. Expected: PASS (`test_registry_covers_every_committed_dataset` may skip until Step 5).
 
-- [ ] **Step 5: Generate the data.** Run `.venv/Scripts/python.exe src/fetch/fetch_constructors.py --full`. Expected: `data/constructors.json` with ≥205 entries, including `"larrousse"` and `"benetton"`. Then `PYTHONPATH=src .venv/Scripts/python.exe -m datalib.validate`. Expected: `Validated 21 datasets OK.` Then rerun `fetch_constructors.py` with no flag. Expected: a no-network message.
+- [ ] **Step 5: Generate the data.** Run `.venv/Scripts/python.exe src/fetch/fetch_constructors.py --full`. Expected: `data/constructor_names.json` with ≥205 entries, including `"larrousse"` and `"benetton"`. Then `PYTHONPATH=src .venv/Scripts/python.exe -m datalib.validate`. Expected: `Validated 21 datasets OK.` Then rerun `fetch_constructors.py` with no flag. Expected: a no-network message.
 
-- [ ] **Step 6: Commit** all files above, including `data/constructors.json`: `git commit -m "Add team display names from Jolpica's constructor list"`
+- [ ] **Step 6: Commit** all files above, including `data/constructor_names.json`: `git commit -m "Add team display names from Jolpica's constructor list"`
 
 ---
 
@@ -243,7 +243,7 @@ Pass `draws=64` in tests to keep them fast.
 
 - [ ] **Step 2: Run them.** `.venv/Scripts/python.exe -m pytest tests/test_compute_unlikeliest.py -q`. Expected: FAIL.
 
-- [ ] **Step 3: Implement** the schema change and `compute`/`main`. `main` loads `podiums.json`, `combos.json`, `race_results.json`, `qualifying.json` (as `{(season, round): entry}` inside `compute`) and `load_constructors().constructors`, then calls `save_unlikeliest`. It prints the top 10 as `1 in N` lines.
+- [ ] **Step 3: Implement** the schema change and `compute`/`main`. `main` loads `podiums.json`, `combos.json`, `race_results.json`, `qualifying.json` (as `{(season, round): entry}` inside `compute`) and `load_constructor_names().constructors`, then calls `save_unlikeliest`. It prints the top 10 as `1 in N` lines.
 
 - [ ] **Step 4: Run the tests.** Same command. Expected: PASS.
 
@@ -324,7 +324,7 @@ def test_unlikeliest_open_drawers_fit_on_phones(dist, width, wider_font):
 
 **Files:**
 - Modify: `RELEASE_NOTES.md` (`## 2026-12-06` → `### Improvements`: one line on the new ranking with car/grid/form context and the Indy exclusion; PR number added once known)
-- Modify: `README.md`: the Unlikeliest feature bullet, page-table row, file map (`compute_unlikeliest` inputs, new `fetch_constructors.py`, `constructors.json`) and the test count
+- Modify: `README.md`: the Unlikeliest feature bullet, page-table row, file map (`compute_unlikeliest` inputs, new `fetch_constructors.py`, `constructor_names.json`) and the test count
 - Modify: `CLAUDE.md`: the Unlikeliest row in the pages table (`Trios that happened despite the odds, ranked by the model's lights-out probability at the race they first happened`)
 
 - [ ] **Step 1: Update the three docs** as listed.

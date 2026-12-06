@@ -6,9 +6,10 @@ small (three pages of 100), and a team ID never changes meaning, so the map only
 needs fetching when ``race_results.json`` names a team it lacks, or under
 ``--full``. An ordinary run makes no request at all.
 
-A failed fetch leaves the existing map in place and exits 0: a missing name
-falls back to a title-cased ID downstream, which is far better than stalling a
-data update over a label.
+A failed fetch (network error, or a response in an unexpected shape) leaves
+the existing map in place and exits 0: a missing name falls back to a
+title-cased ID downstream, which is far better than stalling a data update
+over a label.
 
 Writes data/constructor_names.json:
   {"constructors": {"<constructorId>": "<name>", ...}}  (keys sorted)
@@ -93,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Fetching team names ({'full' if args.full else f'{len(missing)} missing'})...")
     try:
         fetched = fetch_all(get)
-    except (requests.RequestException, RuntimeError) as exc:
+    except (requests.RequestException, RuntimeError, KeyError, TypeError, ValueError) as exc:
         print(f"  WARNING: team names not refreshed: {exc}", file=sys.stderr)
         return 0
     names.update(fetched)

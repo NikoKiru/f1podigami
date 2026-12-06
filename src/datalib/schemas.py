@@ -177,7 +177,7 @@ class UnlikeliestPerDriver(_Base):
     name: str
     constructor: str  # display name of the car this driver started in
     grid: int  # the classification's grid slot (0 = pit-lane start)
-    formRank: int  # place among the race's starters by pre-race rating
+    formRank: int  # place among the starters by lights-out strength (grid included)
 
 
 class UnlikeliestTrio(_Base):
@@ -194,6 +194,7 @@ class UnlikeliestTrio(_Base):
 class UnlikeliestParams(_Base):
     topN: int
     draws: int
+    refineDraws: int
     exactRivals: int
     excludedIndy: int
     unscored: int
