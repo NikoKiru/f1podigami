@@ -38,42 +38,42 @@
     {
       "model": "recent-frequency",
       "n": 175,
-      "top1": 0.1314,
-      "top3": 0.2743,
+      "top1": 0.1257,
+      "top3": 0.2686,
       "top5": 0.3771,
-      "logLoss": 4.2394,
-      "brierSet": 0.9509,
-      "brierNew": 0.2348
+      "logLoss": 4.258,
+      "brierSet": 0.9563,
+      "brierNew": 0.237
     },
     {
       "model": "current (product)",
       "n": 175,
-      "top1": 0.1314,
-      "top3": 0.2743,
+      "top1": 0.1257,
+      "top3": 0.2686,
       "top5": 0.4,
-      "logLoss": 4.1531,
-      "brierSet": 0.9502,
-      "brierNew": 0.2413
+      "logLoss": 4.1721,
+      "brierSet": 0.9557,
+      "brierNew": 0.2434
     },
     {
       "model": "plackett-luce",
       "n": 175,
-      "top1": 0.1314,
-      "top3": 0.2629,
+      "top1": 0.1257,
+      "top3": 0.2571,
       "top5": 0.4,
-      "logLoss": 4.1303,
-      "brierSet": 0.9461,
-      "brierNew": 0.2367
+      "logLoss": 4.1485,
+      "brierSet": 0.9515,
+      "brierNew": 0.239
     },
     {
       "model": "PL + tuned (chosen)",
       "n": 175,
-      "top1": 0.12,
-      "top3": 0.2857,
+      "top1": 0.1143,
+      "top3": 0.28,
       "top5": 0.4114,
-      "logLoss": 4.06,
-      "brierSet": 0.9439,
-      "brierNew": 0.239
+      "logLoss": 4.0785,
+      "brierSet": 0.9493,
+      "brierNew": 0.2411
     },
     {
       "model": "v2 pace",

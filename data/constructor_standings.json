@@ -5,30 +5,30 @@
     {
       "constructorId": "mercedes",
       "name": "Mercedes",
-      "points": 709.0,
+      "points": 734.0,
       "position": 1,
       "wins": 13
     },
     {
       "constructorId": "ferrari",
       "name": "Ferrari",
-      "points": 531.0,
+      "points": 545.0,
       "position": 2,
       "wins": 2
     },
     {
-      "constructorId": "red_bull",
-      "name": "Red Bull",
-      "points": 456.0,
-      "position": 3,
-      "wins": 4
-    },
-    {
       "constructorId": "mclaren",
       "name": "McLaren",
-      "points": 456.0,
-      "position": 4,
+      "points": 486.0,
+      "position": 3,
       "wins": 3
+    },
+    {
+      "constructorId": "red_bull",
+      "name": "Red Bull",
+      "points": 485.0,
+      "position": 4,
+      "wins": 5
     },
     {
       "constructorId": "rb",
@@ -40,14 +40,14 @@
     {
       "constructorId": "alpine",
       "name": "Alpine F1 Team",
-      "points": 87.0,
+      "points": 89.0,
       "position": 6,
       "wins": 0
     },
     {
       "constructorId": "haas",
       "name": "Haas F1 Team",
-      "points": 31.0,
+      "points": 32.0,
       "position": 7,
       "wins": 0
     },
@@ -81,27 +81,27 @@
     }
   ],
   "driverConstructor": {
-    "antonelli": "mercedes",
-    "russell": "mercedes",
-    "piastri": "mclaren",
     "max_verstappen": "red_bull",
+    "piastri": "mclaren",
+    "antonelli": "mercedes",
     "norris": "mclaren",
+    "russell": "mercedes",
     "hamilton": "ferrari",
     "leclerc": "ferrari",
     "hadjar": "red_bull",
-    "lawson": "rb",
-    "bortoleto": "audi",
-    "bearman": "haas",
-    "hulkenberg": "audi",
-    "colapinto": "alpine",
     "gasly": "alpine",
+    "bearman": "haas",
+    "colapinto": "alpine",
+    "hulkenberg": "audi",
+    "lawson": "rb",
     "sainz": "williams",
     "rafael_camara": "haas",
-    "albon": "williams",
-    "perez": "cadillac",
-    "bottas": "cadillac",
     "alonso": "aston_martin",
+    "albon": "williams",
     "stroll": "aston_martin",
+    "perez": "cadillac",
+    "bortoleto": "audi",
+    "bottas": "cadillac",
     "arvid_lindblad": "rb"
   }
 }
