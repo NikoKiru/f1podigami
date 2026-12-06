@@ -1,46 +1,46 @@
 {
   "season": "2026",
-  "round": "20",
+  "round": "22",
   "constructors": [
     {
       "constructorId": "mercedes",
       "name": "Mercedes",
-      "points": 652.0,
+      "points": 709.0,
       "position": 1,
-      "wins": 12
+      "wins": 13
     },
     {
       "constructorId": "ferrari",
       "name": "Ferrari",
-      "points": 510.0,
+      "points": 531.0,
       "position": 2,
       "wins": 2
     },
     {
       "constructorId": "red_bull",
       "name": "Red Bull",
-      "points": 415.0,
+      "points": 456.0,
       "position": 3,
-      "wins": 3
+      "wins": 4
     },
     {
       "constructorId": "mclaren",
       "name": "McLaren",
-      "points": 398.0,
+      "points": 456.0,
       "position": 4,
       "wins": 3
     },
     {
       "constructorId": "rb",
       "name": "RB F1 Team",
-      "points": 114.0,
+      "points": 116.0,
       "position": 5,
       "wins": 0
     },
     {
       "constructorId": "alpine",
       "name": "Alpine F1 Team",
-      "points": 69.0,
+      "points": 87.0,
       "position": 6,
       "wins": 0
     },
@@ -54,14 +54,14 @@
     {
       "constructorId": "audi",
       "name": "Audi",
-      "points": 28.0,
+      "points": 29.0,
       "position": 8,
       "wins": 0
     },
     {
       "constructorId": "williams",
       "name": "Williams",
-      "points": 12.0,
+      "points": 16.0,
       "position": 9,
       "wins": 0
     },
@@ -81,27 +81,27 @@
     }
   ],
   "driverConstructor": {
-    "norris": "mclaren",
-    "max_verstappen": "red_bull",
-    "hadjar": "red_bull",
-    "russell": "mercedes",
     "antonelli": "mercedes",
+    "russell": "mercedes",
     "piastri": "mclaren",
-    "lawson": "rb",
-    "leclerc": "ferrari",
+    "max_verstappen": "red_bull",
+    "norris": "mclaren",
     "hamilton": "ferrari",
-    "hulkenberg": "audi",
-    "arvid_lindblad": "rb",
-    "alonso": "aston_martin",
-    "colapinto": "alpine",
-    "gasly": "alpine",
-    "albon": "williams",
+    "leclerc": "ferrari",
+    "hadjar": "red_bull",
+    "lawson": "rb",
     "bortoleto": "audi",
     "bearman": "haas",
-    "perez": "cadillac",
+    "hulkenberg": "audi",
+    "colapinto": "alpine",
+    "gasly": "alpine",
     "sainz": "williams",
     "rafael_camara": "haas",
+    "albon": "williams",
+    "perez": "cadillac",
+    "bottas": "cadillac",
+    "alonso": "aston_martin",
     "stroll": "aston_martin",
-    "bottas": "cadillac"
+    "arvid_lindblad": "rb"
   }
 }

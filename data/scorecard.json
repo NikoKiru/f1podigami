@@ -1,19 +1,71 @@
 {
   "totals": {
-    "races": 13,
-    "newTrios": 5,
-    "meanChanceNew": 40.2,
-    "brierNew": 0.2153,
-    "baselineBrierNew": 0.2372,
-    "baseRateNew": 40.7,
-    "topPickHits": 2,
-    "topPickExpected": 0.78,
-    "meanDriversRight": 1.77,
-    "boardRaces": 7,
-    "onBoard": 6,
-    "boardTopThree": 4
+    "races": 15,
+    "newTrios": 6,
+    "meanChanceNew": 38.6,
+    "brierNew": 0.2197,
+    "baselineBrierNew": 0.2401,
+    "baseRateNew": 40.8,
+    "topPickHits": 3,
+    "topPickExpected": 0.88,
+    "meanDriversRight": 1.8,
+    "boardRaces": 9,
+    "onBoard": 7,
+    "boardTopThree": 5
   },
   "races": [
+    {
+      "season": "2026",
+      "round": "22",
+      "raceName": "Qatar Grand Prix",
+      "stage": "post-quali",
+      "model": "dbpl-v2",
+      "podium": [
+        "Andrea Kimi Antonelli",
+        "George Russell",
+        "Oscar Piastri"
+      ],
+      "isNew": true,
+      "chanceNew": 33.3,
+      "topPick": [
+        "Andrea Kimi Antonelli",
+        "Oscar Piastri",
+        "George Russell"
+      ],
+      "topPickProb": 6.486,
+      "topPickHit": true,
+      "driversRight": 3,
+      "podiumProb": 6.486,
+      "boardSize": 22,
+      "boardRank": 3,
+      "boardFloor": 1.113
+    },
+    {
+      "season": "2026",
+      "round": "21",
+      "raceName": "Las Vegas Grand Prix",
+      "stage": "post-quali",
+      "model": "dbpl-v2",
+      "podium": [
+        "Max Verstappen",
+        "Lando Norris",
+        "Oscar Piastri"
+      ],
+      "isNew": false,
+      "chanceNew": 22.6,
+      "topPick": [
+        "Andrea Kimi Antonelli",
+        "Isack Hadjar",
+        "Max Verstappen"
+      ],
+      "topPickProb": 3.892,
+      "topPickHit": false,
+      "driversRight": 1,
+      "podiumProb": null,
+      "boardSize": 18,
+      "boardRank": null,
+      "boardFloor": 1.052
+    },
     {
       "season": "2026",
       "round": "20",
@@ -355,15 +407,15 @@
   ],
   "next": {
     "season": "2026",
-    "round": "21",
-    "raceName": "Las Vegas Grand Prix",
-    "stage": "pre-quali",
-    "chanceNew": 39.6,
+    "round": "23",
+    "raceName": "Abu Dhabi Grand Prix",
+    "stage": "post-quali",
+    "chanceNew": 58.3,
     "topPick": [
       "Andrea Kimi Antonelli",
-      "Lewis Hamilton",
-      "Charles Leclerc"
+      "Isack Hadjar",
+      "Max Verstappen"
     ],
-    "topPickProb": 2.641
+    "topPickProb": 18.439
   }
 }
