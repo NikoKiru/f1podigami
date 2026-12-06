@@ -984,3 +984,49 @@ def test_locked_priors_carry_their_derivation():
     # DEFAULT_PARAMS_V2 comments for the evidence behind each.
     assert DEFAULT_PARAMS_V2["sigma0_drv"] == 1.0
     assert DEFAULT_PARAMS_V2["newteam_mu"] == -2.0
+
+
+# --- lights-out ratings (grid term folded into the means) ---------------------
+
+
+def _row(did, grid, pos, status="Finished"):
+    return {
+        "driverId": did,
+        "constructorId": "x",
+        "grid": grid,
+        "position": pos,
+        "laps": 10,
+        "status": status,
+    }
+
+
+def test_lights_out_means_adds_grid_offsets_from_the_classification():
+    race = {"results": [_row("a", 2, 1), _row("b", 1, 2)]}
+    mu = {"a": (0.0, 0.5), "b": (0.0, 0.5)}
+    params = dict(DEFAULT_PARAMS_V2)
+    out = model_v2.lights_out_means(mu, race, None, 1.0, params)
+    offs = model_v2.grid_offsets({"b": 1, "a": 2}, 1.0, params)
+    assert out == {"a": (offs["a"], 0.5), "b": (offs["b"], 0.5)}
+    assert out["b"][0] > out["a"][0]  # pole beats P2
+
+
+def test_lights_out_means_ignores_drivers_outside_mu_var():
+    # "z" started from pole but has no rating: it must not push "a" and "b"
+    # down a slot, so the result equals the two-car race above.
+    race = {"results": [_row("z", 1, 3), _row("a", 3, 1), _row("b", 2, 2)]}
+    mu = {"a": (0.0, 0.5), "b": (0.0, 0.5)}
+    params = dict(DEFAULT_PARAMS_V2)
+    out = model_v2.lights_out_means(mu, race, None, 1.0, params)
+    offs = model_v2.grid_offsets({"b": 1, "a": 2}, 1.0, params)
+    assert set(out) == set(mu)
+    assert out == {"a": (offs["a"], 0.5), "b": (offs["b"], 0.5)}
+
+
+def test_lights_out_means_falls_back_to_qualifying_without_a_grid():
+    race = {"results": [_row("a", 0, 1), _row("b", 0, 2)]}
+    quali = {"results": [{"driverId": "a", "position": 2}, {"driverId": "b", "position": 1}]}
+    mu = {"a": (0.0, 0.5), "b": (0.0, 0.5)}
+    params = dict(DEFAULT_PARAMS_V2)
+    out = model_v2.lights_out_means(mu, race, quali, 1.0, params)
+    offs = model_v2.grid_offsets({"b": 1, "a": 2}, 1.0, params)
+    assert out == {"a": (offs["a"], 0.5), "b": (offs["b"], 0.5)}

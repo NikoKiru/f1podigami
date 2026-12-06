@@ -287,6 +287,31 @@ def start_slots(rows: list[dict], quali_pos: dict[str, int] | None = None) -> di
     return {d: i + 1 for i, d in enumerate(order)}
 
 
+def lights_out_means(
+    mu_var: dict[str, tuple[float, float]],
+    race: dict,
+    quali: dict | None,
+    disp_ratio: float,
+    params: dict,
+) -> dict[str, tuple[float, float]]:
+    """The ratings as they stand at lights out: each mean plus its grid offset.
+
+    The grid is the slots the race really started from (``start_slots`` over the
+    rated starters), falling back to the qualifying order where the
+    classification has no grid. Variances are untouched. The backtest's
+    post-qualifying rungs and the Unlikeliest page both read a past race this
+    way, so the grid term is folded in exactly once, in one place.
+    """
+    qpos: dict[str, int] = {}
+    for q in sorted((quali or {}).get("results", ()), key=lambda q: q["position"]):
+        qpos.setdefault(q["driverId"], q["position"])
+    qpos = {d: g for d, g in qpos.items() if d in mu_var}
+    started = [row for row in starters(race["results"]) if row["driverId"] in mu_var]
+    gpos = start_slots(started, qpos) or qpos
+    offs = grid_offsets(gpos, disp_ratio, params)
+    return {d: (mv[0] + offs.get(d, 0.0), mv[1]) for d, mv in mu_var.items()}
+
+
 @dataclass
 class Gauss:
     """A Gaussian belief over one latent log-worth."""
