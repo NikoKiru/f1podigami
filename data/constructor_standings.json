@@ -5,7 +5,7 @@
     {
       "constructorId": "mercedes",
       "name": "Mercedes",
-      "points": 734.0,
+      "points": 736.0,
       "position": 1,
       "wins": 13
     },
@@ -17,18 +17,18 @@
       "wins": 2
     },
     {
-      "constructorId": "mclaren",
-      "name": "McLaren",
-      "points": 486.0,
-      "position": 3,
-      "wins": 3
-    },
-    {
       "constructorId": "red_bull",
       "name": "Red Bull",
       "points": 485.0,
-      "position": 4,
+      "position": 3,
       "wins": 5
+    },
+    {
+      "constructorId": "mclaren",
+      "name": "McLaren",
+      "points": 484.0,
+      "position": 4,
+      "wins": 3
     },
     {
       "constructorId": "rb",
@@ -84,8 +84,8 @@
     "max_verstappen": "red_bull",
     "piastri": "mclaren",
     "antonelli": "mercedes",
-    "norris": "mclaren",
     "russell": "mercedes",
+    "norris": "mclaren",
     "hamilton": "ferrari",
     "leclerc": "ferrari",
     "hadjar": "red_bull",
