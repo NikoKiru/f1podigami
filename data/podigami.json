@@ -72,7 +72,7 @@
           "recentPodiums": 2,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.661,
+          "constructorStrength": 0.659,
           "finishProb": 0.894,
           "uncertainty": 0.449,
           "gridPosition": null
@@ -85,7 +85,7 @@
           "recentPodiums": 9,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.661,
+          "constructorStrength": 0.659,
           "finishProb": 0.889,
           "uncertainty": 0.353,
           "gridPosition": null
@@ -126,7 +126,7 @@
           "recentPodiums": 2,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.661,
+          "constructorStrength": 0.659,
           "finishProb": 0.894,
           "uncertainty": 0.449,
           "gridPosition": null
@@ -167,7 +167,7 @@
           "recentPodiums": 9,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.661,
+          "constructorStrength": 0.659,
           "finishProb": 0.889,
           "uncertainty": 0.353,
           "gridPosition": null
@@ -180,7 +180,7 @@
           "recentPodiums": 3,
           "constructorId": "mclaren",
           "constructor": "McLaren",
-          "constructorStrength": 0.662,
+          "constructorStrength": 0.658,
           "finishProb": 0.911,
           "uncertainty": 0.36,
           "gridPosition": null
@@ -234,7 +234,7 @@
           "recentPodiums": 2,
           "constructorId": "ferrari",
           "constructor": "Ferrari",
-          "constructorStrength": 0.743,
+          "constructorStrength": 0.74,
           "finishProb": 0.893,
           "uncertainty": 0.335,
           "gridPosition": null
@@ -247,7 +247,7 @@
           "recentPodiums": 3,
           "constructorId": "mclaren",
           "constructor": "McLaren",
-          "constructorStrength": 0.662,
+          "constructorStrength": 0.658,
           "finishProb": 0.908,
           "uncertainty": 0.355,
           "gridPosition": null
@@ -275,7 +275,7 @@
           "recentPodiums": 2,
           "constructorId": "ferrari",
           "constructor": "Ferrari",
-          "constructorStrength": 0.743,
+          "constructorStrength": 0.74,
           "finishProb": 0.893,
           "uncertainty": 0.335,
           "gridPosition": null
@@ -288,7 +288,7 @@
           "recentPodiums": 3,
           "constructorId": "mclaren",
           "constructor": "McLaren",
-          "constructorStrength": 0.662,
+          "constructorStrength": 0.658,
           "finishProb": 0.908,
           "uncertainty": 0.355,
           "gridPosition": null
@@ -342,7 +342,7 @@
           "recentPodiums": 2,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.661,
+          "constructorStrength": 0.659,
           "finishProb": 0.894,
           "uncertainty": 0.449,
           "gridPosition": null
@@ -355,7 +355,7 @@
           "recentPodiums": 3,
           "constructorId": "mclaren",
           "constructor": "McLaren",
-          "constructorStrength": 0.662,
+          "constructorStrength": 0.658,
           "finishProb": 0.908,
           "uncertainty": 0.355,
           "gridPosition": null
@@ -396,7 +396,7 @@
           "recentPodiums": 2,
           "constructorId": "ferrari",
           "constructor": "Ferrari",
-          "constructorStrength": 0.743,
+          "constructorStrength": 0.74,
           "finishProb": 0.898,
           "uncertainty": 0.342,
           "gridPosition": null
@@ -409,7 +409,7 @@
           "recentPodiums": 3,
           "constructorId": "mclaren",
           "constructor": "McLaren",
-          "constructorStrength": 0.662,
+          "constructorStrength": 0.658,
           "finishProb": 0.908,
           "uncertainty": 0.355,
           "gridPosition": null
@@ -450,7 +450,7 @@
           "recentPodiums": 2,
           "constructorId": "ferrari",
           "constructor": "Ferrari",
-          "constructorStrength": 0.743,
+          "constructorStrength": 0.74,
           "finishProb": 0.898,
           "uncertainty": 0.342,
           "gridPosition": null
@@ -463,7 +463,7 @@
           "recentPodiums": 2,
           "constructorId": "ferrari",
           "constructor": "Ferrari",
-          "constructorStrength": 0.743,
+          "constructorStrength": 0.74,
           "finishProb": 0.893,
           "uncertainty": 0.335,
           "gridPosition": null
@@ -504,7 +504,7 @@
           "recentPodiums": 2,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.661,
+          "constructorStrength": 0.659,
           "finishProb": 0.894,
           "uncertainty": 0.449,
           "gridPosition": null
@@ -517,7 +517,7 @@
           "recentPodiums": 2,
           "constructorId": "ferrari",
           "constructor": "Ferrari",
-          "constructorStrength": 0.743,
+          "constructorStrength": 0.74,
           "finishProb": 0.893,
           "uncertainty": 0.335,
           "gridPosition": null
@@ -545,7 +545,7 @@
           "recentPodiums": 2,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.661,
+          "constructorStrength": 0.659,
           "finishProb": 0.894,
           "uncertainty": 0.449,
           "gridPosition": null
@@ -558,7 +558,7 @@
           "recentPodiums": 3,
           "constructorId": "mclaren",
           "constructor": "McLaren",
-          "constructorStrength": 0.662,
+          "constructorStrength": 0.658,
           "finishProb": 0.908,
           "uncertainty": 0.355,
           "gridPosition": null
@@ -599,7 +599,7 @@
           "recentPodiums": 2,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.661,
+          "constructorStrength": 0.659,
           "finishProb": 0.894,
           "uncertainty": 0.449,
           "gridPosition": null
@@ -612,7 +612,7 @@
           "recentPodiums": 2,
           "constructorId": "ferrari",
           "constructor": "Ferrari",
-          "constructorStrength": 0.743,
+          "constructorStrength": 0.74,
           "finishProb": 0.893,
           "uncertainty": 0.335,
           "gridPosition": null
@@ -625,7 +625,7 @@
           "recentPodiums": 9,
           "constructorId": "red_bull",
           "constructor": "Red Bull",
-          "constructorStrength": 0.661,
+          "constructorStrength": 0.659,
           "finishProb": 0.889,
           "uncertainty": 0.353,
           "gridPosition": null
@@ -666,7 +666,7 @@
           "recentPodiums": 2,
           "constructorId": "ferrari",
           "constructor": "Ferrari",
-          "constructorStrength": 0.743,
+          "constructorStrength": 0.74,
           "finishProb": 0.898,
           "uncertainty": 0.342,
           "gridPosition": null
@@ -679,7 +679,7 @@
           "recentPodiums": 3,
           "constructorId": "mclaren",
           "constructor": "McLaren",
-          "constructorStrength": 0.662,
+          "constructorStrength": 0.658,
           "finishProb": 0.911,
           "uncertainty": 0.36,
           "gridPosition": null
@@ -995,7 +995,7 @@
       "recentPodiums": 9,
       "constructorId": "red_bull",
       "constructor": "Red Bull",
-      "constructorStrength": 0.661,
+      "constructorStrength": 0.659,
       "finishProb": 0.889,
       "uncertainty": 0.353,
       "gridPosition": null
@@ -1034,7 +1034,7 @@
       "recentPodiums": 3,
       "constructorId": "mclaren",
       "constructor": "McLaren",
-      "constructorStrength": 0.662,
+      "constructorStrength": 0.658,
       "finishProb": 0.908,
       "uncertainty": 0.355,
       "gridPosition": null
@@ -1047,7 +1047,7 @@
       "recentPodiums": 2,
       "constructorId": "ferrari",
       "constructor": "Ferrari",
-      "constructorStrength": 0.743,
+      "constructorStrength": 0.74,
       "finishProb": 0.893,
       "uncertainty": 0.335,
       "gridPosition": null
@@ -1060,7 +1060,7 @@
       "recentPodiums": 2,
       "constructorId": "ferrari",
       "constructor": "Ferrari",
-      "constructorStrength": 0.743,
+      "constructorStrength": 0.74,
       "finishProb": 0.898,
       "uncertainty": 0.342,
       "gridPosition": null
@@ -1073,7 +1073,7 @@
       "recentPodiums": 2,
       "constructorId": "red_bull",
       "constructor": "Red Bull",
-      "constructorStrength": 0.661,
+      "constructorStrength": 0.659,
       "finishProb": 0.894,
       "uncertainty": 0.449,
       "gridPosition": null
@@ -1086,7 +1086,7 @@
       "recentPodiums": 3,
       "constructorId": "mclaren",
       "constructor": "McLaren",
-      "constructorStrength": 0.662,
+      "constructorStrength": 0.658,
       "finishProb": 0.911,
       "uncertainty": 0.36,
       "gridPosition": null
@@ -1164,7 +1164,7 @@
       "recentPodiums": 0,
       "constructorId": "audi",
       "constructor": "Audi",
-      "constructorStrength": 0.04,
+      "constructorStrength": 0.039,
       "finishProb": 0.872,
       "uncertainty": 1.231,
       "gridPosition": null
@@ -1229,7 +1229,7 @@
       "recentPodiums": 0,
       "constructorId": "audi",
       "constructor": "Audi",
-      "constructorStrength": 0.04,
+      "constructorStrength": 0.039,
       "finishProb": 0.875,
       "uncertainty": 1.449,
       "gridPosition": null
@@ -1255,7 +1255,7 @@
       "recentPodiums": 0,
       "constructorId": "haas",
       "constructor": "Haas F1 Team",
-      "constructorStrength": 0.044,
+      "constructorStrength": 0.043,
       "finishProb": 0.871,
       "uncertainty": 1.402,
       "gridPosition": null
@@ -1268,7 +1268,7 @@
       "recentPodiums": 0,
       "constructorId": "haas",
       "constructor": "Haas F1 Team",
-      "constructorStrength": 0.044,
+      "constructorStrength": 0.043,
       "finishProb": 0.877,
       "uncertainty": 1.291,
       "gridPosition": null
