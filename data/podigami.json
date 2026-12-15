@@ -73,7 +73,7 @@
           "constructorId": "red_bull",
           "constructor": "Red Bull",
           "constructorStrength": 0.659,
-          "finishProb": 0.894,
+          "finishProb": 0.893,
           "uncertainty": 0.449,
           "gridPosition": null
         },
@@ -86,7 +86,7 @@
           "constructorId": "red_bull",
           "constructor": "Red Bull",
           "constructorStrength": 0.659,
-          "finishProb": 0.889,
+          "finishProb": 0.887,
           "uncertainty": 0.353,
           "gridPosition": null
         }
@@ -127,7 +127,7 @@
           "constructorId": "red_bull",
           "constructor": "Red Bull",
           "constructorStrength": 0.659,
-          "finishProb": 0.894,
+          "finishProb": 0.893,
           "uncertainty": 0.449,
           "gridPosition": null
         },
@@ -168,7 +168,7 @@
           "constructorId": "red_bull",
           "constructor": "Red Bull",
           "constructorStrength": 0.659,
-          "finishProb": 0.889,
+          "finishProb": 0.887,
           "uncertainty": 0.353,
           "gridPosition": null
         },
@@ -343,7 +343,7 @@
           "constructorId": "red_bull",
           "constructor": "Red Bull",
           "constructorStrength": 0.659,
-          "finishProb": 0.894,
+          "finishProb": 0.893,
           "uncertainty": 0.449,
           "gridPosition": null
         },
@@ -505,7 +505,7 @@
           "constructorId": "red_bull",
           "constructor": "Red Bull",
           "constructorStrength": 0.659,
-          "finishProb": 0.894,
+          "finishProb": 0.893,
           "uncertainty": 0.449,
           "gridPosition": null
         },
@@ -546,7 +546,7 @@
           "constructorId": "red_bull",
           "constructor": "Red Bull",
           "constructorStrength": 0.659,
-          "finishProb": 0.894,
+          "finishProb": 0.893,
           "uncertainty": 0.449,
           "gridPosition": null
         },
@@ -600,7 +600,7 @@
           "constructorId": "red_bull",
           "constructor": "Red Bull",
           "constructorStrength": 0.659,
-          "finishProb": 0.894,
+          "finishProb": 0.893,
           "uncertainty": 0.449,
           "gridPosition": null
         },
@@ -626,7 +626,7 @@
           "constructorId": "red_bull",
           "constructor": "Red Bull",
           "constructorStrength": 0.659,
-          "finishProb": 0.889,
+          "finishProb": 0.887,
           "uncertainty": 0.353,
           "gridPosition": null
         }
@@ -996,7 +996,7 @@
       "constructorId": "red_bull",
       "constructor": "Red Bull",
       "constructorStrength": 0.659,
-      "finishProb": 0.889,
+      "finishProb": 0.887,
       "uncertainty": 0.353,
       "gridPosition": null
     },
@@ -1074,7 +1074,7 @@
       "constructorId": "red_bull",
       "constructor": "Red Bull",
       "constructorStrength": 0.659,
-      "finishProb": 0.894,
+      "finishProb": 0.893,
       "uncertainty": 0.449,
       "gridPosition": null
     },
@@ -1139,7 +1139,7 @@
       "constructorId": "aston_martin",
       "constructor": "Aston Martin",
       "constructorStrength": 0.01,
-      "finishProb": 0.777,
+      "finishProb": 0.774,
       "uncertainty": 0.837,
       "gridPosition": null
     },
@@ -1243,7 +1243,7 @@
       "constructorId": "cadillac",
       "constructor": "Cadillac F1 Team",
       "constructorStrength": 0.0,
-      "finishProb": 0.72,
+      "finishProb": 0.722,
       "uncertainty": 1.338,
       "gridPosition": null
     },
@@ -1256,7 +1256,7 @@
       "constructorId": "haas",
       "constructor": "Haas F1 Team",
       "constructorStrength": 0.043,
-      "finishProb": 0.871,
+      "finishProb": 0.87,
       "uncertainty": 1.402,
       "gridPosition": null
     },
@@ -1269,7 +1269,7 @@
       "constructorId": "haas",
       "constructor": "Haas F1 Team",
       "constructorStrength": 0.043,
-      "finishProb": 0.877,
+      "finishProb": 0.875,
       "uncertainty": 1.291,
       "gridPosition": null
     }
