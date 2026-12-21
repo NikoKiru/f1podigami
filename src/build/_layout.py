@@ -126,12 +126,33 @@ def combos_link(names: list[str]) -> str:
     return f"combos.html?{query}"
 
 
+PARTICLES = {"de", "da", "di", "del", "della", "van", "von", "der", "den", "la", "le"}
+SUFFIXES = {"Jr.", "Sr."}
+
+
+def surname(name: str) -> str:
+    """Surname of a driver, keeping lower-case particles and a Jr./Sr. suffix."""
+    parts = driver_name(str(name)).split()
+    if not parts:
+        return str(name)
+    end = len(parts)
+    if end > 1 and parts[-1] in SUFFIXES:
+        end -= 1
+    start = end - 1
+    while start > 0 and parts[start - 1] in PARTICLES:
+        start -= 1
+    return " ".join(parts[start:])
+
+
 def abbr_name(name: str) -> str:
-    """ "Esteban Ocon" -> "E. Ocon": first initial + surname, for narrow screens."""
+    """ "Esteban Ocon" -> "E. Ocon": first initial + surname, for narrow screens.
+
+    The surname is ``surname()``'s, so "Pedro de la Rosa" -> "P. de la Rosa" and
+    "Nelson Piquet Jr." -> "N. Piquet Jr.", never "P. Rosa" or "N. Jr."."""
     parts = driver_name(name).strip().split()
     if len(parts) < 2:
         return name
-    return parts[0][0] + ". " + parts[-1]
+    return parts[0][0] + ". " + surname(name)
 
 
 @cache

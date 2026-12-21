@@ -4,6 +4,8 @@ import hashlib
 import re
 from pathlib import Path
 
+import pytest
+
 from build._layout import (
     FOOTER,
     NAV_LINKS,
@@ -163,3 +165,19 @@ def test_driver_name_leaves_every_other_driver_alone():
 def test_abbr_name_abbreviates_the_billed_name():
     assert abbr_name("Andrea Kimi Antonelli") == "K. Antonelli"
     assert abbr_name("Esteban Ocon") == "E. Ocon"
+
+
+@pytest.mark.parametrize(
+    ("full", "want"),
+    [
+        ("Pedro de la Rosa", "P. de la Rosa"),
+        ("Wolfgang von Trips", "W. von Trips"),
+        ("Andrea de Cesaris", "A. de Cesaris"),
+        ("Nelson Piquet Jr.", "N. Piquet Jr."),
+        ("Juan Pablo Montoya", "J. Montoya"),
+    ],
+)
+def test_abbr_name_keeps_surname_particles_and_suffixes(full, want):
+    """Phones used to show "N. Jr." and "P. Rosa": the initial goes on the same
+    surname the landing page uses."""
+    assert abbr_name(full) == want

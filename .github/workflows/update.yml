@@ -314,7 +314,7 @@ jobs:
           for f in "$REVISIONS_DIR"/*.md; do
             [ -e "$f" ] || continue
             title="$(head -n 1 "$f")"
-            if printf '%s\n' "$existing" | grep -Fxq -- "$title"; then
+            if grep -Fxq -- "$title" <<< "$existing"; then
               echo "Already reported: $title"
               continue
             fi

@@ -396,6 +396,7 @@ def render_hero(
     acc_note: str = "",
     pre_chance: float | None = None,
     race_name: str = "",
+    season_over: bool = False,
 ) -> str:
     """One surface, one hairline: the chance and its sentence share a head row,
     the trio sits below it.
@@ -403,6 +404,9 @@ def render_hero(
     The head is a figure beside a single text block (label + movement line) so
     the two centre against each other; hanging the figure off the label's first
     baseline left it riding high whenever the text ran to two lines.
+
+    ``season_over`` is the off-season: no race is left to name, and next year's
+    grid isn't known, so the sentence says the forecast is this grid again.
     """
     # Post-qualifying the trio reads front-to-back, matching the grid a reader
     # is looking at. Pre-qualifying every slot is None, so the model's own order
@@ -421,7 +425,17 @@ def render_hero(
         )
     drivers = "".join(cards)
 
-    where = f"at the {esc(race_name)}" if race_name else "at the next race"
+    if race_name:
+        where = f"at the {esc(race_name)}"
+    elif season_over:
+        where = esc("at the next race if this season's grid lined up again")
+    else:
+        where = "at the next race"
+    short_label = (
+        "chance the next podium is a trio F1 has never seen, if this grid lined up again"
+        if season_over
+        else "chance the podium is a trio F1 has never seen"
+    )
     sub = ""
     if pre_chance is not None:
         if round(chance) > round(pre_chance):
@@ -447,7 +461,7 @@ def render_hero(
         f"</span>"
         f"      </p>"
         # Phones show this one instead: the race is named in the card above.
-        f'<span class="hc-label-short">chance the podium is a trio F1 has never seen</span>'
+        f'<span class="hc-label-short">{short_label}</span>'
         f"{sub}"
         f"    </div>"
         f"  </div>"
@@ -1071,6 +1085,7 @@ def main() -> int:
             acc_note,
             pre_chance=chance if post else None,
             race_name=hero_race["raceName"] if hero_race else "",
+            season_over=bool(schedule) and hero_race is None,
         )
         if active_cands
         else ""

@@ -689,7 +689,9 @@ main {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 4px 0;
+    /* Flex drops the space between the sentence and its link; the column gap
+       stands in for it. */
+    gap: 4px 0.3em;
     font-size: 12.5px;
     color: var(--muted);
     margin: 10px 0 0;
@@ -1672,8 +1674,22 @@ a.tl-where:hover {
         font-size: 15px;
     }
 
+    /* The race takes a line of its own under the trio, so a closed row still
+       says which race it was. It's a label here, not a link: a tap opens the
+       row, like anywhere else on the face. */
     .rr-race {
-        display: none;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-top: 3px;
+        font-size: 12.5px;
+        white-space: normal;
+    }
+
+    /* No taps, so no 32px tap target (the 720px .race-link rule) either. */
+    .rr-race a {
+        pointer-events: none;
+        border-bottom: 0;
+        min-height: 0;
     }
 
     .rr-stats {
@@ -1681,6 +1697,7 @@ a.tl-where:hover {
         gap: 8px 22px;
     }
 
+    /* ...and the drawer keeps the linked race, the phone's way to the report. */
     .rr-stats .rr-stat-race {
         display: flex;
     }

@@ -8,26 +8,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from _layout import driver_name  # noqa: E402  (needs the sys.path entry above)
+from _layout import driver_name, surname  # noqa: E402  (surname lives in _layout; importers use it from here too)
 
 from compute.shared_drives import slot_drivers  # noqa: E402
-
-PARTICLES = {"de", "da", "di", "del", "della", "van", "von", "der", "den", "la", "le"}
-SUFFIXES = {"Jr.", "Sr."}
-
-
-def surname(name: str) -> str:
-    """Surname of a driver, keeping lower-case particles and a Jr./Sr. suffix."""
-    parts = driver_name(str(name)).split()
-    if not parts:
-        return str(name)
-    end = len(parts)
-    if end > 1 and parts[-1] in SUFFIXES:
-        end -= 1
-    start = end - 1
-    while start > 0 and parts[start - 1] in PARTICLES:
-        start -= 1
-    return " ".join(parts[start:])
 
 
 def short_names_by_season(podiums: list[dict]) -> dict[str, dict[str, str]]:
