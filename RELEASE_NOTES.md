@@ -9,6 +9,7 @@
 ### Fixes
 - Shortened names on phones keep their particles and suffixes: "N. Piquet Jr.", "P. de la Rosa", "W. von Trips", "A. de Cesaris" and "E. de Angelis" instead of "N. Jr.", "P. Rosa" and so on, on Combinations, Overdue, Unlikeliest, Soulmates and Scorecard (#466)
 - The accuracy line under the landing page's forecast has its space back before "See the scorecard" (#466)
+- The podium-revision alert no longer risks opening a duplicate issue. Its "already reported?" check piped into `grep -q`, which under `pipefail` can report a miss when grep exits early; it reads a here-string now. A new workflow-lint rule had flagged it (#467)
 
 ## 2026-12-06
 
