@@ -1358,8 +1358,10 @@ def test_every_season_row_stays_inside_its_list(dist, width):
         ("combos.html", "tbody tr.combo", 390, 60, 84),
         ("overdue.html", ".rr-face", 390, 60, 84),
         ("soulmates.html", ".rr-face", 390, 34, 44),
-        # Three names, plus a line of tags on a new trio the model called.
-        ("scorecard.html", ".rr-face", 390, 60, 112),
+        # Three names and the race under them (a closed row says which race).
+        ("unlikeliest.html", ".rr-face", 390, 80, 104),
+        # ...plus a line of tags on a new trio the model called.
+        ("scorecard.html", ".rr-face", 390, 80, 128),
         # Surnames on one wrapping line, the race under it.
         ("index.html", ".tl-item", 390, 57, 81),
     ],
@@ -2114,6 +2116,8 @@ def test_phone_links_are_big_enough_to_tap(dist, page_name):
                 for (const el of document.querySelectorAll('a, summary, button')) {
                     const r = el.getBoundingClientRect();
                     if (!r.height || r.height >= 31.5 || el.closest('.nav-drawer')) continue;
+                    // A label that takes no taps (the phone row's race line) isn't a target.
+                    if (getComputedStyle(el).pointerEvents === 'none') continue;
                     const inSentence = getComputedStyle(el).display === 'inline'
                         && [...el.parentElement.childNodes].some(
                             n => n.nodeType === 3 && n.textContent.trim().length > 2

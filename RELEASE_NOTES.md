@@ -1,5 +1,15 @@
 # Release Notes
 
+## 2026-12-21
+
+### Improvements
+- On phones, every Scorecard and Unlikeliest row now says which race it was, on a line under the trio, without opening it. Opening the row still gives the link to the race report (#PR)
+- Between seasons, the landing page's forecast now says what it is: the chance of a new trio "at the next race if this season's grid lined up again", since there's no race to name yet and next year's grid isn't known. It names the race again once next year's calendar is out (#PR)
+
+### Fixes
+- Shortened names on phones keep their particles and suffixes: "N. Piquet Jr.", "P. de la Rosa", "W. von Trips", "A. de Cesaris" and "E. de Angelis" instead of "N. Jr.", "P. Rosa" and so on, on Combinations, Overdue, Unlikeliest, Soulmates and Scorecard (#PR)
+- The accuracy line under the landing page's forecast has its space back before "See the scorecard" (#PR)
+
 ## 2026-12-06
 
 ### Improvements

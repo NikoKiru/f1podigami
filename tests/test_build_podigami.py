@@ -872,3 +872,19 @@ def test_embedded_season_entries_carry_short_names(dist):
     hills = [e for e in by_season["1962"] if any("Hill" in n for n in e["names"])]
     shorts = {s for e in hills for s in e["short"]}
     assert {"G. Hill", "P. Hill"} <= shorts
+
+
+def test_render_hero_says_when_the_season_is_over():
+    """With no race left this season, the forecast is for this grid lining up
+    again, not for a race the site can name."""
+    out = bp.render_hero(_hero_top(), 55.0, META, season_over=True)
+    assert "at the next race if this season&#x27;s grid lined up again" in out
+    assert (
+        '<span class="hc-label-short">chance the next podium is a trio F1 has never seen,'
+        " if this grid lined up again</span>"
+    ) in out
+
+
+def test_render_hero_season_over_is_off_by_default():
+    out = bp.render_hero(_hero_top(), 55.0, META)
+    assert "lined up again" not in out
