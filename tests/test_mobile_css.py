@@ -232,19 +232,25 @@ def test_shared_nav_collapses_to_drawer_on_mobile():
     assert ".nav-drawer-toggle:checked" in s
 
 
-def test_rank_rows_swap_race_into_panel_on_mobile():
-    """Leaderboard rows: on phones the race name leaves the row face and shows
-    as a stat cell inside the expanded panel instead; driver names abbreviate."""
+def test_rank_rows_keep_the_race_on_the_face_on_mobile():
+    """Leaderboard rows: on phones the race takes a line of its own under the
+    trio, so a closed row still says which race it was (Scorecard, Unlikeliest).
+    It doesn't take taps there (the row opens instead); the drawer keeps the
+    linked race cell. Driver names abbreviate."""
     import re
 
     s = css("podigami.css")
     assert "od-toggle" not in s, "the old JS Details-toggle CSS must be gone"
     block = re.search(r"@media \(max-width: 600px\)[\s\S]*", s).group(0)
-    assert re.search(r"\.rr-race\s*\{[^}]*display:\s*none", block), (
-        "mobile must hide the race name on the row face"
+    race = re.search(r"\n\s*\.rr-race\s*\{([^}]*)\}", block)
+    assert race, "mobile must place the race on the row face"
+    assert "display: none" not in race.group(1)
+    assert re.search(r"grid-column:\s*1\s*/\s*-1", race.group(1)), race.group(1)
+    assert re.search(r"\.rr-race a\s*\{[^}]*pointer-events:\s*none", block), (
+        "the face race must not swallow the tap that opens the row"
     )
     assert re.search(r"\.rr-stat-race\s*\{[^}]*display:\s*flex", block), (
-        "mobile must show the race stat cell in the expanded panel"
+        "the drawer keeps the linked race, the phone's way to the race report"
     )
     assert ".rr-drivers .dn-full" in block and ".rr-drivers .dn-abbr" in block, (
         "row driver names must swap to abbreviated form on mobile"
@@ -481,3 +487,14 @@ def test_plate_chip_sets_its_own_padding():
     s = css("style.css")
     block = s[s.index(".plate-chip {") :].split("}", 1)[0]
     assert "padding: 4px 9px;" in block
+
+
+def test_hero_accuracy_note_keeps_a_space_before_its_link():
+    """.hp-prob is a flex row, which drops the space between the sentence and
+    "See the scorecard"; the column gap puts it back."""
+    import re
+
+    s = css("podigami.css")
+    rule = re.search(r"\n\.hp-prob\s*\{([^}]*)\}", s).group(1)
+    gap = re.search(r"gap:\s*([^;]+);", rule).group(1).split()
+    assert len(gap) == 2 and gap[1] not in ("0", "0px"), rule
