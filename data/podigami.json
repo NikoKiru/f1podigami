@@ -36,7 +36,7 @@
     "seed": 20260704
   },
   "gridSize": 22,
-  "chanceNextRaceNew": 36.5,
+  "chanceNextRaceNew": 36.4,
   "candidates": [
     {
       "driverIds": [
@@ -49,7 +49,7 @@
         "Isack Hadjar",
         "Max Verstappen"
       ],
-      "prob": 3.206,
+      "prob": 3.183,
       "perDriver": [
         {
           "driverId": "antonelli",
@@ -60,7 +60,7 @@
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.907,
+          "finishProb": 0.91,
           "uncertainty": 0.345,
           "gridPosition": null
         },
@@ -103,7 +103,7 @@
         "Isack Hadjar",
         "George Russell"
       ],
-      "prob": 2.262,
+      "prob": 2.271,
       "perDriver": [
         {
           "driverId": "antonelli",
@@ -114,7 +114,7 @@
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.907,
+          "finishProb": 0.91,
           "uncertainty": 0.345,
           "gridPosition": null
         },
@@ -140,7 +140,7 @@
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.902,
+          "finishProb": 0.904,
           "uncertainty": 0.325,
           "gridPosition": null
         }
@@ -157,7 +157,7 @@
         "Oscar Piastri",
         "George Russell"
       ],
-      "prob": 2.031,
+      "prob": 2.028,
       "perDriver": [
         {
           "driverId": "max_verstappen",
@@ -181,7 +181,7 @@
           "constructorId": "mclaren",
           "constructor": "McLaren",
           "constructorStrength": 0.658,
-          "finishProb": 0.911,
+          "finishProb": 0.915,
           "uncertainty": 0.36,
           "gridPosition": null
         },
@@ -194,7 +194,7 @@
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.902,
+          "finishProb": 0.904,
           "uncertainty": 0.325,
           "gridPosition": null
         }
@@ -211,7 +211,7 @@
         "Charles Leclerc",
         "Lando Norris"
       ],
-      "prob": 1.818,
+      "prob": 1.828,
       "perDriver": [
         {
           "driverId": "antonelli",
@@ -222,7 +222,7 @@
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.907,
+          "finishProb": 0.91,
           "uncertainty": 0.345,
           "gridPosition": null
         },
@@ -248,7 +248,7 @@
           "constructorId": "mclaren",
           "constructor": "McLaren",
           "constructorStrength": 0.658,
-          "finishProb": 0.908,
+          "finishProb": 0.912,
           "uncertainty": 0.355,
           "gridPosition": null
         }
@@ -265,7 +265,7 @@
         "Lando Norris",
         "George Russell"
       ],
-      "prob": 1.489,
+      "prob": 1.488,
       "perDriver": [
         {
           "driverId": "leclerc",
@@ -289,7 +289,7 @@
           "constructorId": "mclaren",
           "constructor": "McLaren",
           "constructorStrength": 0.658,
-          "finishProb": 0.908,
+          "finishProb": 0.912,
           "uncertainty": 0.355,
           "gridPosition": null
         },
@@ -302,7 +302,7 @@
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.902,
+          "finishProb": 0.904,
           "uncertainty": 0.325,
           "gridPosition": null
         }
@@ -319,7 +319,7 @@
         "Isack Hadjar",
         "Lando Norris"
       ],
-      "prob": 1.454,
+      "prob": 1.452,
       "perDriver": [
         {
           "driverId": "antonelli",
@@ -330,7 +330,7 @@
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.907,
+          "finishProb": 0.91,
           "uncertainty": 0.345,
           "gridPosition": null
         },
@@ -356,7 +356,7 @@
           "constructorId": "mclaren",
           "constructor": "McLaren",
           "constructorStrength": 0.658,
-          "finishProb": 0.908,
+          "finishProb": 0.912,
           "uncertainty": 0.355,
           "gridPosition": null
         }
@@ -373,7 +373,7 @@
         "Lewis Hamilton",
         "Lando Norris"
       ],
-      "prob": 1.426,
+      "prob": 1.432,
       "perDriver": [
         {
           "driverId": "antonelli",
@@ -384,7 +384,7 @@
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.907,
+          "finishProb": 0.91,
           "uncertainty": 0.345,
           "gridPosition": null
         },
@@ -410,7 +410,7 @@
           "constructorId": "mclaren",
           "constructor": "McLaren",
           "constructorStrength": 0.658,
-          "finishProb": 0.908,
+          "finishProb": 0.912,
           "uncertainty": 0.355,
           "gridPosition": null
         }
@@ -427,7 +427,7 @@
         "Lewis Hamilton",
         "Charles Leclerc"
       ],
-      "prob": 1.154,
+      "prob": 1.156,
       "perDriver": [
         {
           "driverId": "antonelli",
@@ -438,7 +438,7 @@
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.907,
+          "finishProb": 0.91,
           "uncertainty": 0.345,
           "gridPosition": null
         },
@@ -492,7 +492,7 @@
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.907,
+          "finishProb": 0.91,
           "uncertainty": 0.345,
           "gridPosition": null
         },
@@ -535,7 +535,7 @@
         "Lando Norris",
         "George Russell"
       ],
-      "prob": 1.053,
+      "prob": 1.055,
       "perDriver": [
         {
           "driverId": "hadjar",
@@ -559,7 +559,7 @@
           "constructorId": "mclaren",
           "constructor": "McLaren",
           "constructorStrength": 0.658,
-          "finishProb": 0.908,
+          "finishProb": 0.912,
           "uncertainty": 0.355,
           "gridPosition": null
         },
@@ -572,7 +572,7 @@
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.902,
+          "finishProb": 0.904,
           "uncertainty": 0.325,
           "gridPosition": null
         }
@@ -589,7 +589,7 @@
         "Charles Leclerc",
         "Max Verstappen"
       ],
-      "prob": 1.009,
+      "prob": 1.008,
       "perDriver": [
         {
           "driverId": "hadjar",
@@ -643,7 +643,7 @@
         "Lewis Hamilton",
         "Oscar Piastri"
       ],
-      "prob": 0.918,
+      "prob": 0.917,
       "perDriver": [
         {
           "driverId": "antonelli",
@@ -654,7 +654,7 @@
           "constructorId": "mercedes",
           "constructor": "Mercedes",
           "constructorStrength": 1.0,
-          "finishProb": 0.907,
+          "finishProb": 0.91,
           "uncertainty": 0.345,
           "gridPosition": null
         },
@@ -680,7 +680,7 @@
           "constructorId": "mclaren",
           "constructor": "McLaren",
           "constructorStrength": 0.658,
-          "finishProb": 0.911,
+          "finishProb": 0.915,
           "uncertainty": 0.36,
           "gridPosition": null
         }
@@ -694,7 +694,7 @@
         "max_verstappen",
         "russell"
       ],
-      "prob": 8.628,
+      "prob": 8.66,
       "happened": true
     },
     {
@@ -703,7 +703,7 @@
         "max_verstappen",
         "norris"
       ],
-      "prob": 5.121,
+      "prob": 5.146,
       "happened": true
     },
     {
@@ -712,7 +712,7 @@
         "leclerc",
         "max_verstappen"
       ],
-      "prob": 4.06,
+      "prob": 4.054,
       "happened": true
     },
     {
@@ -721,7 +721,7 @@
         "norris",
         "russell"
       ],
-      "prob": 3.71,
+      "prob": 3.731,
       "happened": true
     },
     {
@@ -730,7 +730,7 @@
         "norris",
         "russell"
       ],
-      "prob": 3.388,
+      "prob": 3.387,
       "happened": true
     },
     {
@@ -739,7 +739,7 @@
         "max_verstappen",
         "piastri"
       ],
-      "prob": 3.246,
+      "prob": 3.231,
       "happened": true
     },
     {
@@ -748,7 +748,7 @@
         "hamilton",
         "max_verstappen"
       ],
-      "prob": 3.239,
+      "prob": 3.215,
       "happened": true
     },
     {
@@ -757,7 +757,7 @@
         "hadjar",
         "max_verstappen"
       ],
-      "prob": 3.206,
+      "prob": 3.183,
       "happened": false
     },
     {
@@ -766,7 +766,7 @@
         "leclerc",
         "russell"
       ],
-      "prob": 2.96,
+      "prob": 2.979,
       "happened": true
     },
     {
@@ -775,7 +775,7 @@
         "max_verstappen",
         "russell"
       ],
-      "prob": 2.628,
+      "prob": 2.618,
       "happened": true
     },
     {
@@ -784,7 +784,7 @@
         "piastri",
         "russell"
       ],
-      "prob": 2.418,
+      "prob": 2.432,
       "happened": true
     },
     {
@@ -793,7 +793,7 @@
         "hamilton",
         "russell"
       ],
-      "prob": 2.373,
+      "prob": 2.375,
       "happened": true
     },
     {
@@ -802,7 +802,7 @@
         "hadjar",
         "russell"
       ],
-      "prob": 2.262,
+      "prob": 2.271,
       "happened": false
     },
     {
@@ -811,7 +811,7 @@
         "max_verstappen",
         "russell"
       ],
-      "prob": 2.067,
+      "prob": 2.063,
       "happened": true
     },
     {
@@ -829,7 +829,7 @@
         "piastri",
         "russell"
       ],
-      "prob": 2.031,
+      "prob": 2.028,
       "happened": false
     },
     {
@@ -838,7 +838,7 @@
         "leclerc",
         "norris"
       ],
-      "prob": 1.818,
+      "prob": 1.828,
       "happened": false
     },
     {
@@ -847,7 +847,7 @@
         "max_verstappen",
         "norris"
       ],
-      "prob": 1.704,
+      "prob": 1.708,
       "happened": true
     },
     {
@@ -856,7 +856,7 @@
         "norris",
         "russell"
       ],
-      "prob": 1.489,
+      "prob": 1.488,
       "happened": false
     },
     {
@@ -865,7 +865,7 @@
         "hadjar",
         "norris"
       ],
-      "prob": 1.454,
+      "prob": 1.452,
       "happened": false
     },
     {
@@ -874,7 +874,7 @@
         "hamilton",
         "norris"
       ],
-      "prob": 1.426,
+      "prob": 1.432,
       "happened": false
     },
     {
@@ -883,7 +883,7 @@
         "norris",
         "piastri"
       ],
-      "prob": 1.419,
+      "prob": 1.416,
       "happened": true
     },
     {
@@ -892,7 +892,7 @@
         "max_verstappen",
         "norris"
       ],
-      "prob": 1.345,
+      "prob": 1.343,
       "happened": true
     },
     {
@@ -901,7 +901,7 @@
         "norris",
         "piastri"
       ],
-      "prob": 1.301,
+      "prob": 1.296,
       "happened": true
     },
     {
@@ -910,7 +910,7 @@
         "max_verstappen",
         "norris"
       ],
-      "prob": 1.286,
+      "prob": 1.287,
       "happened": true
     },
     {
@@ -919,7 +919,7 @@
         "hamilton",
         "leclerc"
       ],
-      "prob": 1.154,
+      "prob": 1.156,
       "happened": false
     },
     {
@@ -928,7 +928,7 @@
         "leclerc",
         "piastri"
       ],
-      "prob": 1.122,
+      "prob": 1.121,
       "happened": true
     },
     {
@@ -937,7 +937,7 @@
         "piastri",
         "russell"
       ],
-      "prob": 1.097,
+      "prob": 1.099,
       "happened": true
     },
     {
@@ -946,7 +946,7 @@
         "norris",
         "russell"
       ],
-      "prob": 1.078,
+      "prob": 1.077,
       "happened": true
     },
     {
@@ -964,7 +964,7 @@
         "norris",
         "russell"
       ],
-      "prob": 1.053,
+      "prob": 1.055,
       "happened": false
     },
     {
@@ -973,7 +973,7 @@
         "leclerc",
         "max_verstappen"
       ],
-      "prob": 1.009,
+      "prob": 1.008,
       "happened": false
     },
     {
@@ -982,7 +982,7 @@
         "max_verstappen",
         "piastri"
       ],
-      "prob": 1.008,
+      "prob": 1.001,
       "happened": true
     }
   ],
@@ -1009,7 +1009,7 @@
       "constructorId": "mercedes",
       "constructor": "Mercedes",
       "constructorStrength": 1.0,
-      "finishProb": 0.907,
+      "finishProb": 0.91,
       "uncertainty": 0.345,
       "gridPosition": null
     },
@@ -1022,7 +1022,7 @@
       "constructorId": "mercedes",
       "constructor": "Mercedes",
       "constructorStrength": 1.0,
-      "finishProb": 0.902,
+      "finishProb": 0.904,
       "uncertainty": 0.325,
       "gridPosition": null
     },
@@ -1035,7 +1035,7 @@
       "constructorId": "mclaren",
       "constructor": "McLaren",
       "constructorStrength": 0.658,
-      "finishProb": 0.908,
+      "finishProb": 0.912,
       "uncertainty": 0.355,
       "gridPosition": null
     },
@@ -1087,7 +1087,7 @@
       "constructorId": "mclaren",
       "constructor": "McLaren",
       "constructorStrength": 0.658,
-      "finishProb": 0.911,
+      "finishProb": 0.915,
       "uncertainty": 0.36,
       "gridPosition": null
     },
@@ -1152,7 +1152,7 @@
       "constructorId": "alpine",
       "constructor": "Alpine F1 Team",
       "constructorStrength": 0.121,
-      "finishProb": 0.869,
+      "finishProb": 0.87,
       "uncertainty": 0.91,
       "gridPosition": null
     },
@@ -1243,7 +1243,7 @@
       "constructorId": "cadillac",
       "constructor": "Cadillac F1 Team",
       "constructorStrength": 0.0,
-      "finishProb": 0.722,
+      "finishProb": 0.723,
       "uncertainty": 1.338,
       "gridPosition": null
     },
